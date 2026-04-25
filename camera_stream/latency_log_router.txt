@@ -1,0 +1,29 @@
+=== ESP32 네트워크 지연시간 측정 [ROUTER] (2026-04-17 19:53:22) ===
+대상: 192.168.45.76
+
+--- Ping 테스트 (10회) ---
+PING 192.168.45.76 (192.168.45.76) 56(84) bytes of data.
+64 bytes from 192.168.45.76: icmp_seq=1 ttl=64 time=1144 ms
+64 bytes from 192.168.45.76: icmp_seq=2 ttl=64 time=636 ms
+64 bytes from 192.168.45.76: icmp_seq=3 ttl=64 time=124 ms
+
+--- 192.168.45.76 ping statistics ---
+10 packets transmitted, 3 received, 70% packet loss, time 4604ms
+rtt min/avg/max/mdev = 123.673/634.569/1144.378/416.701 ms, pipe 3
+
+--- HTTP 응답 시간 테스트 (10회) ---
+  #1: 실패 - HTTPConnectionPool(host='192.168.45.76', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fff6d0acc20>, 'Connection to 192.168.45.76 timed out. (connect timeout=5)'))
+  #2: 실패 - HTTPConnectionPool(host='192.168.45.76', port=80): Max retries exceeded with url: / (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7fff6d0b11d0>: Failed to establish a new connection: [Errno 113] No route to host'))
+  #3: 실패 - HTTPConnectionPool(host='192.168.45.76', port=80): Max retries exceeded with url: / (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7fff6d0b1a90>: Failed to establish a new connection: [Errno 113] No route to host'))
+  #4: 실패 - HTTPConnectionPool(host='192.168.45.76', port=80): Max retries exceeded with url: / (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7fff6d0b9810>: Failed to establish a new connection: [Errno 113] No route to host'))
+  #5: 실패 - HTTPConnectionPool(host='192.168.45.76', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fff6d0b9f30>, 'Connection to 192.168.45.76 timed out. (connect timeout=5)'))
+  #6: 실패 - HTTPConnectionPool(host='192.168.45.76', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fff6d2df770>, 'Connection to 192.168.45.76 timed out. (connect timeout=5)'))
+  #7: 실패 - HTTPConnectionPool(host='192.168.45.76', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fff6d073350>, 'Connection to 192.168.45.76 timed out. (connect timeout=5)'))
+  #8: 실패 - HTTPConnectionPool(host='192.168.45.76', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fff6d0728b0>, 'Connection to 192.168.45.76 timed out. (connect timeout=5)'))
+  #9: 실패 - HTTPConnectionPool(host='192.168.45.76', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fff6d072470>, 'Connection to 192.168.45.76 timed out. (connect timeout=5)'))
+  #10: 실패 - HTTPConnectionPool(host='192.168.45.76', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7fff6d072360>, 'Connection to 192.168.45.76 timed out. (connect timeout=5)'))
+
+--- 전송 속도 테스트 (5초간) ---
+  실패: HTTPConnectionPool(host='192.168.45.76', port=80): Max retries exceeded with url: / (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7fff6d071f20>: Failed to establish a new connection: [Errno 113] No route to host'))
+
+--- 분석 결과 ---

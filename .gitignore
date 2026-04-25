@@ -1,0 +1,30 @@
+# 민감한 정보
+.env
+.env.*
+secrets.py
+config_secret.py
+*_key.py
+*token*
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+
+# 로그 파일
+*.log
+nohup.out
+camera_stream/stream_log.txt
+camera_stream/latency_log/
+camera_stream_tcp/tcp_log.txt
+camera_stream_tcp/logs/
+camera_stream_tcp/recordings/
+*.avi
+*.wav
+
+# 빌드
+build/
+*.o
+*.elf
+*.hex
