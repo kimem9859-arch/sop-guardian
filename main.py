@@ -49,6 +49,8 @@ if sys.platform == "win32":
             os.environ["QT_QPA_PLATFORM_PLUGIN_PATH"] = plugin_path
             break
 
+import socket
+import struct
 import time
 from datetime import datetime
 
@@ -109,7 +111,7 @@ CAMERA_WIDTH = 640            # 카메라 해상도 - 가로
 CAMERA_HEIGHT = 480           # 카메라 해상도 - 세로
 WINDOW_WIDTH = 1280           # GUI 창 전체 가로 크기
 WINDOW_HEIGHT = 720           # GUI 창 전체 세로 크기
-CAMERA_FLIP_HORIZONTAL = True # True: 좌우 반전 (웹캠 셀카 모드에서 자연스러운 조작)
+CAMERA_FLIP_VERTICAL = True   # True: 상하 반전 (XIAO ESP32-S3 카메라 모듈 보정)
 
 # =============================================================================
 # [녹화 설정] 작업 화면 자동 녹화
@@ -213,9 +215,15 @@ DEMO_RECIPE = [
 
 
 # =============================================================================
-# [카메라 소스 설정]
+# [카메라 소스 설정] - ESP32-S3 TCP 스트림
 # =============================================================================
-CAMERA_SOURCE = None     # None=자동탐색 / "http://IP:4747/video"=DroidCam Wi-Fi / 0=인덱스
+# camera_stream_tcp.ino가 동작하는 ESP32-S3의 IP/포트
+# 시리얼 모니터에서 IP 확인 후 변경하세요.
+CAMERA_TCP_IP   = "10.220.25.235"
+CAMERA_TCP_PORT = 8888
+TCP_RECV_TIMEOUT_SEC = 10.0       # 소켓 수신 타임아웃
+TCP_RECONNECT_DELAY_SEC = 3.0     # 끊김 시 재연결 대기 시간
+TCP_MAX_FRAME_BYTES = 200000      # 비정상 프레임 차단 임계값
 
 
 # =============================================================================
@@ -236,7 +244,7 @@ class CameraThread(QThread):
     def __init__(self):
         super().__init__()
         self._running = True
-        self.cap = None
+        self.sock = None
         self._last_log_time = 0
 
         # ----- MediaPipe 초기화 (한글 경로 등 런타임 오류 대비 try-except) -----
@@ -280,58 +288,89 @@ class CameraThread(QThread):
         self._current_fsm_state = state
 
     # =========================================================================
-    # [스레드 메인 루프]
+    # [스레드 메인 루프] - ESP32-S3 TCP 스트림 수신
     # =========================================================================
     def run(self):
-        """카메라를 열고, 프레임을 읽어서 처리한 뒤 시그널로 전달합니다."""
-        self.cap = self._try_open_camera()
-
+        """ESP32-S3에 TCP 연결하고 프레임을 수신하여 처리한 뒤 시그널로 전달합니다."""
         if self._mediapipe_ok:
             self.log_signal.emit("[MediaPipe] 손 추적 모듈 로드 완료.")
         else:
             self.log_signal.emit(
-                "[MediaPipe] 사용 불가! (미설치 또는 한글 경로 문제) "
-                "pip install mediapipe==0.10.14 또는 프로젝트를 영문 경로로 이동하세요."
+                "[MediaPipe] 사용 불가! (미설치 또는 버전 문제) "
+                "pip install mediapipe==0.10.14"
             )
 
         while self._running:
-            if self.cap is None or not self.cap.isOpened():
-                now = time.time()
-                if now - self._last_log_time > 5.0:
-                    self.log_signal.emit("[카메라] 연결이 끊어졌습니다. 재연결 시도 중...")
-                    self._last_log_time = now
-                time.sleep(1.0)
-                self.cap = self._try_open_camera()
+            # ----- TCP 연결 시도 -----
+            self.sock = self._connect_tcp()
+            if self.sock is None:
+                if not self._running:
+                    break
+                self.log_signal.emit(
+                    f"[카메라] 재연결 {TCP_RECONNECT_DELAY_SEC:.0f}초 후 재시도..."
+                )
+                time.sleep(TCP_RECONNECT_DELAY_SEC)
                 continue
 
-            ret, frame = self.cap.read()
+            # ----- 프레임 수신 루프 -----
+            try:
+                while self._running:
+                    # 4바이트 헤더(JPEG 길이) 수신
+                    header = self._recv_exact(4)
+                    if header is None:
+                        break
 
-            if ret:
-                # ============================================================
-                # [핵심] 프레임 처리: 반전 → MediaPipe 손 추적 → ROI 그리기
-                # ============================================================
-                frame = self._process_frame(frame)
+                    length = struct.unpack('<I', header)[0]
+                    if length == 0 or length > TCP_MAX_FRAME_BYTES:
+                        self.log_signal.emit(
+                            f"[카메라] 비정상 프레임 크기({length}). 재연결합니다."
+                        )
+                        break
 
-                # BGR → RGB 변환 후 QImage로 전달
-                rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-                h, w, ch = rgb_frame.shape
-                bytes_per_line = ch * w
-                qt_image = QImage(
-                    rgb_frame.data, w, h, bytes_per_line, QImage.Format_RGB888
+                    # JPEG 데이터 수신
+                    data = self._recv_exact(length)
+                    if data is None:
+                        break
+
+                    # JPEG → numpy 디코딩
+                    frame = cv2.imdecode(
+                        np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR
+                    )
+                    if frame is None:
+                        # 깨진 프레임은 건너뜀
+                        continue
+
+                    # ====================================================
+                    # [핵심] 프레임 처리: 반전 → MediaPipe 손 추적 → ROI 그리기
+                    # ====================================================
+                    frame = self._process_frame(frame)
+
+                    # BGR → RGB 변환 후 QImage로 전달
+                    rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+                    h, w, ch = rgb_frame.shape
+                    bytes_per_line = ch * w
+                    qt_image = QImage(
+                        rgb_frame.data, w, h, bytes_per_line, QImage.Format_RGB888
+                    )
+                    self.change_pixmap_signal.emit(qt_image)
+            except Exception as e:
+                if self._running:
+                    self.log_signal.emit(f"[카메라] 수신 오류: {e}")
+            finally:
+                if self.sock is not None:
+                    try:
+                        self.sock.close()
+                    except Exception:
+                        pass
+                    self.sock = None
+
+            if self._running:
+                self.log_signal.emit(
+                    f"[카메라] 스트림 끊김. {TCP_RECONNECT_DELAY_SEC:.0f}초 후 재연결..."
                 )
-                self.change_pixmap_signal.emit(qt_image)
-            else:
-                self.log_signal.emit("[카메라] 프레임 읽기 실패. 재연결 시도...")
-                time.sleep(0.5)
-                if self.cap is not None:
-                    self.cap.release()
-                self.cap = self._try_open_camera()
+                time.sleep(TCP_RECONNECT_DELAY_SEC)
 
-            self.msleep(33)
-
-        if self.cap is not None:
-            self.cap.release()
-            self.log_signal.emit("[카메라] 카메라 자원이 해제되었습니다.")
+        self.log_signal.emit("[카메라] 카메라 자원이 해제되었습니다.")
 
     # =========================================================================
     # [프레임 처리] MediaPipe 손 추적 + ROI 오버레이
@@ -349,9 +388,9 @@ class CameraThread(QThread):
         Returns:
             처리된 프레임 (numpy array, BGR)
         """
-        # ----- 1) 좌우 반전 -----
-        if CAMERA_FLIP_HORIZONTAL:
-            frame = cv2.flip(frame, 1)
+        # ----- 1) 상하 반전 (ESP32-S3 카메라 방향 보정) -----
+        if CAMERA_FLIP_VERTICAL:
+            frame = cv2.flip(frame, 0)
 
         h, w, _ = frame.shape
         finger_in_roi = ""       # 검지가 위치한 ROI id (없으면 빈 문자열)
@@ -467,73 +506,51 @@ class CameraThread(QThread):
         return frame
 
     # =========================================================================
-    # [카메라 연결]
+    # [TCP 연결] ESP32-S3 카메라 서버에 접속
     # =========================================================================
-    def _try_open_camera(self):
-        """카메라 연결을 시도합니다."""
-        source = CAMERA_SOURCE
-
-        if isinstance(source, str) and source.strip().lower().startswith("http"):
-            url = source.strip()
-            self.log_signal.emit(f"[카메라] DroidCam Wi-Fi 연결 시도: {url}")
-            cap = cv2.VideoCapture(url)
-            if cap.isOpened():
-                ret, _ = cap.read()
-                if ret:
-                    self.log_signal.emit("[카메라] DroidCam Wi-Fi 연결 성공!")
-                    return cap
-                cap.release()
+    def _connect_tcp(self):
+        """ESP32-S3에 TCP 연결을 시도합니다. 실패 시 None 반환."""
+        try:
             self.log_signal.emit(
-                "[카메라] DroidCam 연결 실패. 앱이 실행 중인지, IP/포트가 맞는지 확인하세요."
+                f"[카메라] ESP32-S3 TCP 연결 시도: {CAMERA_TCP_IP}:{CAMERA_TCP_PORT}"
             )
+            sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+            sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+            sock.settimeout(TCP_RECV_TIMEOUT_SEC)
+            sock.connect((CAMERA_TCP_IP, CAMERA_TCP_PORT))
+            self.log_signal.emit(
+                f"[카메라] ESP32-S3 연결 성공! ({CAMERA_TCP_IP}:{CAMERA_TCP_PORT})"
+            )
+            return sock
+        except Exception as e:
+            self.log_signal.emit(f"[카메라] TCP 연결 실패: {e}")
             return None
 
-        if isinstance(source, int):
-            for backend, name in [
-                (cv2.CAP_V4L2, "V4L2"),
-                (cv2.CAP_ANY, "기본"),
-            ]:
-                self.log_signal.emit(f"[카메라] 인덱스 {source} ({name}) 연결 시도...")
-                cap = self._open_camera_by_index(source, backend)
-                if cap is not None:
-                    return cap
-            return None
-
-        backends = [
-            (cv2.CAP_V4L2, "V4L2"),
-            (cv2.CAP_ANY, "기본"),
-        ]
-        for index in range(5):
-            for backend, name in backends:
-                cap = self._open_camera_by_index(index, backend)
-                if cap is not None:
-                    self.log_signal.emit(
-                        f"[카메라] 인덱스 {index} ({name}) 연결 성공!"
-                    )
-                    return cap
-
-        self.log_signal.emit(
-            "[카메라] 사용 가능한 카메라를 찾지 못했습니다. "
-            "DroidCam Wi-Fi 사용 시 main.py 상단 CAMERA_SOURCE에 URL을 입력하세요."
-        )
-        return None
-
-    def _open_camera_by_index(self, index, backend=cv2.CAP_ANY):
-        """지정된 인덱스로 카메라를 열고, 프레임 읽기 테스트 후 반환합니다."""
-        cap = cv2.VideoCapture(index, backend)
-        if not cap.isOpened():
-            return None
-        cap.set(cv2.CAP_PROP_FRAME_WIDTH, CAMERA_WIDTH)
-        cap.set(cv2.CAP_PROP_FRAME_HEIGHT, CAMERA_HEIGHT)
-        ret, _ = cap.read()
-        if ret:
-            return cap
-        cap.release()
-        return None
+    def _recv_exact(self, length):
+        """소켓에서 정확히 length 바이트를 읽어 반환합니다. 끊기면 None."""
+        data = b''
+        while len(data) < length:
+            if not self._running:
+                return None
+            try:
+                chunk = self.sock.recv(length - len(data))
+            except socket.timeout:
+                # 타임아웃이 나면 None을 반환해 재연결 트리거
+                self.log_signal.emit("[카메라] 수신 타임아웃")
+                return None
+            if not chunk:
+                return None
+            data += chunk
+        return data
 
     def stop(self):
         """스레드를 안전하게 종료합니다."""
         self._running = False
+        if self.sock is not None:
+            try:
+                self.sock.close()
+            except Exception:
+                pass
         self.wait()
 
 
@@ -607,6 +624,9 @@ class SafetyConsole(QMainWindow):
         self._append_log(f"[시스템] 시뮬레이션 모드: {IS_SIMULATION}")
         self._append_log(f"[시스템] MediaPipe 사용 가능: {MEDIAPIPE_AVAILABLE}")
         self._append_log(f"[시스템] ROI 경고 임계 시간: {ROI_THRESHOLD_SEC}초")
+        self._append_log(
+            f"[시스템] ESP32-S3 카메라: {CAMERA_TCP_IP}:{CAMERA_TCP_PORT} (TCP)"
+        )
         self._append_log("─" * 40)
         self._append_log("[ROI 설정] 감시 대상:")
         for roi in BUTTON_ROIS:
