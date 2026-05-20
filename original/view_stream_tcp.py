@@ -8,12 +8,12 @@ import threading
 import os
 
 # ESP32 IP
-ip = "10.220.25.235"
+ip = "10.111.10.235"
 port = 8888
 if len(sys.argv) > 1:
     ip = sys.argv[1]
 
-video_dir = "/home/pi/claude-project/camera_stream_tcp/recordings"
+video_dir = r"D:\claude\claude-project\original\recordings"
 os.makedirs(video_dir, exist_ok=True)
 
 timestamp = time.strftime('%Y%m%d_%H%M%S')
