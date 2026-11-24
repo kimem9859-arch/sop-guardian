@@ -656,6 +656,20 @@ LLM_KEEP_ALIVE   = -1
 LLM_WARM_TIMEOUT_SEC = 90.0
 LLM_FAIL_LIMIT   = 3             # 이만큼 이어 실패하면
 LLM_SKIP_SEC     = 60.0          # 이 시간 동안 LLM 을 건너뛰고 A 갈래로 답한다(질문마다 기다리지 않게)
+# 🔑 Claude API 를 먼저 묻고, 실패하면 위의 파이2(ollama)로 넘어간다(상위 specs/2026-11-24-음성비서-Claude연결-목소리-design.md §5).
+#    되돌리기 = SOP_LLM_BACKEND=local(오늘까지의 동작 그대로) · 키가 없으면 저절로 local.
+#    🔴 키 값은 여기 · 로그 · 저장소에 쓰지 않는다 — 환경변수 ANTHROPIC_API_KEY 또는 CLAUDE_KEY_FILE 에서만 읽는다.
+LLM_BACKEND        = os.environ.get("SOP_LLM_BACKEND", "claude")   # "claude" · "local"
+CLAUDE_KEY_FILE    = os.path.expanduser("~/.config/anthropic/key")
+# 모델 · 제한 시간 근거 = 조사/Claude연결-20261124/결과.md(세 모델을 같은 질문으로 잼 · 답이 맞는 것 가운데 빠른 것).
+CLAUDE_MODEL       = "claude-sonnet-5-5"
+CLAUDE_THINKING    = {"type": "between_tools"}    # 이 모델에서 생각을 끄는 설정(disabled 는 거절된다) · 노력도 high 이하에서만
+CLAUDE_EFFORT      = "low"
+# 🔑 3초 + 한 번 더 — 가끔 한 요청만 4~5초로 늘어진다(같은 질문을 다시 보내면 보통 1~2초). 4초 한 번으로 끊고 파이2 로
+#    넘기면 그 질문이 10~15초가 됐다(11-24 확인용 20개 중 3개 · 조사/Claude연결-20261124/결과.md). 두 번 다 안 되면 파이2.
+CLAUDE_TIMEOUT_SEC = 3.0
+CLAUDE_RETRIES     = 1
+CLAUDE_MAX_TOKENS  = 300      # 한 문장(60자 안팎)에 넉넉히 — 길이는 voice_card.shorten 이 보장한다
 
 # =============================================================================
 # [음성비서 ↔ 펌웨어 한도] — 🔴 glass_voice.ino 의 MAX_SAMPLE(MAX_SEC × MAX_RATE)·레이트 범위와 같아야 한다.

@@ -92,7 +92,7 @@ def test_client_skip_and_rewarm():
         return warm_ok[0], {"예열_ms": 1}
 
     c = voice_llm.LlmClient(ask_fn=fake_ask, warm_fn=fake_warm, fail_limit=3, skip_sec=60,
-                            clock=lambda: t[0])
+                            clock=lambda: t[0], backend="local")   # 🔑 로컬 갈래 시험 — 진짜 Claude 에 닿지 않게
     text, m = c.ask("카드", "질문")
     check(text is None and m["LLM오류"] == "예열 전" and calls["ask"] == 0, "예열 전에는 묻지 않는다")
     _wait_idle(c)

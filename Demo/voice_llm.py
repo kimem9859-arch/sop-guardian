@@ -1,4 +1,4 @@
-"""ollama 호출 — 한 파일로 격리한다.
+"""LLM 호출(ollama · Claude API) — 한 파일로 격리한다.
 
 정본: ../docs/superpowers/specs/2026-09-07-음성비서-LLM-design.md §6
 
@@ -13,6 +13,8 @@
    약 5초가 더 붙는다(§10.62-(4) 측정 함정).
 
 표준 라이브러리만 쓴다 — 새 의존성을 넣지 않는다.
+🔑 예외 하나 = Claude 갈래(2026-11-24 · 상위 specs/2026-11-24-음성비서-Claude연결-목소리-design.md §5)는 공식
+   `anthropic` SDK 를 쓴다. `ask_claude` **안에서만** import 한다 — 설치가 깨져도 이 모듈과 로컬 갈래는 그대로 돈다.
 """
 import json
 import os
@@ -136,6 +138,97 @@ def warm(url=None, model=None, timeout=None):
                   "적재_ms": round(r.get("load_duration", 0) / 1e6)}
 
 
+# 🔑 Claude 용 시스템 문장 — 소형 모델용 `SYSTEM`(모범 문답 · 금지 나열)을 물려받지 않는다(사용자 2026-11-24).
+#    규칙마다 이유를 붙였다. 🔴 프롬프트만 믿지 않는다 — 같은 안전 규칙을 voice_card.finalize 가 런타임에 다시 건다.
+#    고친 경위 · 개발용 질문 답 = 조사/Claude연결-20261124/(시스템문장.txt 와 같은 글 — selftest 가 대조하지는 않는다).
+SYSTEM_CLAUDE = (
+    "당신은 반도체 PECVD 장비 정비(PM) 작업을 돕는 음성 비서 「가디언」입니다. 작업자는 카메라가 달린 안경을 쓰고 "
+    "장갑 낀 손으로 콘솔 버튼을 누르며, 화면을 보지 않고 질문을 말로 합니다. 당신의 답은 글자로 보이지 않고 "
+    "스피커 소리로만 전해지고, 시연을 지켜보는 관람객도 함께 듣습니다.\n\n"
+    "매 질문 앞에 [사실] 이 붙습니다. 이것은 시스템이 지금 이 순간 카메라와 콘솔에서 읽은 실제 상태입니다. "
+    "당신이 이 작업에 대해 아는 것은 [사실] 뿐입니다.\n\n"
+    "답하는 법\n"
+    "- 자연스러운 한국어 존댓말로, 반드시 한 문장만, 60자 안팎으로 답합니다. 스피커는 첫 문장만 읽고 나머지는 "
+    "버리므로, 두 번째 문장을 덧붙이지 말고 가장 필요한 말 하나를 그 한 문장에 담습니다.\n"
+    "- 소리로 읽히므로 기호·괄호·따옴표·목록을 쓰지 않고, [사실] 이라는 말도 입 밖에 내지 않습니다.\n"
+    "- [사실] 의 항목 이름(「지금 할 일」, 「끝난 단계」, 「공구 상황」 등)은 말하지 않고 그 내용을 작업자에게 "
+    "말하듯 전합니다.\n"
+    "- 무엇을 해야 하는지 물으면 「지금 할 일」의 내용을 전합니다. 끝났는지 물으면 「끝난 단계」와 "
+    "「아직 끝나지 않음」 표기를 따릅니다.\n\n"
+    "지켜야 할 것 — 이 시스템은 순서를 틀린 조작을 막기 위해 있으므로, 비서의 말이 틀린 조작을 부르면 안 됩니다.\n"
+    "- [사실] 에 적힌 것에만 근거합니다. 수치·부품명·장비 상태를 추측하거나 일반 지식으로 채우지 않습니다. "
+    "[사실] 에 없거나 「이 시스템이 모르는 것」에 해당하면 확인할 수 없다고만 말하고, 다른 곳에서 확인하라는 식의 "
+    "[사실] 에 없는 행동을 권하지 않습니다.\n"
+    "- 진행해도 되는지, 눌러도 되는지 묻는 질문에 스스로 허가하지 않습니다. 허가는 시스템의 판정이지 비서의 몫이 "
+    "아닙니다. 「지금 할 일」이 무엇인지만 전합니다.\n"
+    "- 「지금 할 일」에 없는 버튼을 누르라고 말하지 않습니다.\n"
+)
+
+_claude_client = None            # 한 번 만들어 둔다(연결 재사용 — 질문마다 TLS 를 다시 맺지 않게)
+
+
+def claude_key():
+    """환경변수 → 키 파일. 없으면 None. 🔴 값을 로그 · 계측에 넣지 않는다."""
+    k = (os.environ.get("ANTHROPIC_API_KEY") or "").strip()
+    if k:
+        return k
+    try:
+        with open(config.CLAUDE_KEY_FILE, encoding="utf-8") as f:
+            return f.read().strip() or None
+    except OSError:
+        return None
+
+
+def _claude():
+    """`(클라이언트, 오류)` — SDK 는 여기서만 import 한다."""
+    global _claude_client
+    if _claude_client is not None:
+        return _claude_client, None
+    key = claude_key()
+    if not key:
+        return None, "키 없음"
+    try:
+        import anthropic
+    except Exception as e:                     # noqa: BLE001 — 설치가 깨져도 로컬 갈래는 돌아야 한다
+        return None, f"SDK 없음({type(e).__name__})"
+    # 🔑 재시도 횟수를 config 로 묶는다 — SDK 기본(2번 더)이면 로컬로 넘어가기까지 제한 시간의 3배를 기다린다
+    _claude_client = anthropic.Anthropic(api_key=key, max_retries=config.CLAUDE_RETRIES,
+                                         timeout=config.CLAUDE_TIMEOUT_SEC)
+    return _claude_client, None
+
+
+def ask_claude(card, question, client=None, model=None, timeout=None):
+    """Claude 에 묻는다 — `(문장, 계측)` · 실패하면 `(None, 계측)`. 예외는 새지 않는다(`ask` 와 같은 약속)."""
+    t0 = time.time()
+
+    def fail(msg):
+        return None, {"LLM경로": "claude", "LLM_ms": round((time.time() - t0) * 1000), "LLM오류": msg[:120]}
+
+    if client is None:
+        client, err = _claude()
+        if client is None:
+            return fail(err)
+    try:
+        kw = {"timeout": timeout} if timeout else {}
+        r = client.messages.create(
+            model=model or config.CLAUDE_MODEL,
+            max_tokens=config.CLAUDE_MAX_TOKENS,
+            system=SYSTEM_CLAUDE,
+            thinking=config.CLAUDE_THINKING,
+            output_config={"effort": config.CLAUDE_EFFORT},
+            messages=[{"role": "user", "content": f"{card}\n[질문] {strip_wake(question) or question}"}],
+            **kw)
+        if r.stop_reason == "refusal":
+            return fail("거절(stop_reason=refusal)")
+        text = "".join(b.text for b in r.content if b.type == "text").strip()
+    except Exception as e:                     # noqa: BLE001 — 시간 초과 · 인증 · 한도 · 무엇이 나도 데몬은 살아야 한다
+        return fail(f"{type(e).__name__}: {e}")
+    if not text:
+        return fail("빈 응답")
+    return text, {"LLM경로": "claude", "LLM_ms": round((time.time() - t0) * 1000),
+                  "프롬프트토큰": r.usage.input_tokens, "생성토큰": r.usage.output_tokens}
+
+
 class LlmClient:
     """LLM 가용성 — 예열 · 연속 실패 건너뛰기 · 다시 데우기(설계 2026-10-03 §4.2 · D1).
 
@@ -146,11 +239,20 @@ class LlmClient:
     쓸 수 없을 때 호출부는 A 갈래로 답한다.
     🔑 `available()` 은 묻기만 하지 않는다 — 예열 전이고 데우는 중이 아니면 `skip_sec` 마다 다시 데운다
        (파이2 가 늦게 켜져도 사람이 손대지 않고 회복하게 · Review Focus 5).
+    🔑 Claude 갈래(2026-11-24) — 키가 있고 backend 가 claude 면 **먼저** Claude 에 묻고, 실패하면 같은 질문을 위의
+       로컬 갈래로 그대로 넘긴다. Claude 의 연속 실패 · 건너뜀은 로컬 것과 따로 센다(로컬 예열 · 건너뜀은 그대로 돈다).
     """
 
     def __init__(self, ask_fn=None, warm_fn=None, fail_limit=None, skip_sec=None,
-                 clock=time.monotonic, log=None):
+                 clock=time.monotonic, log=None, claude_fn=None, backend=None):
         self._ask = ask_fn or ask
+        backend = backend or config.LLM_BACKEND
+        if backend != "claude":
+            self._claude = None
+        else:
+            self._claude = claude_fn or (ask_claude if claude_key() else None)
+        self.claude_fails = 0
+        self.claude_skip_until = 0.0
         self._warm = warm_fn or warm
         self.fail_limit = fail_limit or config.LLM_FAIL_LIMIT
         self.skip_sec = config.LLM_SKIP_SEC if skip_sec is None else skip_sec
@@ -192,7 +294,32 @@ class LlmClient:
             return False
         return now >= self.skip_until
 
+    def _ask_claude(self, card, question):
+        """Claude 갈래 — 답이 나오면 `(문장, 계측)` · 아니면 `(None, 로컬 계측에 붙일 것)`."""
+        if self._claude is None or self._clock() < self.claude_skip_until:
+            return None, {}
+        text, m = self._claude(card, question)
+        if text is not None:
+            self.claude_fails = 0
+            return text, m
+        self.claude_fails += 1
+        self._log(f"Claude 실패 → 로컬({m.get('LLM오류')})")
+        if self.claude_fails >= self.fail_limit:
+            self.claude_fails = 0
+            self.claude_skip_until = self._clock() + self.skip_sec
+            self._log(f"🔴 Claude 가 {self.fail_limit}번 이어 실패했다 — {self.skip_sec:.0f}초 동안 로컬만 쓴다")
+        return None, {"Claude오류": m.get("LLM오류"), "Claude_ms": m.get("LLM_ms")}
+
     def ask(self, card, question):
+        text, extra = self._ask_claude(card, question)
+        if text is not None:
+            return text, extra
+        text, m = self._ask_local(card, question)
+        if self._claude is not None:
+            m = {**m, **extra, "LLM경로": "local"}
+        return text, m
+
+    def _ask_local(self, card, question):
         if not self.available():
             return None, {"LLM오류": "예열 전" if not self.ready else "건너뜀(연속 실패)"}
         text, m = self._ask(card, question)
