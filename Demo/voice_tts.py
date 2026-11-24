@@ -207,6 +207,28 @@ def frame(pcm, rate):
             + struct.pack("<I", chk) + b"P\n")
 
 
+def densify(pcm, factor=None):
+    """작은 소리를 끌어올린다 — 봉우리는 그대로 두고 평균 크기만 factor 배(tanh 로 봉우리 쪽을 부드럽게 누른다).
+
+    펌웨어가 소리마다 봉우리를 음량 단계 값에 맞추므로(TARGET), 평균이 오른 만큼 크게 들린다. factor <= 1 · 무음이면 그대로.
+    """
+    import numpy as np
+    import config
+    factor = config.SPK_DENSE if factor is None else factor
+    x = np.frombuffer(pcm, dtype="<i2").astype(np.float64)
+    peak = np.abs(x).max() if x.size else 0
+    if factor <= 1 or peak < 1:
+        return pcm
+    x /= peak
+    base = np.sqrt((x ** 2).mean())
+    lo, hi = 0.01, 50.0
+    for _ in range(24):                              # 누르는 세기 k — 이분법(평균 크기는 k 에 단조 증가)
+        k = (lo + hi) / 2
+        y = np.tanh(k * x) / np.tanh(k)
+        lo, hi = (k, hi) if np.sqrt((y ** 2).mean()) / base < factor else (lo, k)
+    return (y * peak).astype("<i2").tobytes()        # 봉우리 = 원래 봉우리(값 범위를 넘지 않는다)
+
+
 def fit(pcm, rate):
     """펌웨어 한도에 맞춘다 — `(pcm, rate)` · 낮춰도 안 들어가면 None.
 

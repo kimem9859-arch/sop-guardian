@@ -61,7 +61,7 @@ CHIME_MUTE_SEC = 0.8  # 🔴 띠링을 낸 뒤 이만큼 들어온 소리는 버
                       #    마이크 바로 옆이라 띠링이 말소리의 약 8배로 되들어와 「에·아·딱」으로 받아써졌다. 깨어난 창
                       #    안이라 두 글자(「아아」)로 받아써지면 질문으로 LLM 에 간다. 띠링 0.43초 + 전송·울림 여유.
                       #    띠링이 끝난 뒤 사람이 질문을 시작하기까지는 최소 약 0.8초였다(10/8 녹음) · 0 = 끔
-VOLUME     = 2        # 🔑 펌웨어 음량 1~5(진폭 2000·4000·6000·9000·13000 — 소리마다 봉우리를 이 값으로 키운다).
+VOLUME     = config.SPK_VOLUME        # 🔑 펌웨어 음량 1~5(진폭 2000·4000·6000·9000·13000 — 소리마다 봉우리를 이 값으로 키운다).   # 🔑 SOP_SPK_VOLUME=1~5 로 바꿔 켠다(2026-11-24 · 손에 든 안경 · 행사장)
                       #    2026-09-07 옛 목소리(kss)는 3 이 작아 5 로 올렸다 → 2026-10-11 새 목소리(Supertonic 2)는
                       #    같은 단계에서 약 1.45배 크게 들려 귀 옆에서 컸다 — 5·4·3·2 를 차례로 들어 보고 2(사용자)
 VAD_HOP_SEC = 0.25    # 🔑 새 소리가 이만큼 쌓였을 때만 판정한다 — 512샘플 조각마다 버퍼 전체를 다시 보던
@@ -274,11 +274,13 @@ def transcribe(rec, samples):
     return st.result.text
 
 
-def wav_payload(path):
-    """펌웨어의 `W`+`P` 프레임을 만든다. 체크섬은 펌웨어 checksum() 과 같아야 한다."""
+def wav_payload(path, dense=False):
+    """펌웨어의 `W`+`P` 프레임을 만든다. 체크섬은 펌웨어 checksum() 과 같아야 한다. dense = 작은 소리 끌어올림(voice_tts.densify)."""
     with wave.open(path) as w:
         rate = w.getframerate()
         raw = w.readframes(w.getnframes())
+    if dense:
+        raw = voice_tts.densify(raw)
     a = array.array("h")
     a.frombytes(raw)
     chk = sum(v & 0xFFFF for v in a) & 0xFFFFFFFF
@@ -596,7 +598,7 @@ class Speaker:
         self.last_stopped = False
         path = os.path.join(WAV_DIR, f"{key}.wav")
         try:
-            body, sec = wav_payload(path)
+            body, sec = wav_payload(path, dense=True)
         except Exception as e:                               # noqa: BLE001
             # 🔑 읽는 단계의 모든 실패를 잡는다 — 16비트가 아닌 wav(홀수 길이 ValueError)·rate 0
             #    (ZeroDivisionError)도 데몬을 죽이지 않는다(④ 사소 4).
@@ -1168,6 +1170,7 @@ class Assistant:
             return
         pcm, rate, sec = got
         n = len(pcm) // 2
+        pcm = voice_tts.densify(pcm)            # 🔑 작은 소리 끌어올림(config.SPK_DENSE · 길이는 그대로)
         fitted = voice_tts.fit(pcm, rate)       # 🔑 한도를 넘는 긴 답만 레이트를 낮춘다(평소 답은 그대로)
         if fitted and fitted[1] != rate:
             m["레이트낮춤"] = [rate, fitted[1]]
