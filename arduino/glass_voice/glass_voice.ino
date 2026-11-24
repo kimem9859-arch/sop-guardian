@@ -98,6 +98,12 @@ Preferences prefs;
 #define SPK_LRC    2    // D1
 #define SPK_DIN    3    // D2
 
+// 🔑 와이파이 송신 세기 = 15dBm(2026-11-24) — 기본값(약 20dBm)에서는 영상을 보내는 동안 스피커 소리 전체가 「지지직」거렸다.
+//    측정 = 1kHz 순음 밖 잡음이 바탕의 몇 배인가(안경 마이크 · 영상 받는 중 · 조사/가디언목소리-20261124/훑기2.py):
+//      재시작 직후(기본) 548 · 610배 → 15dBm 으로 낮추면 8 ~ 11배(영상 없을 때 34 ~ 54배와 같은 수준 · 귀로 깨끗했던 조건)
+//    🔴 19.5dBm(78)을 재시작 직후에 주면 그대로 지지직(610배)이었다 — 낮춰야 한다. 영상 속도는 15dBm 에서 그대로(약 20fps · 공유기 가까이).
+//    되돌리기 = 이 줄을 WIFI_POWER_19_5dBm 로 · 실행 중 시험 = 명령 `T <값>`.
+#define GLASS_TX_POWER WIFI_POWER_15dBm
 static const uint32_t RATE       = 16000;        // 🔴 마이크 고정 (설계 §8.2)
 static const uint32_t MAX_SEC    = 10;
 static const uint32_t MAX_RATE   = 24000;
@@ -465,6 +471,11 @@ static void handleCmd(char c) {
   else if (c == 'C')   { readLine(50); closeChime(); }   // 🔑 옛 펌웨어는 C 를 모르면 그냥 지나간다(파이를 먼저 넣어도 된다)
   else if (c == 'r')   { record(3); if (hasRec) { delay(200); play(); } }
   else if (c == 'p')   { play(); }
+  else if (c == 'T') {                                   // 🔧 진단(2026-11-24 지지직) — 와이파이 송신 세기(0.25dBm 단위 · 8~84 · 재시작하면 GLASS_TX_POWER 로)
+    int q = readLine(200).toInt();
+    bool ok = WiFi.setTxPower((wifi_power_t)q);
+    io->printf("[진단] 송신 세기 %d(%.1fdBm) %s · 지금 %d\n", q, q / 4.0, ok ? "ok" : "실패", (int)WiFi.getTxPower());
+  }
   else if (c >= '1' && c <= '5') {
     volIdx = c - '1';
     Serial.printf("[음량] 목표 진폭 %d (단계 %d/5)\n", TARGET[volIdx], volIdx + 1);
@@ -886,6 +897,8 @@ void setup() {
   }
 
   connectWiFiByPriority();
+  WiFi.setTxPower(GLASS_TX_POWER);   // 🔑 지지직 대책 — 와이파이가 시작된 뒤에 줘야 먹는다(상수 주석)
+  Serial.printf("[wifi] 송신 세기 %.1fdBm\n", (int)WiFi.getTxPower() / 4.0);
 
   if (MDNS.begin(MDNS_HOSTNAME)) {
     Serial.printf("mDNS ready: %s.local\n", MDNS_HOSTNAME);
@@ -903,7 +916,10 @@ void setup() {
   // ── 오디오 추가분 ──
   // 🔴 업링크를 코어 1 에 붙인다 — 카메라 캡처가 코어 0 우선순위 5 에 있어서
   //    같은 코어에 두면 프레임을 민다.
-  xTaskCreatePinnedToCore(audioCmdTask,  "audiocmd", 8192, NULL, 2, NULL, 0);
+  // 🔑 스피커(명령) 작업 = 코어 1 · 우선순위 6(2026-11-24) — 종전 코어 0 · 우선 2 는 카메라 캡처(코어 0 · 우선 5)와 와이파이에 밀려
+  //    영상 송출 중 소리 전체가 「지지직」거렸다(순음 밖 잡음이 영상 없을 때의 약 10배 · 조사/가디언목소리-20261124/순음재기.py).
+  //    I2S 쓰기는 거의 내내 막혀 기다리므로 우선순위를 올려도 송신(코어 1 · 우선 5)을 거의 밀지 않는다.
+  xTaskCreatePinnedToCore(audioCmdTask,  "audiocmd", 8192, NULL, 6, NULL, 1);
   xTaskCreatePinnedToCore(micUplinkTask, "micup",    8192, NULL, 2, NULL, 1);
   Serial.println("[audio] 서버 준비 — 8889 마이크 업링크 · 8890 명령/스피커");
 }
