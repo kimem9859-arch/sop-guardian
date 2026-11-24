@@ -1022,7 +1022,7 @@ def _past_only(text, facts):
             and not any(n in text for n in names) and not _ALL_SAID.search(text))
 
 
-def finalize(raw, facts, question=None):
+def finalize(raw, facts, question=None, max_chars=None):
     """LLM 원문 → 말할 문장 `(문장, 출처, 걸린 규칙)`.
 
     출처 = "LLM" · "대체-안전규칙" · "대체-길이" · "빈답"(문장 None).
@@ -1068,6 +1068,6 @@ def finalize(raw, facts, question=None):
         return tool_sentence(facts["공구상황"]), "대체-안전규칙", bad
     if bad:
         return fallback_sentence(facts), "대체-안전규칙", bad
-    if len(said) > ANSWER_MAX_CHARS:
+    if len(said) > (max_chars or ANSWER_MAX_CHARS):     # 🔑 max_chars = Claude 답일 때 호출부가 넘긴다(config.CLAUDE_ANSWER_MAX_CHARS)
         return fallback_sentence(facts), "대체-길이", ["길이"]
     return said, "LLM", []

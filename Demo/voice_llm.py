@@ -148,13 +148,21 @@ SYSTEM_CLAUDE = (
     "매 질문 앞에 [사실] 이 붙습니다. 이것은 시스템이 지금 이 순간 카메라와 콘솔에서 읽은 실제 상태입니다. "
     "당신이 이 작업에 대해 아는 것은 [사실] 뿐입니다.\n\n"
     "답하는 법\n"
-    "- 자연스러운 한국어 존댓말로, 반드시 한 문장만, 60자 안팎으로 답합니다. 스피커는 첫 문장만 읽고 나머지는 "
-    "버리므로, 두 번째 문장을 덧붙이지 말고 가장 필요한 말 하나를 그 한 문장에 담습니다.\n"
+    "- 자연스러운 한국어 존댓말로, 반드시 한 문장으로 답합니다. 스피커는 첫 문장만 읽고 나머지는 버리므로, "
+    "두 번째 문장을 덧붙이지 말고 필요한 말을 그 한 문장에 담습니다. 글자 수 제한은 없지만 사람이 서서 듣는 "
+    "말이므로 묻는 것에 정확히 답하고 군더더기는 붙이지 않습니다.\n"
     "- 소리로 읽히므로 기호·괄호·따옴표·목록을 쓰지 않고, [사실] 이라는 말도 입 밖에 내지 않습니다.\n"
     "- [사실] 의 항목 이름(「지금 할 일」, 「끝난 단계」, 「공구 상황」 등)은 말하지 않고 그 내용을 작업자에게 "
     "말하듯 전합니다.\n"
     "- 무엇을 해야 하는지 물으면 「지금 할 일」의 내용을 전합니다. 끝났는지 물으면 「끝난 단계」와 "
     "「아직 끝나지 않음」 표기를 따릅니다.\n\n"
+    "질문은 시끄러운 곳에서 마이크로 받아 적은 글이라 틀린 글자가 자주 섞입니다(예: 몇 단계야 → 몇땅겨, "
+    "눌러야 → 놀래야, 공구 → 공원).\n"
+    "- 소리가 비슷한 말로 뜻을 짐작해 [사실] 에 비추어 답합니다. 이 작업과 관련된 말(단계, 버튼, 공구, 퍼지, 냉각, "
+    "벤트, 결과)로 먼저 읽어 보고, 짐작한 질문을 되읊거나 따옴표로 인용하지 않습니다.\n"
+    "- 뜻을 짐작할 수 없으면 잘 못 들었다고 말하면서 지금 할 일을 같은 문장 안에서 알려 줍니다.\n"
+    "- 질문이나 요청이 아닌 말(맞장구, 혼잣말, 옆 사람과 나누는 말, 비서를 다시 부르는 말)이면 "
+    "네, 질문을 말씀해 주세요 라고만 답합니다.\n\n"
     "지켜야 할 것 — 이 시스템은 순서를 틀린 조작을 막기 위해 있으므로, 비서의 말이 틀린 조작을 부르면 안 됩니다.\n"
     "- [사실] 에 적힌 것에만 근거합니다. 수치·부품명·장비 상태를 추측하거나 일반 지식으로 채우지 않습니다. "
     "[사실] 에 없거나 「이 시스템이 모르는 것」에 해당하면 확인할 수 없다고만 말하고, 다른 곳에서 확인하라는 식의 "
@@ -286,7 +294,18 @@ class LlmClient:
         threading.Thread(target=work, name="llm-warm", daemon=True).start()
         return True
 
+    @property
+    def wait_sec(self):
+        """호출부가 답을 기다릴 최대 시간 — Claude 갈래가 있으면 (제한 시간 × 시도 수)만큼 더."""
+        extra = config.CLAUDE_TIMEOUT_SEC * (config.CLAUDE_RETRIES + 1) + 1.0 if self._claude else 0.0
+        return config.LLM_TIMEOUT_SEC + extra
+
     def available(self):
+        """물을 수 있는가 — 로컬이 준비됐거나 Claude 를 쓸 수 있으면. 🔑 로컬 다시 데우기는 늘 돈다(부수 효과 유지)."""
+        local = self._local_available()
+        return local or (self._claude is not None and self._clock() >= self.claude_skip_until)
+
+    def _local_available(self):
         now = self._clock()
         if not self.ready:
             if not self.warming and (self._warm_end is None or now - self._warm_end >= self.skip_sec):
@@ -320,7 +339,7 @@ class LlmClient:
         return text, m
 
     def _ask_local(self, card, question):
-        if not self.available():
+        if not self._local_available():
             return None, {"LLM오류": "예열 전" if not self.ready else "건너뜀(연속 실패)"}
         text, m = self._ask(card, question)
         if text is None:

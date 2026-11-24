@@ -193,9 +193,66 @@ def test_client():
         config.CLAUDE_KEY_FILE = old[1]
 
 
+def test_limits():
+    print("\n[9] 가용성 · 기다리는 시간")
+    c, calls, now, logs = mk(OK, ready=False)
+    c.warming = True
+    check(c.available(), "로컬이 예열 전이어도 Claude 가 있으면 물을 수 있다")
+    c.claude_skip_until = now[0] + 10
+    check(not c.available(), "Claude 건너뜀 + 로컬 예열 전 → 못 묻는다")
+    c, calls, now, logs = mk(None, backend="local", ready=False)
+    c.warming = True
+    check(not c.available(), "local · 예열 전 → 못 묻는다(오늘과 같음)")
+    check(c.wait_sec == config.LLM_TIMEOUT_SEC, "local 의 기다리는 시간은 그대로")
+    c, calls, now, logs = mk(OK)
+    check(c.wait_sec > config.LLM_TIMEOUT_SEC + config.CLAUDE_TIMEOUT_SEC, "Claude 갈래가 있으면 더 기다린다")
+
+    print("\n[10] 답 길이 — Claude 답은 60자 한도를 받지 않는다")
+    import voice_card
+    facts = {"세션": True, "완료": False}
+    long = "지금은 2단계 펌프 퍼지가 진행 중이고 앞에 보이는 렌치를 손으로 쥐고 약 6초 동안 기다리시면 자동으로 3단계 전극 냉각으로 넘어갑니다."
+    check(len(long) > voice_card.ANSWER_MAX_CHARS, f"시험 문장이 60자를 넘는다({len(long)}자)")
+    orig = voice_card.check_safety, voice_card.fallback_sentence, voice_card.asked_progress
+    voice_card.check_safety = lambda *a, **k: []
+    voice_card.fallback_sentence = lambda f: "대체 문장."
+    voice_card.asked_progress = lambda *a, **k: None
+    try:
+        check(voice_card.finalize(long, facts)[1] == "대체-길이", "한도를 안 넘기면(로컬) 지금처럼 대체")
+        said, src, bad = voice_card.finalize(long, facts, max_chars=config.CLAUDE_ANSWER_MAX_CHARS)
+        check(said == long and src == "LLM", "Claude 한도를 넘기면 그대로 말한다")
+        huge = long[:-1] + "고 " + long          # 한 문장으로 이어 붙인다(마침표가 있으면 첫 문장만 남는다)
+        check(len(huge) > config.CLAUDE_ANSWER_MAX_CHARS
+              and voice_card.finalize(huge, facts, max_chars=config.CLAUDE_ANSWER_MAX_CHARS)[1] == "대체-길이", "터무니없이 길면 대체")
+    finally:
+        voice_card.check_safety, voice_card.fallback_sentence, voice_card.asked_progress = orig
+
+    print("\n[11] 긴 소리 — 레이트를 낮춰 한도에 맞춘다")
+    try:
+        import numpy as np
+        import voice_tts
+    except Exception as e:   # noqa: BLE001
+        print(f"  ⏭ numpy 없음 — 건너뜀({e})")
+        return
+    def tone(sec, rate=22050):
+        t = np.arange(int(sec * rate)) / rate
+        return voice_tts.to_pcm(0.5 * np.sin(2 * np.pi * 440 * t))
+    short = tone(5)
+    check(voice_tts.fit(short, 22050) == (short, 22050), "한도 안이면 한 샘플도 안 바뀐다")
+    got = voice_tts.fit(tone(14), 22050)
+    check(got is not None and got[1] == config.TTS_LONG_RATE and voice_tts.fits(len(got[0]) // 2, got[1]), "14초 → 16000Hz 로 들어간다")
+    if got:
+        y = np.frombuffer(got[0], dtype="<i2").astype(np.float32)
+        check(abs(len(y) / got[1] - 14) < 0.01, f"길이가 그대로({len(y) / got[1]:.2f}초)")
+        seg = y[4000:4000 + 16000]
+        f = np.abs(np.fft.rfft(seg)).argmax()
+        check(abs(f - 440) <= 2 and 0.4 < np.abs(seg).max() / 32767 < 0.6, f"음높이 · 크기가 그대로({f}Hz)")
+    check(voice_tts.fit(tone(16), 22050) is None, "16초는 낮춰도 안 들어간다 → None")
+
+
 def main():
     test_ask_claude()
     test_client()
+    test_limits()
     print()
     if _fails:
         print(f"❌ 실패 {len(_fails)}건")

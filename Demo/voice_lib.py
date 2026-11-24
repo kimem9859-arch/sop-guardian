@@ -31,6 +31,9 @@ WAKE_PREFIXES = ("가디", "카디", "가지언", "아디언")
 #    「아니야」류도 넣는다(2026-10-13 사용자 — 녹음 4세트 소음에서 놓친 호출 15 중 14 · 대가 = 지난 로그에서 대화로
 #    보이는 「아니야」 약 4건 → 헛띠링 + 20초 대화창에 옆 말이 질문으로 갈 수 있음 · 실물 시험으로 확인).
 LOST_WAKE = ("어디야", "아디야", "아디안", "아미안", "아니야", "아니한", "어디한")
+# 🔑 기본 끔(2026-11-24 사용자) — 10월 기록 호출 208번 중 15번이 「아니야」 · 「어디야」 헛호출이었고, 관람객이 곁에서
+#    말하는 행사장에서는 더 잦다. 대가 = 첫소리를 놓친 부름을 못 살린다(다시 부르면 된다). 켜기 = SOP_LOST_WAKE=1.
+LOST_WAKE_ON = os.environ.get("SOP_LOST_WAKE", "0") != "0"
 
 # 공구 질문 — 🔑 「보이다」 계열이 하나라도 있으면 그것만으로 인정한다.
 #    2026-09-07 실HW 에서 두 번 놓쳤다:
@@ -62,7 +65,7 @@ def is_wake(text):
        오호출 실측이 먼저다(설계 D8).
     """
     n = _norm(text)
-    return any(w in n for w in WAKE_PREFIXES) or n.startswith(LOST_WAKE)
+    return any(w in n for w in WAKE_PREFIXES) or (LOST_WAKE_ON and n.startswith(LOST_WAKE))
 
 
 # 🔑 접두 + 실제로 들린 뒤 음절(is_wake 시험의 변형들 — 언·건·얀·현·연·안·야·아·원·오 · 관 = 2026-10-12 ⑤음성 5번)
@@ -78,7 +81,7 @@ def strip_wake(text):
     🔑 뒤 음절은 들린 변형만 지운다 — 아무 음절이나 지우면 붙여 쓴 「가디다음…」이 「음…」이 된다(최종 리뷰 minor).
        목록 밖 변형은 한 음절이 남을 뿐이다(먹는 것보다 덜 해롭다 · 판정은 is_wake 가 따로 한다).
     """
-    return _WAKE_RE.sub("", _LOST_RE.sub("", text or "")).strip()
+    return _WAKE_RE.sub("", _LOST_RE.sub("", text or "") if LOST_WAKE_ON else (text or "")).strip()
 
 
 def is_tool_question(text):

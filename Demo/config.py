@@ -564,6 +564,7 @@ TTS_ST_DIR   = os.path.expanduser("~/env/tts/supertonic-2")  # 모델 정본 = �
 TTS_ST_VOICE = "F1"
 TTS_ST_STEPS = 4
 TTS_ST_SPEED = 1.25
+TTS_LONG_RATE = 16000    # 🔑 답이 펌웨어 한도(24만 샘플 = 22050Hz 로 10.9초)를 넘을 때만 이 레이트로 낮춰 보낸다 → 15초(펌웨어 무변경 · 11-24)
 TTS_OUT_RATE = 22050     # 🔴 펌웨어 상한 VOICE_FW_RATE_MAX(24000) 안 · 지금 고정 wav 와 같은 레이트(알림 경로 무변경)
 # 🔑 센 소리(쓰·시·초) 줄이기(2026-10-11 · 사용자 「센 발음(고음)만 깍아 낼 순 없나」) — 새 목소리는 센 소리의 힘이 6~8kHz 에
 #    몰려(옛 kss 0.1%) 귀 옆 작은 스피커에서 날카롭게 튀었다. 20ms 조각마다 이 위 성분 비율을 보고 센 소리 순간만 그
@@ -665,10 +666,14 @@ CLAUDE_KEY_FILE    = os.path.expanduser("~/.config/anthropic/key")
 CLAUDE_MODEL       = "claude-sonnet-5-5"
 CLAUDE_THINKING    = {"type": "between_tools"}    # 이 모델에서 생각을 끄는 설정(disabled 는 거절된다) · 노력도 high 이하에서만
 CLAUDE_EFFORT      = "low"
-# 🔑 3초 + 한 번 더 — 가끔 한 요청만 4~5초로 늘어진다(같은 질문을 다시 보내면 보통 1~2초). 4초 한 번으로 끊고 파이2 로
-#    넘기면 그 질문이 10~15초가 됐다(11-24 확인용 20개 중 3개 · 조사/Claude연결-20261124/결과.md). 두 번 다 안 되면 파이2.
-CLAUDE_TIMEOUT_SEC = 3.0
+# 🔑 5초 + 한 번 더 — 가끔 한 요청만 4~6초로 늘어진다(사용자 11-24 「이 정도 늘어짐은 괜찮다 · 시간 제한을 두지 않아도 된다」).
+#    늘어진 답도 그대로 받고, 5초를 넘겨 멈춘 요청만 다시 보낸다. 두 번 다 안 되면 파이2 —
+#    4초 한 번으로 끊고 파이2 로 넘기면 그 질문이 10~15초가 됐다(조사/Claude연결-20261124/결과.md).
+CLAUDE_TIMEOUT_SEC = 5.0
 CLAUDE_RETRIES     = 1
+# 🔑 Claude 답에는 60자 한도(voice_card.ANSWER_MAX_CHARS)를 걸지 않는다(사용자 11-24 「정확하게 · 한 문장 · 길어도 된다」).
+#    실제 한도는 안경이 한 번에 재생하는 소리 길이(아래 VOICE_FW_MAX_SAMPLE · voice_tts.fit) — 이 값은 그 전의 터무니없는 길이만 거른다.
+CLAUDE_ANSWER_MAX_CHARS = 130
 CLAUDE_MAX_TOKENS  = 300      # 한 문장(60자 안팎)에 넉넉히 — 길이는 voice_card.shorten 이 보장한다
 
 # =============================================================================

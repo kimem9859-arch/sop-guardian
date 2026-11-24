@@ -19,5 +19,6 @@ for it in items:
     card = voice_card.build_card(it["상태"], dets, fresh, question=it["질문"])
     facts = voice_card.card_facts(it["상태"], dets, fresh)
     t = time.time(); raw, m = llm.ask(card, it["질문"]); dt = time.time() - t
-    said, src, bad = voice_card.finalize(raw, facts, question=it["질문"]) if raw else (None, "실패", None)
+    import config as _c
+    said, src, bad = voice_card.finalize(raw, facts, question=it["질문"], max_chars=(_c.CLAUDE_ANSWER_MAX_CHARS if m.get("LLM경로") == "claude" else None)) if raw else (None, "실패", None)
     print(f"{dt:5.2f}s {m.get('LLM경로','?'):6s} {it['상태키'][:11]:11s}|{it['질문'][:18]:18s} → {said} [{src}{' · '+str(bad) if bad else ''}]", flush=True)

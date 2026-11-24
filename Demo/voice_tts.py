@@ -207,6 +207,31 @@ def frame(pcm, rate):
             + struct.pack("<I", chk) + b"P\n")
 
 
+def fit(pcm, rate):
+    """펌웨어 한도에 맞춘다 — `(pcm, rate)` · 낮춰도 안 들어가면 None.
+
+    한도는 샘플 수(VOICE_FW_MAX_SAMPLE)라 레이트를 낮추면 같은 수에 더 긴 소리가 들어간다(22050Hz 10.9초 → 16000Hz 15초).
+    🔑 한도 안이면 받은 그대로 돌려준다 — 평소 답의 소리는 한 샘플도 바뀌지 않는다.
+    """
+    import numpy as np
+    import config
+    if fits(len(pcm) // 2, rate):
+        return pcm, rate
+    dst = config.TTS_LONG_RATE
+    if not rate > dst >= config.VOICE_FW_RATE_MIN:
+        return None
+    x = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32767
+    n = 63                                          # downsample() 과 같은 창 씌운 sinc — 새 나이퀴스트의 90% 아래만 남긴다
+    m = np.arange(n) - (n - 1) / 2
+    fc = 0.45 * dst / rate
+    h = 2 * fc * np.sinc(2 * fc * m) * np.hamming(n)
+    x = np.convolve(x, h / h.sum(), mode="same")
+    k = int(x.size * dst / rate)
+    y = np.interp(np.arange(k) * (rate / dst), np.arange(x.size), x)
+    out = to_pcm(y)
+    return (out, dst) if fits(k, dst) else None
+
+
 def fits(n_samples, rate):
     """펌웨어가 받아 주는 크기인가(설계 2026-10-03 §4.3 C2 셋째 겹 · R3 I1).
 

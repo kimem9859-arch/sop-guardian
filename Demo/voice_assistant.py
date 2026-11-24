@@ -1134,7 +1134,7 @@ class Assistant:
         th, box = ask_async(self.llm.ask, card, text)
         if not self._preempted(m):
             self.spk.play("checking", self.alog)     # 🔑 LLM 과 겹쳐 돈다
-        th.join(timeout=config.LLM_TIMEOUT_SEC + 2.0)
+        th.join(timeout=getattr(self.llm, "wait_sec", config.LLM_TIMEOUT_SEC) + 2.0)   # Claude 갈래가 있으면 그 몫만큼 더(voice_llm.LlmClient.wait_sec)
         raw, lm = box.get("r", (None, {"LLM오류": "스레드 미완"}))
         m.update(lm)
         if self._preempted(m):
@@ -1142,7 +1142,10 @@ class Assistant:
         if not raw:
             self._answer_fixed(tool_q, facts, "고정-폴백", m)
             return
-        said, src, bad = voice_card.finalize(raw, facts, question=text)
+        # 🔑 Claude 답에는 60자 한도를 걸지 않는다 — 안전 규칙은 그대로(config.CLAUDE_ANSWER_MAX_CHARS 주석)
+        said, src, bad = voice_card.finalize(
+            raw, facts, question=text,
+            max_chars=config.CLAUDE_ANSWER_MAX_CHARS if lm.get("LLM경로") == "claude" else None)
         m.update({"LLM원문": raw, "다듬은문장": said})
         if bad:
             m["안전규칙"] = bad
@@ -1165,7 +1168,13 @@ class Assistant:
             return
         pcm, rate, sec = got
         n = len(pcm) // 2
-        if not voice_tts.fits(n, rate):
+        fitted = voice_tts.fit(pcm, rate)       # 🔑 한도를 넘는 긴 답만 레이트를 낮춘다(평소 답은 그대로)
+        if fitted and fitted[1] != rate:
+            m["레이트낮춤"] = [rate, fitted[1]]
+            log(f"답이 길다({sec:.1f}초) — {rate} → {fitted[1]}Hz 로 낮춰 보낸다")
+            pcm, rate = fitted
+            n = len(pcm) // 2
+        if not fitted:
             m["한도초과"] = [n, rate]
             log(f"🔴 답이 펌웨어 한도를 넘는다({n}샘플 · {rate}Hz) — 보내지 않고 A 갈래로: {said}")
             self._answer_a(tool_q, "고정-한도초과", m)

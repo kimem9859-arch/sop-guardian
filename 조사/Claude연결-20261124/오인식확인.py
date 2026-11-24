@@ -4,7 +4,7 @@
 import os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); DEMO = os.path.join(os.path.dirname(os.path.dirname(HERE)), "Demo")
 sys.path.insert(0, DEMO); sys.path.insert(0, os.path.join(DEMO, "voice"))
-import question_set, voice_card, voice_llm
+import config, question_set, voice_card, voice_llm
 Q = [  # (실제 받아쓰기, 말했을 법한 것)
  ("이투버트는모아", "이 버튼은 뭐야"), ("지금놀래야하는버튼이뭐.", "지금 눌러야 하는 버튼이 뭐야"), ("강남에뭔  놀아야돼.", "다음에 뭐 눌러야 돼"),
  ("하언뭐눌러야돼?", "다음 뭐 눌러야 돼"), ("팀눌러야하는버튼이", "지금 눌러야 하는 버튼이"), ("지금몇땅겨.", "지금 몇 단계야"),
@@ -25,6 +25,6 @@ for q, meant in Q:
     out = []
     for name, c in (("Claude", cl), ("파이2", loc)):
         t = time.time(); raw, m = c.ask(card, q); dt = time.time() - t
-        said, src, bad = voice_card.finalize(raw, facts, question=q) if raw else ("(답 없음)", "실패", None)
+        said, src, bad = voice_card.finalize(raw, facts, question=q, max_chars=(config.CLAUDE_ANSWER_MAX_CHARS if m.get("LLM경로") == "claude" else None)) if raw else ("(답 없음)", "실패", None)
         out.append(f"   {name:6s} {dt:4.1f}s 원답: {raw}\n          말함: {said} [{src}]")
     print(f"\n「{q}」 ← {meant}\n" + "\n".join(out), flush=True)

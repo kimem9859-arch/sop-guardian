@@ -255,10 +255,16 @@ def test_long_answer_shortened():
 
 def test_oversize_not_sent():
     print("\n[한도] 펌웨어 한도 초과 → 안 보내고 A(P4)")
-    b = bot(tts=FakeTts(n=240001, rate=24000))
+    b = bot(tts=FakeTts(n=24000 * 16, rate=24000))      # 16초 — 레이트를 낮춰도(15초) 안 들어간다
     ok, m = ask(b, "지금 몇 단계야")
     check(b.spk.pcms() == [], "답 PCM 을 보내지 않았다")
     check(b.spk.keys() == ["checking", "unavailable"] and m["답변출처"] == "고정-한도초과", f"{b.spk.calls}")
+
+    print("\n[한도] 조금 넘는 긴 답 → 레이트를 낮춰 보낸다(2026-11-24 · voice_tts.fit)")
+    b = bot(tts=FakeTts(n=24000 * 12, rate=24000))      # 12초 — 24000Hz 로는 넘고 16000Hz 로는 들어간다
+    ok, m = ask(b, "지금 몇 단계야")
+    check(len(b.spk.pcms()) == 1 and m.get("레이트낮춤") == [24000, config.TTS_LONG_RATE] and m["답변출처"] == "LLM",
+          f"{m.get('레이트낮춤')} · {m.get('답변출처')}")
 
 
 def test_play_failure_falls_back_to_a():
