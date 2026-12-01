@@ -306,9 +306,13 @@ class MenuPanel(_Sheet):
     """
 
     CUT = 28
+    MONITOR_DESC = {"off": "손 움직임 · 시스템 동작을 TV 에 띄웁니다 · 지금 꺼짐",
+                    "live": "TV 에 실시간으로 띄우는 중 · 누르면 지난 기록 재생",
+                    "replay": "TV 에 지난 기록을 재생하는 중 · 누르면 끔"}
     log_clicked = pyqtSignal()
     check_clicked = pyqtSignal()      # 점검(연결) — 수동 재연결·재확인
     settings_clicked = pyqtSignal()
+    monitor_clicked = pyqtSignal()    # 모니터링(TV) — 끔 → 실시간 → 지난 기록 → 끔(2026-11-24 · 콘솔이 창을 띄우고 닫는다)
     reset_clicked = pyqtSignal()      # 작업 초기화 — 「작업 시작」 직전으로 되돌린다
     quit_clicked = pyqtSignal()       # 프로그램 종료 — 확인 상자 뒤 ESC 와 같은 길로 닫는다(2026-10-21)
     closed = pyqtSignal()
@@ -336,6 +340,7 @@ class MenuPanel(_Sheet):
                 ("pulse", "점검 (연결)", "카메라 · 인터락 · AI 가속칩 상태", "text", self.check_clicked),
                 ("list", "로그", "시스템이 남긴 최근 기록", "text", self.log_clicked),
                 ("sliders", "설정", "공구 · 테마 · 화면 표시", "text", self.settings_clicked),
+                ("hand", "모니터링 (TV)", self.MONITOR_DESC["off"], "text", self.monitor_clicked),
                 ("reset", "작업 초기화", "「작업 시작」 전으로 되돌립니다", "warn", self.reset_clicked),
                 ("power", "프로그램 종료", "시연 프로그램을 닫습니다 · 음성비서도 함께 꺼집니다", "warn", self.quit_clicked)):
             b = _MenuItem(icon, title, desc, tone)
@@ -410,6 +415,12 @@ class MenuPanel(_Sheet):
             self._sys[key] = (dot, v, n, ok)
             tok = "done" if ok else "danger" if ok is False else "todo"
             dot.setStyleSheet(f"border-radius: 6px; border: none; background: {theme.C(tok)};")
+
+    def set_monitor_mode(self, mode):
+        """모니터링 항목의 설명을 지금 상태로(off · live · replay)."""
+        for b in self._items:
+            if b.icon_name == "hand":
+                b.desc.setText(self.MONITOR_DESC.get(mode, self.MONITOR_DESC["off"]))
 
     def apply_theme(self):
         super().apply_theme()

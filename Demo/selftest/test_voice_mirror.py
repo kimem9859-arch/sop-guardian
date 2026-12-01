@@ -229,7 +229,7 @@ def test_prepare_nonblocking_before_send():
     print("\n[거울] 검토 Minor 1 · 설계 11장 — 보내기 시작할 때 넘기되 거울은 곧바로 돌아온다(안경 쪽 지연 0)")
     import inspect
     src = inspect.getsource(va.Speaker._send)
-    check(src.index('_mirror("prepare"') < src.index("sendall(payload)"), "보내기 시작 전에 prepare(t_send)")
+    check(src.index('_mirror("prepare"') < src.index("self.s.sendall("), "보내기 시작 전에 prepare(t_send)")
     import audience_speaker as aus
     sp = aus.AudienceSpeaker(lambda: True, cmd=[sys.executable, "-c", "import time;time.sleep(5)"], log=lambda m: None)
     sp.start()
@@ -249,6 +249,69 @@ def test_send_passes_t_send():
     spk.send(_frame(), expect=True)
     check(isinstance(m.t_send, float) and t_before <= m.t_send <= time.monotonic(), f"t_send = 단조 시계 · 보내기 전후 사이({m.t_send})")
     b.close()
+
+class OnMirror(FakeMirror):
+    """「TV 소리」 켜짐/꺼짐을 고를 수 있는 가짜 거울."""
+    def __init__(self, on=True):
+        super().__init__()
+        self.on = on
+
+    def enabled(self):
+        return self.on
+
+
+def test_glass_mute_sends_silence_to_glasses():
+    print("\n[안경 무음] TV 소리 켜짐 → 안경에는 같은 길이의 무음 · TV 거울에는 원래 소리 · 박자 그대로(11-25)")
+    got_payload = {}
+    m = OnMirror(True)
+    m.prepare = lambda payload, t_send=None: (got_payload.setdefault("p", payload), m.calls.append("prepare"))
+    spk, b = _pair(m)
+    fr = _frame()
+    _reply(b, ["[적재] 800샘플 ok\n", "[재생] 800샘플\n", 0.05, "[재생 완료]\n"])
+    out = spk.send(fr, expect=True)
+    sent = _drain_all(b)
+    head = fr.partition(b"\n")[0]
+    check(any("재생 완료" in x for x in out), f"재생 확인 그대로 — {out}")
+    check(got_payload.get("p") == fr, "TV 거울은 원래 소리를 받는다")
+    check(len(sent) == len(fr) and sent.startswith(head + b"\n") and sent.endswith(b"P\n")
+          and set(sent[len(head) + 1:-2]) == {0}, f"안경은 같은 길이 · 같은 머리 · 본문 전부 0 ({len(sent)} / {len(fr)})")
+    check(m.calls == ["prepare", "begin", "wait_tail"], f"거울 순서 그대로 ({m.calls})")
+    b.close()
+
+
+def test_glass_mute_off_when_tv_off_or_config_off():
+    print("\n[안경 무음] TV 소리 꺼짐 · 설정 끔 · 거울 없음 → 안경이 예전처럼 원래 소리")
+    fr = _frame()
+    for label, mirror, cfg in (("TV 소리 꺼짐", OnMirror(False), True), ("설정 끔", OnMirror(True), False),
+                               ("거울 없음", None, True)):
+        old = va.config.GLASS_SPK_MUTE
+        va.config.GLASS_SPK_MUTE = cfg
+        try:
+            spk, b = _pair(mirror)
+            _reply(b, ["[적재] ok\n", "[재생] 800\n", "[재생 완료]\n"])
+            spk.send(fr, expect=True)
+            check(_drain_all(b) == fr, f"{label} → 안경에 원래 소리")
+            b.close()
+        finally:
+            va.config.GLASS_SPK_MUTE = old
+
+
+def test_glass_mute_chimes_tv_only():
+    print("\n[안경 무음] 띠링 · 닫힘음 → 안경에 안 보내고 TV 로만 · 낡은 닫힘음은 버림")
+    m = OnMirror(True)
+    spk, b = _pair(m)
+    check(spk.chime() is True and m.calls == ["chime:open"], f"띠링 → TV 만 ({m.calls})")
+    check(spk.close_chime(still_valid=lambda: False) is va.DROPPED, "낡은 닫힘음 → DROPPED")
+    check(spk.close_chime() is True and m.calls[-1] == "chime:close", f"닫힘음 → TV 만 ({m.calls})")
+    check(_drain_all(b) == b"", "안경으로 간 바이트 없음")
+    b.close()
+
+
+def test_silent_frame_shape():
+    print("\n[안경 무음] silent_frame — 소리 프레임이 아니면 그대로")
+    check(va.silent_frame(b"B\n") == b"B\n", "한 글자 명령 그대로")
+    check(va.silent_frame(b"W 10 16000\nxx") == b"W 10 16000\nxx", "길이가 안 맞는 프레임 그대로")
+
 
 if __name__ == "__main__":
     for name, fn in list(globals().items()):

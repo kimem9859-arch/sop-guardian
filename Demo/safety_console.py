@@ -4,6 +4,7 @@ import os
 import statistics
 import time
 import subprocess
+import sys
 from datetime import datetime
 import shutil
 
@@ -37,6 +38,7 @@ from gpio_input import GpioInputController
 from session_stats import SessionStats
 
 import theme
+import monitor_feed
 from sub_task import SubTask
 from raw_recorder import RawRecorder
 from tool_state import ToolState, held_tool
@@ -210,6 +212,18 @@ class SafetyConsole(QMainWindow):
         # 🔑 로그 신호를 이은 뒤라야 「측정 기록을 열 수 없다」 줄이 화면에 남는다 · 인터락·GPIO 콜백이 쓴다
         self._measure = measure_log.open_from_env(["frames", "boxes", "fsm", "env", "events"],
                                                   log=self.bg_log_signal.emit)
+        # 🔑 모니터링(TV) 자료 내보내기 — 기본 꺼짐 · 메뉴 「모니터링 (TV)」 로 켠다(상위 specs/2026-11-24-손속도-모니터링-design.md).
+        #    사건은 측정 기록기에 가지를 쳐 함께 낸다(꺼져 있으면 바로 돌아온다 — 종전과 같다).
+        self._mon_feed = monitor_feed.MonitorFeed(log=self.bg_log_signal.emit)
+        self._measure = monitor_feed.TeeLog(self._measure, self._mon_feed)
+        self._mon_proc = None
+        self._mon_mode = "off"
+        self._tv_split = False
+        # 🔑 켤 때 TV 를 콘솔 화면 복제로 맞춘다 — 모니터링이 켜진 채 시연이 닫히면 TV 가 「따로 쓰는 화면」으로 남아
+        #    다음 시연 화면이 TV 에 안 나왔다(11-25 현장). 창이 다 만들어진 뒤에(기록 칸이 있어야 실패를 남긴다).
+        QTimer.singleShot(800, lambda: self._tv_screen("mirror"))
+        if config.TOOL_SCAN_ALWAYS:        # 작업 시작 전에도 공구 상자를 보여 준다(config.TOOL_SCAN_ALWAYS)
+            QTimer.singleShot(1500, lambda: self.camera_thread.set_tool_scan(True))
         self._last_frame_t = None          # 마지막 프레임을 받은 시각(상태 전이 사건에 붙인다)
         self._res_at = 0.0                 # 자원 사건(10초마다)을 마지막으로 남긴 시각
         self._show_ms = []                 # 화면 그리기 시간(ms) — FPS 사건 때 요약하고 비운다(측정 26 「화면」)
@@ -242,7 +256,8 @@ class SafetyConsole(QMainWindow):
             on_button=self.gpio_button_signal.emit, log=self.bg_log_signal.emit,
             on_emo_at_start=self._mark_emo_no_signal,
             on_edge=((lambda b, t, src: self._measure.event("gpio_edge", t=t, button=b, src=src))
-                     if self._measure.enabled else None))
+                     if self._measure.enabled else None),
+            on_release=lambda b: self._mon_feed.event("btn_up", button=b))   # 모니터링 「뗌」 — 꺼져 있으면 아무 일도 없다
 
         self.camera_thread = CameraThread()
         self._sync_box_roles()           # 작업 전 상자 색(남은 단계 · EMO) — 카메라 스레드가 생긴 직후
@@ -388,6 +403,9 @@ class SafetyConsole(QMainWindow):
         self.menu_panel.log_clicked.connect(self._show_log)
         self.menu_panel.check_clicked.connect(self._open_check)
         self.menu_panel.settings_clicked.connect(self._open_settings)
+        self.menu_panel.monitor_clicked.connect(self._cycle_monitor)
+        if os.environ.get("SOP_MONITOR") == "live":          # 켤 때부터 모니터링(TV) — 메뉴를 누르지 않고(런처 · 시험)
+            QTimer.singleShot(4000, self._cycle_monitor)
         self.menu_panel.reset_clicked.connect(self._on_reset_clicked)
         self.menu_panel.quit_clicked.connect(self._on_quit_clicked)
 
@@ -1161,8 +1179,85 @@ class SafetyConsole(QMainWindow):
         except Exception:
             pass
 
+
+    # ── 모니터링(TV) ─────────────────────────────────────────────────────────
+    def _cycle_monitor(self):
+        """메뉴 「모니터링 (TV)」 — 끔 → 실시간 → 지난 기록 → 끔. 창은 따로 도는 프로그램(monitor_view.py)이다."""
+        nxt = {"off": "live", "live": "replay", "replay": "off"}[self._mon_mode]
+        self._stop_monitor(keep_feed=(nxt != "off"))
+        if nxt == "replay" and not monitor_feed.latest_record():
+            self._append_log("[모니터링] 지난 기록이 아직 없다 — 끈다")
+            nxt = "off"
+            self._stop_monitor()
+        if nxt != "off":
+            if not self._mon_feed.on:
+                self._mon_feed.start(scale=getattr(self.camera_thread, "_px_scale", 1.0), slow=self.fsm.slow_px_s,
+                                     dwell=config.FSM_DWELL_THRESHOLD_SEC, state=self.fsm.state.name,
+                                     expected=self.fsm.correct_roi)
+            cmd = [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "monitor_view.py"),
+                   "--theme", theme.current()] + (["--replay", "all"] if nxt == "replay" else [])   # 최근 기록부터 차례로(11-25 「A」)
+            if os.environ.get("SOP_MONITOR_WINDOW") == "1":
+                cmd.append("--window")             # 시험 — 화면이 하나뿐일 때 창으로
+            else:
+                self._tv_screen("separate")        # TV 를 콘솔과 따로 — 복제 화면이면 모니터링이 콘솔까지 덮었다(11-25 현장)
+            try:
+                self._mon_proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                QTimer.singleShot(1500, self._check_monitor)
+                self._append_log(f"[모니터링] TV 에 띄운다 — {'실시간' if nxt == 'live' else '지난 기록 재생'}")
+            except Exception as e:                 # noqa: BLE001
+                self._append_log(f"[모니터링] 창을 띄우지 못했다 — {e}")
+                nxt = "off"
+        else:
+            self._append_log("[모니터링] 끔")
+        self._mon_mode = nxt
+        self.menu_panel.set_monitor_mode(nxt)
+
+    def _tv_screen(self, mode):
+        """TV 화면 바꾸기(tv_screen.sh) — separate = 모니터링용으로 콘솔과 따로 · mirror = 콘솔 화면 복제(부팅 기본).
+        🔴 실패해도 시연은 그대로 — 기록만 남긴다. 끄기 = SOP_MONITOR_TV_SPLIT=0(화면 구성을 건드리지 않는다)."""
+        if os.environ.get("SOP_MONITOR_TV_SPLIT", "1") == "0":
+            return
+        try:
+            r = subprocess.run(["sh", os.path.join(os.path.dirname(os.path.abspath(__file__)), "tv_screen.sh"), mode],
+                               capture_output=True, text=True, timeout=8)
+            self._tv_split = mode == "separate" and r.returncode == 0
+            if r.returncode != 0:
+                why = {3: "TV(두 번째 화면)가 연결돼 있지 않다"}.get(r.returncode, f"종료 코드 {r.returncode}")
+                self._append_log(f"[모니터링] TV 화면을 {'따로' if mode == 'separate' else '복제로'} 바꾸지 못했다 — {why}")
+        except Exception as e:                     # noqa: BLE001
+            self._append_log(f"[모니터링] TV 화면 바꾸기 오류 — {e}")
+
+    def _check_monitor(self):
+        """띄운 직후 한 번 — 창이 바로 닫혔으면(TV 없음 등) 이유를 기록에 남기고 끈 것으로 되돌린다."""
+        p = self._mon_proc
+        if p is not None and p.poll() is not None:
+            why = {3: "TV(두 번째 화면)가 연결돼 있지 않다", 4: "지난 기록이 없다"}.get(p.returncode, f"종료 코드 {p.returncode}")
+            self._append_log(f"[모니터링] 창이 닫혔다 — {why}")
+            self._mon_proc = None
+            if getattr(self, "_tv_split", False):
+                self._tv_screen("mirror")
+            self._mon_mode = "off"
+            self.menu_panel.set_monitor_mode("off")
+
+    def _stop_monitor(self, keep_feed=False):
+        p, self._mon_proc = self._mon_proc, None
+        if p is not None and p.poll() is None:
+            try:
+                p.terminate()
+                p.wait(timeout=2.0)
+            except Exception:                      # noqa: BLE001
+                try:
+                    p.kill()
+                except Exception:                  # noqa: BLE001
+                    pass
+        if not keep_feed:
+            self._mon_feed.stop()
+            if getattr(self, "_tv_split", False):
+                self._tv_screen("mirror")          # 모니터링을 끄면 TV 는 다시 콘솔 화면 복제
+
     @pyqtSlot(list)
     def _on_yolo_detections(self, detections):
+        self._mon_feed.boxes(detections)                      # 모니터링(TV) — 0.5초에 한 번 · 꺼져 있으면 바로 돌아온다
         current = set(d[0] for d in detections)
         self._seen_buttons = current      # 2차 점검 「버튼 검출」이 본다
         if current != self._last_yolo_classes:
@@ -1233,6 +1328,9 @@ class SafetyConsole(QMainWindow):
         #    그 장 시각을 적어야 한다. 뒤에 두면 직전 장 시각이 찍혀, 첫 장 속도 경고(안 B)가 세기 23 스침
         #    구간 밖으로 밀렸다(최종 리뷰 I-1).
         self._last_frame_t = t
+        if self._mon_feed.on:                                 # 모니터링(TV) — 꺼져 있으면 아무 일도 없다
+            self._mon_feed.set_scale(getattr(self.camera_thread, "_px_scale", 1.0))
+            self._mon_feed.frame(t, tip, roi or None, level)
         self.fsm.update_vision(None if off else (roi or None), t, level or ZONE_INSIDE, tip=tip)
         self._graze.observe(t, self.fsm)             # 스침 판정 카드 — 판정기 값을 읽기만(판정은 그대로)
         gr = self._graze.pop_new_result()
@@ -1813,7 +1911,7 @@ class SafetyConsole(QMainWindow):
         self._grip_done_pending = False  # 서브가 끝나거나 취소됐다 — 못 띄운 「확인 완료」도 버린다
         self._tool_tail = False
         self._tool_held_at = None        # 🔑 검사가 꺼지면 손 판정도 바로 켜진다(D4)
-        self.camera_thread.set_tool_scan(False)
+        self.camera_thread.set_tool_scan(config.TOOL_SCAN_ALWAYS)   # 늘 켜 둠이면 끄지 않는다(판정은 위에서 이미 껐다)
 
     def _show_block_banner(self, emo):
         """차단 배너 문구 — EMO 차단은 「비상정지」(G5) · 켤 때 신호 없음은 따로 · 위반 차단은 차단 순간의 사유.
@@ -2561,6 +2659,7 @@ class SafetyConsole(QMainWindow):
         # 🔴 공구 워커를 내리고 상태 파일을 지운다(리뷰 U16) — 빠뜨리면 서브 작업 중 종료할 때 워커가
         #    ppid 검사에만 기대 남고, 음성비서가 읽는 상태 파일이 유령으로 남았다.
         self._end_tool_scan()
+        self.camera_thread.set_tool_scan(False)   # 늘 켜 둠(config.TOOL_SCAN_ALWAYS)이어도 끌 때는 내린다
         self._state_pub.clear()
         self._stop_demo_capture()
         self._stop_recording()
@@ -2569,5 +2668,6 @@ class SafetyConsole(QMainWindow):
         close_detector()
         self.gpio_input.close()
         self.interlock.close()
+        self._stop_monitor()
         self._measure.close()            # 남은 기록을 쓰고 끝 사건(버린 수)을 남긴다
         event.accept()

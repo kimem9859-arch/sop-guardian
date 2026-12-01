@@ -343,6 +343,23 @@ def ready_line(mic, spk, tts, llm):
 DROPPED = ["[버림]"]      # 보내기 직전에 낡은 것으로 판정돼 보내지 않았다(최종 리뷰 I2) — 실패가 아니다
 
 
+def silent_frame(payload):
+    """소리 프레임(「W n rate\\n」 + int16LE n개 + uint32LE 체크섬 + 「P\\n」)을 같은 길이의 무음으로 — 체크섬 0.
+    펌웨어는 봉우리가 0 이면 배율 1 로 0 을 낸다(glass_voice.ino play()) → 소리 없이 그 길이만큼 「[재생]」…「[재생 완료]」.
+    소리 프레임 모양이 아니면 그대로 돌려준다."""
+    if not payload or not payload.startswith(b"W "):
+        return payload
+    head, sep, rest = payload.partition(b"\n")
+    try:
+        _, n, _rate = head.split()
+        n = int(n)
+    except ValueError:
+        return payload
+    if len(rest) != 2 * n + 6 or not rest.endswith(b"P\n"):
+        return payload
+    return head + sep + bytes(2 * n + 4) + b"P\n"
+
+
 class Speaker:
     """명령 채널(8890) — 한 번 붙여 두고 계속 쓴다.
 
@@ -384,8 +401,12 @@ class Speaker:
             self._rbuf = b""
             # 🔑 음량을 붙을 때마다 정한다(펌웨어 기본 3단계) — 2026-09-07 프레임 밖 청취에서는 작아 5로 올렸으나
             #    2026-10-11 안경 프레임 안 착용 청취(사용자 귀)에서 커서 2로 낮췄다(측정 진행 도우미 설계 D18 · VOLUME).
-            self.s.sendall(f"{VOLUME}\n".encode())
-            log(f"명령 채널 연결됨 ({self.ip}:{self.port}) · 음량 {VOLUME}단계")
+            # 🔑 송신 세기를 음량보다 **먼저** 보낸다 — `T` 를 모르는 옛 펌웨어는 「20」의 「2」를 음량 2단계로 읽는데,
+            #    뒤따르는 음량 명령이 그것을 덮는다(config.GLASS_TX_QDBM).
+            tx = f"T{config.GLASS_TX_QDBM}\n" if config.GLASS_TX_QDBM > 0 else ""
+            self.s.sendall(f"{tx}{VOLUME}\n".encode())
+            log(f"명령 채널 연결됨 ({self.ip}:{self.port}) · 음량 {VOLUME}단계"
+                + (f" · 송신 세기 {config.GLASS_TX_QDBM / 4:g}dBm" if tx else ""))
 
     def _drop_stale(self):
         """보내기 전에 쌓여 있던 응답을 버린다 — 지난 재생의 늦은 「[재생 완료]」가 이번 확인으로 읽히지 않게.
@@ -518,6 +539,17 @@ class Speaker:
                 self._mirror_warned = True
                 log(f"⚠️ 관객 소리(TV) 거울 오류 — 안경 소리는 그대로: {type(e).__name__}: {e}")
 
+    def _glass_muted(self):
+        """안경 스피커를 무음으로 둘 때인가 — config 켬 + 거울이 있고 「TV 소리」가 켜져 있을 때만(config.GLASS_SPK_MUTE)."""
+        m = self.mirror
+        if not config.GLASS_SPK_MUTE or m is None:
+            return False
+        try:
+            en = getattr(m, "enabled", None)
+            return bool(en and en())
+        except Exception:                       # noqa: BLE001
+            return False
+
     def _send(self, payload, expect, still_valid, key):
         with self._io:
             for attempt in (1, 2):
@@ -530,7 +562,8 @@ class Speaker:
                             # 관객 소리(TV) — 보내기 시작하는 때를 넘긴다(앞당겨 틀기 · 설계 11장) · 🔑 거울은 따로 도는 스레드에서
                             #    풀어 곧바로 돌아온다(안경 전송 지연 0 · 검토 Minor 1)
                             self._mirror("prepare", payload, time.monotonic())
-                        self.s.sendall(payload)
+                        # 🔑 TV 로만 낼 때 — 안경에는 같은 길이의 무음(박자 · 「재생 완료」는 그대로 · config.GLASS_SPK_MUTE)
+                        self.s.sendall(silent_frame(payload) if expect and self._glass_muted() else payload)
                     if expect:
                         # 🔴 키는 잠금(_io) 안에서만 바꾼다 — 밖에서 바꾸면 기다리던 다른 소리의 키가 지금 재생 사건에
                         #    붙었다(최종 리뷰 Important 4 · selftest/test_voice_cue.py test_play_key_race)
@@ -576,6 +609,9 @@ class Speaker:
             self.s = None
 
     def chime(self):
+        if self._glass_muted():                 # TV 로만 — 안경 띠링(펌웨어 음)은 보내지 않는다(config.GLASS_SPK_MUTE)
+            self._mirror("chime", "open")
+            return True
         r = self.send(b"B\n")
         if r is True:                           # 관객 소리(TV) — 보낸 게 확인될 때만(응답 줄이 없어 보낸 직후)
             self._mirror("chime", "open")
@@ -584,6 +620,11 @@ class Speaker:
     def close_chime(self, still_valid=None):
         """닫힘음(펌웨어 `C` · 2026-10-09) — 대화창이 닫혔다는 표시. 옛 펌웨어는 C 를 모르면 소리 없이 지나간다.
         `still_valid` 는 보내기 잠금 안에서 본다(send) — 알림이 끼면 보내지 않고 DROPPED."""
+        if self._glass_muted():                 # TV 로만(config.GLASS_SPK_MUTE)
+            if still_valid is not None and not still_valid():
+                return DROPPED
+            self._mirror("chime", "close")
+            return True
         r = self.send(b"C\n", still_valid=still_valid)
         if r is True:
             self._mirror("chime", "close")

@@ -36,7 +36,7 @@ def test_menu_items_four_without_record_shutdown():
     print("\n[1] MenuPanel 항목 · 신호")
     host = QWidget()
     m = MenuPanel(host)
-    check(m.item_titles() == ["점검 (연결)", "로그", "설정", "작업 초기화", "프로그램 종료"], f"{m.item_titles()}")
+    check(m.item_titles() == ["점검 (연결)", "로그", "설정", "모니터링 (TV)", "작업 초기화", "프로그램 종료"], f"{m.item_titles()}")
     check(not hasattr(m, "record_clicked") and not hasattr(m, "shutdown_clicked"), "녹화 · 시스템 종료(파이 전원) 신호 없음")
     got = []
     for name in ("check_clicked", "log_clicked", "settings_clicked", "reset_clicked", "quit_clicked"):

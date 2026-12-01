@@ -36,8 +36,9 @@ class GpioInputController:
     호출부에서 GUI 스레드로 마샬링할 것(예: pyqtSignal.emit 를 on_button 으로 주입).
     """
 
-    def __init__(self, on_button, log=None, enabled=None, on_emo_at_start=None, on_edge=None):
+    def __init__(self, on_button, log=None, enabled=None, on_emo_at_start=None, on_edge=None, on_release=None):
         self._on_button = on_button
+        self._on_release = on_release    # (버튼) — B1~B4 를 뗄 때 · GPIO 스레드에서 불린다(모니터링 「뗌」 · 2026-11-24 · 판정과 무관)
         self._on_edge = on_edge          # (버튼, 엣지 시각 monotonic, src) — GPIO 스레드에서 불린다(측정 기록)
         # 켤 때 이미 HIGH 면 EMO 발사 **전에** 부른다 — 누름과 배선 끊김을 구별할 수 없어 콘솔이
         # 「비상정지」로 단정하지 않게 한다(2026-09-30 실HW · 선이 옆 핀에 꽂혀 있었다).
@@ -67,6 +68,8 @@ class GpioInputController:
                 btn = Button(pin, pull_up=True, bounce_time=bounce)
                 # b·dev 캡처(루프 클로저) — gpiozero 는 필수 인자가 없는 함수를 인자 없이 부른다(mixins._wrap_callback)
                 btn.when_pressed = (lambda b=bid, dev=btn: self._fire(b, dev))
+                if self._on_release:
+                    btn.when_released = (lambda b=bid: self._released(b))
                 self._devices.append(btn)
             except Exception as e:
                 failures.append(f"{bid}(GPIO{pin}) 초기화 실패")
@@ -129,6 +132,12 @@ class GpioInputController:
             return not self._emo_device.is_pressed  # HIGH(released) = 비상
         except Exception:
             return False
+
+    def _released(self, button_id):
+        try:
+            self._on_release(button_id)
+        except Exception as e:                    # noqa: BLE001 — 콜백 예외가 GPIO 스레드를 죽이지 않게
+            self._log(f"[입력] 뗌 콜백 오류({button_id}): {e}")
 
     def _fire(self, button_id, dev=None):
         """엣지 콜백 → 호출부로 전달(GUI 마샬링은 호출부 책임). 예외는 흡수.
