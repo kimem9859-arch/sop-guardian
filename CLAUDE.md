@@ -78,7 +78,7 @@ ESP32-S3(OV3660) ─TCP:8888→ CameraThread
 ## 워크플로
 
 - ESP32 펌웨어(.ino) = **Arduino CLI**(IDE 아님), **라즈베리파이에서만** 편집·컴파일(Windows 엔 미설치).
-- `original/` = 참고용 구버전(`yolo_hailo_tcp.py` = RPi Hailo 추론 핵심, `provision_wifi.py` 등 RPi 전용).
+- `original/`(참고용 구버전) · `백업/`(쓰지 않게 된 옛 도구 3묶음) — 🗑️ **2026-12-01 프로젝트 종료 정리 때 저장소에서 걷었다** — 내용은 꼬리표 `종료-교내본선`(교내 본선 판) · `발표회-1124` 에 그대로 있다(`git show 종료-교내본선:<경로>`). 코드 주석의 `백업/…` · `original/…` 경로는 그 꼬리표 기준이다.
 - **집 리허설 · 학교 사전 점검** = `Demo/test/rehearse.py`(가짜 장치 `fake_camera` · `fake_interlock` · `rehearse_glass` · 가상 작업자 `rehearse_worker` · 판정 `rehearse_judge`) · `Demo/test/school_check.py` — 집과 학교의 차이는 `SOP_CAMERA_HOST`(카메라 주소)뿐 · 리허설 세션은 `SOP_MEASURE_BASE` 로 따로. 램프 지연 `test/lamp_latency.py` · 근거 분석 `test/measure_basis.py`.
 - **촬영·런처 함정** = `../.claude/skills/촬영/` · **데이터셋·라벨링** = `../.claude/skills/데이터셋/` · **벤치·DB·시뮬레이터** = `../.claude/skills/측정도구/`
   - 파이프라인 문서 = `Demo/docs/dataset_pipeline.md` · 라벨링 기준 = `Demo/docs/labeling_guide.md` · 장소2·3 촬영 = `Demo/docs/촬영지시서.md` · FSM 테스트 = `Demo/docs/TESTING_FSM.md`
