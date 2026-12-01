@@ -19,7 +19,6 @@
 | 촬영 시나리오 | `bash Rpi5/Demo/run_scenario.sh` (함정 = `촬영` 스킬) |
 | 벤치 | `bash Rpi5/Demo/run_bench_test.sh` (함정 = `측정도구` 스킬) |
 | 자가 테스트 | `python3 Rpi5/Demo/selftest/run_all.py` — `selftest/test_*.py` 전부 · 마지막 줄 `SELFTEST N pass / N fail / N skip` · **종료 코드 0 = 실패 없음** · 하나만 = `python3 Rpi5/Demo/selftest/test_fsm.py`(`test_voice_tts` 는 `~/env/tts/.venv/bin/python`) |
-| SOP 문서 빌드 | `bash docs/SOP-빌드.sh` → `docs/SOP-PECVD정비-표준작업절차서.html`·`.pdf` |
 
 ### 구조
 

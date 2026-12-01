@@ -67,7 +67,6 @@
 ├─ docs/                  📄 문서
 │  ├─ 통합문서.md                     ★ 단일 정본
 │  ├─ 작업로그.md · claude-code-작업로그.md · claude-code-작업문서.md
-│  ├─ SOP-그림/ · backup/             SOP 표준작업절차서 그림 · 첫 판(v0 · 8/30) — 빌드 = docs/SOP-빌드.sh
 │  ├─ claude-code-활용집계/           파이 Claude Code 활용 집계(발표 수치)
 │  └─ superpowers/specs · plans        작업 전 설계·계획
 ├─ dev/                   💻 개발
