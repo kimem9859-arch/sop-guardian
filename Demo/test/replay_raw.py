@@ -31,7 +31,6 @@ import statistics
 import sys
 
 import cv2
-import numpy as np
 
 _TEST_DIR = os.path.dirname(os.path.abspath(__file__))
 _DEMO_DIR = os.path.dirname(_TEST_DIR)

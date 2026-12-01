@@ -660,7 +660,6 @@ def run_bench(args):
                 raw_frame_hit[name] = raw_frame_hit.get(name, 0) + 1
 
             # 트래킹 + track_id 할당
-            old_track_ids = {id(t): t.get("track_id") for t in tracks}
             _update_tracks(tracks, dets)
 
             for t in tracks:
@@ -755,7 +754,6 @@ def run_bench(args):
             recv_thread.join(timeout=3)
 
         # 종료된 트랙 stability 기록
-        alive_ids = {t.get("track_id") for t in tracks}
         for tid, info in active_tracks.items():
             duration = info["last_frame"] - info["start_frame"] + 1
             stab_w.writerow([tid, info["cls"], info["start_frame"],

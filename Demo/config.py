@@ -81,26 +81,13 @@ SHOW_FPS = os.environ.get("SOP_SHOW_FPS", "0") == "1"
 # =============================================================================
 # 아래 상수들은 **다크 테마 한 벌**이라 테마 전환을 할 수 없다.
 # 테마 2벌(다크·화이트) 정본 = `theme.py` (design §3).
-# 여기 남아 있는 이유: main.py 의 앱 전역 스타일시트와, 글라스 UI 전환 전의
-# safety_console.py 잔여 코드가 아직 참조한다. 그 코드가 사라지면 함께 지운다.
+# 여기 남아 있는 이유: main.py 의 앱 전역 스타일시트가 쓴다(나머지 옛 색은 2026-12-01 정리 때 걷었다).
 BG_PRIMARY   = "#0e0e0e"
 BG_PANEL     = "#1a1a1a"
-BG_SURFACE   = "#242424"
-BG_LOG       = "#0a0a0a"
-
 BORDER_COLOR = "#3a3a3a"
-
-TEXT_PRIMARY   = "#e0e0e0"
-TEXT_SECONDARY = "#888888"
-TEXT_LOG       = "#9acd9a"
-
+TEXT_PRIMARY = "#e0e0e0"
 ACCENT       = "#e8a000"
-BTN_ACTIVE   = "#1a5fb4"
-BTN_INACTIVE = "#2a2a2a"
 
-STATUS_OK      = "#00c853"
-STATUS_WARNING = "#ff6d00"
-STATUS_DANGER  = "#d50000"
 
 # =============================================================================
 # [추론 백엔드 설정]

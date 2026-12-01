@@ -35,7 +35,6 @@ import sqlite3
 WINDOW_N = 5          # 눌림 직전 몇 프레임까지 되돌아보는가 (총 N+1 프레임)
 PALM_THRESH = 0.5     # 팜 임계 고정 — 변수를 섞지 않는다 (§10.27·§10.28)
 CLIFF_Y_VGA = 337     # 절벽 경계(VGA 480×640 회전 후 좌표). 이보다 아래 버튼은 창으로 못 고친다 (§10.27)
-CLIFF_Y = CLIFF_Y_VGA # hoi.db 의 y 값은 hoi_import 가 VGA 기준으로 환산해 담는다(sessions.px_scale) — 그대로 비교한다
 
 _DEFAULT_DB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hoi.db")
 
@@ -118,21 +117,3 @@ def connect(db_path=None):
     con.row_factory = sqlite3.Row
     return con
 
-
-def session_ids(con):
-    return [r[0] for r in con.execute("SELECT id FROM sessions ORDER BY id")]
-
-
-def load_series(con, session_id, thresh=PALM_THRESH):
-    """palm_frames → {프레임: 구역라벨 or None}."""
-    return {r["frame"]: r["zone_label"] for r in con.execute(
-        "SELECT frame, zone_label FROM palm_frames "
-        "WHERE session_id=? AND palm_thresh=? ORDER BY frame",
-        (session_id, thresh))}
-
-
-def load_presses(con, session_id):
-    """presses → [{'frame','button','ts','button_y','is_violation','expected_button'}]."""
-    return [dict(r) for r in con.execute(
-        "SELECT frame, button, ts, button_y, is_violation, expected_button "
-        "FROM presses WHERE session_id=? ORDER BY frame", (session_id,))]

@@ -1,4 +1,3 @@
-import queue
 import select
 import socket
 import struct
@@ -389,12 +388,6 @@ class CameraThread(QThread):
         else:
             self._tool_gate.stop()
             self._tool_dets = []
-
-    def set_active(self, active):
-        with self._lock:
-            self._is_active = active
-            if not active:
-                self._tracks = []
 
     def set_draw_boxes(self, on):
         """인식 상자를 그릴지. 🔴 **표시만** 바뀐다 — 검출·판정은 그대로. 손 표시는 set_draw_hand(따로 · 10/13)."""

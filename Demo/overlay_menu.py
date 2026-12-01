@@ -13,10 +13,10 @@
 
 from PyQt6.QtCore import Qt, QRect, pyqtSignal
 from PyQt6.QtCore import QPointF
-from PyQt6.QtGui import QPainter, QPen, QPixmap, QPolygonF, QColor, QFont
+from PyQt6.QtGui import QPainter, QPen, QPolygonF, QColor, QFont
 from PyQt6.QtWidgets import (
     QWidget, QLabel, QVBoxLayout, QHBoxLayout, QPushButton,
-    QScrollArea, QRadioButton, QButtonGroup, QFrame, QSizePolicy,
+    QScrollArea, QButtonGroup, QFrame,
 )
 
 import os
@@ -111,18 +111,6 @@ class _Sheet(QWidget):
             self.setStyleSheet(theme.panel_qss("sheet", padding="10px 12px"))
         for lbl in self.findChildren(QLabel):
             _glow(lbl)
-
-
-def _row_button(text, token="text"):
-    b = QPushButton(text)
-    b.setFont(config.font("body", 600))
-    b.setCursor(Qt.CursorShape.PointingHandCursor)
-    b.setFlat(True)
-    b.setStyleSheet(
-        f"QPushButton {{ color: {theme.C(token)}; background: transparent; border: none;"
-        f" text-align: left; padding: 9px 2px 9px {_MENU_PAD_LEFT}px; }}"
-        f"QPushButton:hover {{ color: {theme.C('info')}; }}")
-    return b
 
 
 class NotifyButton(QPushButton):

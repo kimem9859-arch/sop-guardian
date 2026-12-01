@@ -168,7 +168,7 @@ _marker_cache = {}
 def _marker(kind, d=_MARK_D):
     """단계 표시 — 테두리 원 2px + 안 기호(끝남 ✓ · 지금 ● · 경고 ! · 차단 ✕ · 시안 그대로). 남은 단계는 투명한 빈 그림."""
     import ui_icons
-    from PyQt6.QtGui import QPixmap, QPen
+    from PyQt6.QtGui import QPen
     c = theme.C(kind) if kind in _MARK else ""
     key = (kind, c, d)
     pm = _marker_cache.get(key)
@@ -681,7 +681,6 @@ _alert_icon_cache = {}
 def _alert_icon(token, d=72):
     """경고 · 차단 · 안내 상자의 72px 둥근 아이콘(시안) — 색 원 + 기호 40px."""
     import ui_icons
-    from PyQt6.QtGui import QPixmap
     name, ink = {"warn": ("alert", "warn_ink"), "danger": ("minus", "danger_ink"),
                  "done": ("check_big", "warn_ink")}.get(token, ("info", "warn_ink"))
     key = (token, _edge(token), theme.C(ink), d)
@@ -815,9 +814,6 @@ class AlertBanner(_Panel):
         self._count_fill.setGeometry(0, 0, int(self._count_track.width() * left), 6)
         if left <= 0.0:
             self._count_timer.stop()
-
-    def countdown_running(self):
-        return self._count_timer.isActive()
 
     def show_wrong_tool(self, wrong_name, want_name):
         """공구 오선택 — 🔴 해제 버튼 없음. 문장이 짧아 들여쓰기도 하지 않는다."""

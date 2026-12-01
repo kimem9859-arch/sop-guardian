@@ -29,7 +29,6 @@ import argparse
 import array
 import os
 import random
-import select
 import socket
 import struct
 import tempfile

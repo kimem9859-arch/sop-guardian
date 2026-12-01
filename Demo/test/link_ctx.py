@@ -27,7 +27,6 @@ import re
 import statistics
 import subprocess
 import threading
-import time
 
 
 def _run(cmd):

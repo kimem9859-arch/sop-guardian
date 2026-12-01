@@ -110,8 +110,6 @@ THEMES = {
     },
 }
 
-# 경고·차단 시 다른 오버레이를 낮추는 값 (design §3.1 「흐림 처리」)
-DIM_OPACITY = 0.40
 
 # 상시 오버레이(단계 카드 · 대기 시간)의 판 배경을 그릴지 — 기본 켬(시연 UI 개선 · 사용자 10/13 「반투명 카드」).
 #    False 면 글자만 영상 위에 뜬다(종전 기본 · 설정 화면에서 끌 수 있다).
@@ -166,9 +164,3 @@ def text_qss(token="text", weight=600):
     QGraphicsDropShadowEffect 로 따로 건다(overlay.py)."""
     return f"color: {C(token)}; font-weight: {weight}; border: none; background: transparent;"
 
-
-def gauge_qss():
-    """게이지 트랙 스타일시트."""
-    return (f"background-color: {C('gauge_track')};"
-            f"border: 1px solid {C('gauge_edge')};"
-            f"border-radius: 6px;")
