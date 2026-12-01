@@ -25,7 +25,7 @@
 - **`console_v2.hef`** — `Demo/models/console_v2.hef`(4.4MB, 파랑 스티커 B4 재학습 + DFC level 1·캘리브 652. 수치 = 상위 통합문서 **§12.14·§12.15**). 규격은 v1과 동일(uint8 640·NMS 포함(HEF 안 · 실행은 파이 CPU 의 HailoRT — yolov8 은 `engine=cpu` 만 된다 · `조사/HEF변환-20261004/원문대조.md` 57)·5클래스·HailoRT 4.x)이라 **코드 수정 불필요**.
 - **시연 모델 = 학습 체계 기준 설정의 HEF**(상위 통합문서 §6.4 (4) · 변환 관문 = `조사/HEF변환-20261004/기준모델변환-20261007/`) — 버튼 `config.HEF_MODEL_PATH` = `B-full-base-s0_ours-L2.hef` · 공구 `config.TOOL_BACKEND = "hailo"` + `TOOL_HEF_PATH` = `T-full-base-albu-s0_ours-L2.hef`(NPU · 카메라 스레드에서 1초에 한 번 · `tool_gate.HailoToolGate` · 만드는 곳 `create_tool_gate()` 하나). config 를 읽는 모든 경로(`run_demo.sh`·측정 도구 기본값)가 이 모델로 돈다.
   - 🔴 **전환 = 검증이 아니다.** 장소1 채점과 「HEF 가 `.pt` 와 같은 자리를 잡는가」 관문까지다 — 장소2(c001)·장소3 은 미판정(장소1 조건부). `console_v2` 의 **B4 해결 여부도 미판정**(§12.16).
-  - **되돌리기** = config 의 `console_v2.hef` 주석 줄 · `TOOL_BACKEND = "cpu"`(`tool_v3.pt` · rfenv 워커 `tool_worker.py`). 🔴 NPU 공구를 못 올려도 CPU 로 저절로 바뀌지 않는다 — 시작 로그 `[시스템] 공구 검출: 비활성 — <사유>` 로 보인다.
+  - **되돌리기** = config 의 `console_v2.hef` 주석 줄 · 공구 쪽 되돌리기(`TOOL_BACKEND = "cpu"` · `tool_v3.pt` · rfenv 워커 `tool_worker.py`)는 2026-12-01 종료 정리 때 걷었다(꼬리표 `종료-교내본선` 에 있음). 🔴 NPU 공구를 못 올려도 CPU 로 저절로 바뀌지 않는다 — 시작 로그 `[시스템] 공구 검출: 비활성 — <사유>` 로 보인다.
   - **모델을 바꿔 대조하려면** `bench_detector.py --hef`·`--tool-hef` · `replay_raw.py --hef` · `score_hef.py --hef` 로 그 실행만 지정한다 / 데모는 config 만 따른다.
   - 🔴 **한 프로세스에서 같은 HEF 로 검출기를 두 번 만들면 두 번째 추론이 멈춘다**(공유 장치가 같은 HEF 를 한 network group 으로 묶는다) — 경로 대조는 다른 프로세스로(`조사/HEF변환-20261004/시연경로대조.py`). 시연은 HEF 마다 하나라 해당 없다.
 

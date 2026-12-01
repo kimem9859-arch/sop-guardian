@@ -203,7 +203,7 @@ def test_만드는_갈래():
     old = config.TOOL_BACKEND, config.TOOL_HEF_PATH
     try:
         config.TOOL_BACKEND = "cpu"
-        check(isinstance(TG.create_tool_gate(), TG.ToolGate), "cpu → ToolGate(종전 워커)")
+        check(isinstance(TG.create_tool_gate(), TG.DisabledToolGate), "cpu → 꺼진 갈래(종전 워커는 2026-12-01 걷음)")
         config.TOOL_BACKEND, config.TOOL_HEF_PATH = "hailo", "/없는/모델.hef"
         g = TG.create_tool_gate()
         check(isinstance(g, TG.HailoToolGate) and not g.available, "hailo → HailoToolGate(파일 없으면 비활성)")

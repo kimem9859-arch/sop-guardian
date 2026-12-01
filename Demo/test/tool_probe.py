@@ -199,7 +199,7 @@ def main():
 
     print(f"[설정] want={want}  conf={config.TOOL_CONF}  "
           f"scan={config.TOOL_SCAN_INTERVAL_SEC}s  "
-          f"model={config.TOOL_BACKEND}:{os.path.basename(config.TOOL_HEF_PATH if config.TOOL_BACKEND == 'hailo' else config.TOOL_MODEL_PATH)}  "
+          f"model={config.TOOL_BACKEND}:{os.path.basename(config.TOOL_HEF_PATH)}  "
           f"sub.sec={spec.get('sec')}  HAND_MIN_SCORE={config.HAND_MIN_SCORE}")
     print(f"[출력] {mp4_path}")
 
@@ -298,7 +298,7 @@ def main():
                 sub.tick(now)
 
             # 스캔 요청 — 런타임과 같은 주기. payload 에 랜드마크를 함께 실어 보낸다
-            # (ToolGate 는 payload 를 들여다보지 않고 그대로 돌려준다).
+            # (공구 갈래는 payload 를 들여다보지 않고 그대로 돌려준다).
             if sub is not None and now - last_scan >= config.TOOL_SCAN_INTERVAL_SEC:
                 last_scan = now
                 gate.request(clean, (tip, None if lms is None else np.array(lms)))
