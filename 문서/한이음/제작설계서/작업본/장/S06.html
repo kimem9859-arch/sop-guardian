@@ -1,0 +1,27 @@
+<!--
+제목: 요구사항 정의서 — S/W ① 인식 · 판정
+구분: 본문
+산출물: 요구사항 정의서(○)
+질문: 시스템이 영상에서 무엇을 알아보고 무엇을 판정해야 하나
+출처: [사실 Ⅱ-2 FR-1 · FR-5 · 누름 카메라 확인] [사실 Ⅱ-3 ①~⑥] [개발보고서 Ⅱ-2 전체 기능 목록]
+1차: 3
+-->
+<style>
+[data-id="S06"] .tbl td.grp, [data-id="S06"] .tbl tr:nth-child(even) td.grp { background: var(--soft); color: var(--navy); font-weight: 700; text-align: center; vertical-align: middle; border-right: 1px solid var(--line); white-space: nowrap; }
+[data-id="S06"] .tbl tr.top td { border-top: 2px solid var(--main); }
+[data-id="S06"] .tbl td { padding: 17px 12px; }
+</style>
+<p class="ask">영상 한 장마다 버튼, 손, 공구를 찾고 손끝이 간 버튼을 지금 단계와 맞대어 본다</p>
+<table class="tbl">
+<tr><th style="width:9%">묶음</th><th style="width:10%">ID</th><th style="width:20%">기능</th><th>요구 내용</th></tr>
+<tr class="top"><td class="grp" rowspan="3">인식</td><td class="id">SR-01</td><td class="k">버튼 검출</td><td>콘솔 버튼 5개(단계 버튼 B1~B4, 비상정지)의 위치를 영상 한 장마다 찾는다</td></tr>
+<tr><td class="id">SR-02</td><td class="k">공구 검출</td><td>공구가 필요한 단계에서 드라이버, 렌치, 플라이어 3종을 찾는다</td></tr>
+<tr><td class="id">SR-03</td><td class="k">손 추적</td><td>손 관절 21점을 찾고 검지 끝을 판정 기준점으로 쓴다</td></tr>
+<tr class="top"><td class="grp" rowspan="3">판정</td><td class="id">SR-04</td><td class="k">손끝 구역 판정</td><td>손끝이 들어간 버튼을 찾고, 구역을 버튼 상자 안과 주변 테두리 링 두 단계로 나눈다</td></tr>
+<tr><td class="id">SR-05</td><td class="k">누르려는 손 판정</td><td>스치는 손은 거르고, 틀린 버튼 상자 안에서 느려지거나 머무는 손만 경고 대상으로 본다</td></tr>
+<tr><td class="id">SR-06</td><td class="k">순서 위반 판정</td><td>손이 간 버튼과 누른 버튼을 지금 단계와 대조해 단계 누락과 순서 뒤바뀜을 함께 거른다</td></tr>
+<tr class="top"><td class="grp" rowspan="2">진행</td><td class="id">SR-07</td><td class="k">작업 절차서</td><td>단계 순서, 대기 시간, 필요 공구를 절차서 파일 하나에서 읽고 잘못 쓴 절차서는 거부한다</td></tr>
+<tr><td class="id">SR-08</td><td class="k">단계 자동 진행</td><td>버튼 누름 뒤 대기 시간과 공구 조건이 모두 차면 다음 단계로 넘어간다</td></tr>
+<tr class="top"><td class="grp" rowspan="2">확인</td><td class="id">SR-09</td><td class="k">공구 쥠 확인</td><td>필요한 공구를 손에 쥐었는지 확인하고, 다른 공구를 쥐면 경고한다</td></tr>
+<tr><td class="id">SR-10</td><td class="k">누름 카메라 확인</td><td>정답 버튼을 누를 때 카메라에 손이 보였는지 확인해 결과에 남긴다</td></tr>
+</table>

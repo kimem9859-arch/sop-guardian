@@ -1,0 +1,61 @@
+{
+ "입력": {
+  "장소": 1,
+  "세션": "정상",
+  "손": "맨손",
+  "사람": 1,
+  "조명": "",
+  "대본": "장소1_⑤음성.csv",
+  "펌웨어": "glass_voice",
+  "안경전원": "무선(배터리)",
+  "시작판": 1,
+  "처리설정": "1"
+ },
+ "시작_벽시계": "2026-10-12T12:45:19",
+ "시작_단조_ms": 498709154.803,
+ "코드": {
+  "Rpi5": "c34262e",
+  "Rpi5_변경있음": false
+ },
+ "설정": {
+  "FSM_DWELL_THRESHOLD_SEC": 0.3,
+  "FSM_GAP_FILL_SEC": 0.3,
+  "PRESS_CONFIRM_WINDOW_SEC": 2.0,
+  "PRESS_CONFIRM_GRACE_SEC": 0.5,
+  "PRESS_CONFIRM_FALLBACK_SEC": 2.0,
+  "TOOL_SCAN_INTERVAL_SEC": 1.0,
+  "TOOL_GRASP_CONFIRM_SCANS": 3,
+  "TOOL_GRASP_MISS_ALLOWED": 1,
+  "TOOL_CONF": 0.65,
+  "YOLO_CONF_HIGH": 0.65,
+  "YOLO_CONF_LOW": 0.5,
+  "HAND_MIN_SCORE": 0.2,
+  "GPIO_BOUNCE_SEC": 0.05,
+  "INFERENCE_BACKEND": "hailo",
+  "HEF_MODEL_PATH": "/home/pi/sop-project/Rpi5/Demo/models/B-full-base-s0_ours-L2.hef",
+  "HAND_ENABLED": true,
+  "HAND_MODELS_DIR": "/home/pi/lab/hoi/hailo8",
+  "TOOL_ENABLED": true,
+  "TOOL_BACKEND": "hailo",
+  "TOOL_HEF_PATH": "/home/pi/sop-project/Rpi5/Demo/models/T-full-base-albu-s0_ours-L2.hef",
+  "TOOL_NAMES": [
+   "driver",
+   "wrench",
+   "pliers"
+  ],
+  "TOOL_MODEL_PATH": "/home/pi/sop-project/Rpi5/Demo/models/tool_v3.pt",
+  "TOOL_WORKER_PYTHON": "/home/pi/env/rfenv/bin/python",
+  "INTERLOCK_ENABLED": true,
+  "GPIO_INPUT_ENABLED": true,
+  "VOICE_ALERTS": false,
+  "LLM_ENABLED": true,
+  "DEMO_CAPTURE": false,
+  "ORIENT_ONE_REMAP": true,
+  "DISPLAY_SCALE_IN_PAINT": true,
+  "DISPLAY_EVERY": 1,
+  "INFER_MODEL": false,
+  "PIPELINE2": false
+ },
+ "측정기록": true,
+ "음성": true
+}

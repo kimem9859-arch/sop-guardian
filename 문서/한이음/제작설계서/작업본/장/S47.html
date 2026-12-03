@@ -1,0 +1,94 @@
+<!--
+제목: 핵심 소스코드 ⑤ 차단 명령과 응답 확인
+구분: 본문
+산출물: 핵심 소스코드(○)
+질문: 차단 명령이 닿았는지 어떻게 확인하고, 안 닿으면 어떻게 하나
+출처: [코드 D/interlock.py:279-317 · D/config.py:445-449] [초안재료 프로그램-소스 §2 ⑤]
+1차: 42
+-->
+<style>
+[data-id="S47"] .cx { display: flex; align-items: stretch; border: 1px solid var(--line); border-left: 5px solid var(--main); border-radius: 6px; background: #F6F7FA; overflow: hidden; }
+[data-id="S47"] .cx pre { font-family: var(--mono); font-size: 16px; line-height: 24px; margin: 0; }
+[data-id="S47"] .cx pre.ln { flex: none; width: 56px; padding: 12px 10px 12px 0; text-align: right; color: var(--muted); background: #E9ECF2; white-space: pre; }
+[data-id="S47"] .cx pre.code { flex: 1; min-width: 0; border: 0; border-radius: 0; background: transparent; padding: 12px 14px 12px 46px; }
+[data-id="S47"] .cx .c { color: var(--muted); }
+[data-id="S47"] .cx .k { color: var(--main); }
+[data-id="S47"] .cx .hl { position: relative; }
+[data-id="S47"] .cn { width: 28px; height: 28px; font-size: 18px; flex: none; }
+[data-id="S47"] .cx .cn { position: absolute; left: -38px; top: -2px; }
+[data-id="S47"] .xi { display: flex; gap: 10px; align-items: flex-start; }
+[data-id="S47"] .xi .cn { margin-top: 2px; }
+[data-id="S47"] .xi b { display: block; font-size: 24px; color: var(--navy); line-height: 1.35; }
+[data-id="S47"] .xi b code { font-family: var(--mono); font-size: 21px; font-weight: 400; color: var(--main); }
+[data-id="S47"] .xi p { font-size: 20px; line-height: 1.45; color: var(--ink); }
+[data-id="S47"] .two { display: flex; gap: 22px; }
+[data-id="S47"] .two > .cx { flex: none; width: 882px; }
+[data-id="S47"] .xp { flex: 1; display: flex; flex-direction: column; gap: 22px; padding-top: 6px; }
+[data-id="S47"] .xp .why { margin-top: auto; font-size: 20px; line-height: 1.45; }
+</style>
+<p class="ask">BLOCK 명령은 응답이 없으면 두 번까지 다시 보내고, 그래도 없으면 알람을 띄운다</p>
+<div class="row" style="gap:12px;align-items:center"><span class="tag">interlock.py, 279~317줄(일부 줄 생략)</span></div>
+<div class="two grow">
+<div class="xp">
+<div class="xi"><span class="cn">1</span><div><b>보낼 횟수</b><p>BLOCK은 처음 한 번에 더해 두 번까지 다시 보내고, RUN과 WARN은 한 번만 보낸다.</p></div></div>
+<div class="xi"><span class="cn">2</span><div><b>받은 것 비우기</b><p>늦게 온 지난 응답을 이번 응답으로 읽지 않게 보내기 직전에 비운다.</p></div></div>
+<div class="xi"><span class="cn">3</span><div><b>응답 확인</b><p>1초 안에 ACK가 오면 확인을 마친다.</p></div></div>
+<div class="xi"><span class="cn">4</span><div><b>끝내 응답이 없을 때</b><p>세 번 모두 응답이 없으면 「릴레이 차단 미확인」 알람을 띄운다.</p></div></div>
+<div class="box soft why">ACK는 제어 보드가 명령을 받았다고 돌려주는 한 줄 응답이다.</div>
+</div>
+<div class="cx note"><pre class="ln" aria-hidden="true">279
+280
+281
+282
+285
+287
+288
+289
+290
+292
+293
+294
+295
+296
+297
+298
+299
+301
+302
+303
+304
+306
+307
+308
+309
+311
+315
+317</pre><pre class="code note"><span class="hl">attempts = 1 + (self._block_retries <span class="k">if</span> cmd == "BLOCK" <span class="k">else</span> 0)<span class="cn">1</span></span>
+<span class="k">for</span> i <span class="k">in</span> range(attempts):
+    <span class="k">try</span>:
+        <span class="c"># 보내기 직전에 받은 것을 비운다 — 늦게 온 지난 ACK 를 이번 응답으로 읽지 않게.</span>
+<span class="hl">        ser.reset_input_buffer()<span class="cn">2</span></span>
+        ser.write((cmd + "\n").encode("ascii"))
+        ser.flush()
+    <span class="k">except</span> Exception <span class="k">as</span> e:
+        self._log(f"[인터락] 송신 실패({cmd}): {e} — 재연결 대기")
+        self._drop()
+        <span class="k">if</span> cmd == "BLOCK":
+            self._fault(f"BLOCK 송신 실패({e}) — 릴레이 차단 미확인")
+        <span class="k">return</span>
+    <span class="k">try</span>:
+        ack = ser.readline().decode("ascii", "replace").strip()
+    <span class="k">except</span> Exception:
+        ack = ""
+<span class="hl">    <span class="k">if</span> ack == "ACK":<span class="cn">3</span></span>
+        self._verified = <span class="k">True</span>
+        tag = f" (재시도 {i}회 후)" <span class="k">if</span> i <span class="k">else</span> ""
+        self._log(f"[인터락] → {cmd} (ACK){tag}")
+        <span class="k">return</span>
+    <span class="k">if</span> cmd != "BLOCK":
+        self._verified = <span class="k">False</span>
+        self._log(f"[인터락] → {cmd} (ACK 없음: '{ack}')")
+        <span class="k">return</span>
+self._verified = <span class="k">False</span>
+<span class="hl">self._fault(f"BLOCK ACK {attempts}회 미수신 — 릴레이 차단 미확인, 배선·Arduino 점검")<span class="cn">4</span></span></pre></div>
+</div>

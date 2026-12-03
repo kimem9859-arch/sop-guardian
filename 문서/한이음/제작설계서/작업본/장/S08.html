@@ -1,0 +1,57 @@
+<!--
+제목: 요구사항 정의서 — H/W
+구분: 본문
+산출물: 요구사항 정의서(○)
+질문: 기능을 실물로 돌리려면 어떤 장치가 무엇을 해야 하나
+출처: [사실 Ⅱ-1 하드웨어 · 통신 경로] [사실 Ⅱ-4 장치] [개발보고서 Ⅱ-1 하드웨어 구성 표 · Ⅱ-2 H/W 주요 기능]
+1차: 5
+-->
+<style>
+[data-id="S08"] .lanes { display: flex; flex-direction: column; gap: 12px; }
+[data-id="S08"] .ln { display: grid; grid-template-columns: 220px 1fr; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); flex: 1; }
+[data-id="S08"] .ln > .k { color: #fff; padding: 12px 16px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+[data-id="S08"] .ln > .k b { font-size: 24px; font-weight: 800; line-height: 1.25; }
+[data-id="S08"] .ln > .k span { font-size: 18px; line-height: 1.35; color: #E8EDF7; }
+[data-id="S08"] .ln > .v { display: flex; gap: 10px; padding: 10px; background: #fff; }
+[data-id="S08"] .hw { flex: 1; border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; display: flex; flex-direction: column; gap: 3px; background: #FAFBFD; }
+[data-id="S08"] .hw .nm { font-size: 23px; font-weight: 700; color: var(--navy); line-height: 1.3; }
+[data-id="S08"] .hw .id { color: var(--main); margin-right: 7px; }
+[data-id="S08"] .hw p { font-size: 19px; line-height: 1.4; }
+[data-id="S08"] .hw .pt { font-size: 18px; color: var(--muted); line-height: 1.35; margin-top: auto; padding-top: 5px; border-top: 1px dashed var(--line); }
+[data-id="S08"] .new { color: var(--muted); font-weight: 600; font-size: 18px; border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; margin-left: 6px; vertical-align: 1px; }
+</style>
+<p class="ask">하드웨어를 보는 장치, 판단하는 장치, 알리고 막는 장치 셋으로 나눈다</p>
+<div class="lanes grow">
+  <div class="ln">
+    <div class="k" style="background:var(--main)"><b>보는 장치</b><span>카메라가 달린<br>스마트 글라스</span></div>
+    <div class="v">
+      <div class="hw"><div class="nm"><span class="id">HR-01</span>1인칭 영상 촬영</div><p>작업자 시점 영상을 찍어 무선으로 보낸다.</p><div class="pt">XIAO ESP32-S3 Sense·OV3660</div></div>
+      <div class="hw"><div class="nm"><span class="id">HR-08</span>음성 입력</div><p>작업자의 말을 스마트 글라스에서 받는다.</p><div class="pt">XIAO 내장 PDM 마이크</div></div>
+      <div class="hw"><div class="nm"><span class="id">HR-09</span>음성 출력</div><p>안내 음성을 작업자 귀 옆에서 들려준다.</p><div class="pt">I2S 앰프 DFR0954·16mm 스피커</div></div>
+    </div>
+  </div>
+  <div class="ln">
+    <div class="k" style="background:var(--navy)"><b>판단하는 장치</b><span>파이 1과 AI 가속 칩</span></div>
+    <div class="v">
+      <div class="hw"><div class="nm"><span class="id">HR-03</span>메인 연산</div><p>영상 수신, 인식, 판정, 화면, 음성 처리를 맡는다.</p><div class="pt">Raspberry Pi 5 8GB(파이 1)</div></div>
+      <div class="hw"><div class="nm"><span class="id">HR-02</span>AI 추론 가속</div><p>인식 모델 4개를 AI 가속 칩 하나에서 나눠 실행한다.</p><div class="pt">Hailo-8(M.2)</div></div>
+      <div class="hw"><div class="nm"><span class="id">HR-10</span>음성비서 연산</div><p>생성형 AI 답변만 따로 맡는다.</p><div class="pt">Raspberry Pi 5(파이 2)</div></div>
+    </div>
+  </div>
+  <div class="ln">
+    <div class="k" style="background:var(--red-ink)"><b>알리고 막는 장치</b><span>콘솔과 경보</span></div>
+    <div class="v">
+      <div class="hw"><div class="nm"><span class="id">HR-04</span>콘솔 조작부</div><p>단계 버튼과 비상정지의 눌림을 파이 1에 직접 전한다.</p><div class="pt">아케이드 버튼 4개<br>비상정지(NC 접점)</div></div>
+      <div class="hw"><div class="nm"><span class="id">HR-05</span>터치 화면</div><p>작업자 화면을 띄우고 차단 해제 입력을 받는다.</p><div class="pt">10.5인치 터치 디스플레이</div></div>
+      <div class="hw"><div class="nm"><span class="id">HR-06</span>경보 구동</div><p>파이 1의 명령을 받아 릴레이로 램프와 부저를 켜고 응답한다.</p><div class="pt">Arduino UNO R4 Minima<br>릴레이 8채널</div></div>
+      <div class="hw"><div class="nm"><span class="id">HR-07</span>경보 표시</div><p>정상 녹색, 경고 황색, 차단 적색과 부저로 상태를 알린다.</p><div class="pt">부저 내장 타워램프(12V)</div></div>
+    </div>
+  </div>
+  <div class="ln" style="flex:0.75">
+    <div class="k" style="background:var(--muted)"><b>공통</b><span>통신과 외장</span></div>
+    <div class="v">
+      <div class="hw"><div class="nm"><span class="id">HR-11</span>네트워크</div><p>스마트 글라스, 파이 1, 파이 2 사이 통신을 잇는다.</p><div class="pt">공유기(무선·유선)</div></div>
+      <div class="hw"><div class="nm"><span class="id">HR-12</span>콘솔 외장·전원</div><p>버튼, 화면, 램프를 한 판에 고정하고 전원을 한곳에서 켠다.</p><div class="pt">알루미늄 프로파일·MDF·포맥스·스위치형 멀티탭</div></div>
+    </div>
+  </div>
+</div>

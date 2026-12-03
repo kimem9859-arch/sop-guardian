@@ -1,0 +1,55 @@
+<!--
+제목: 기능 처리도 ② 차단 · 해제
+구분: 본문
+산출물: 기능 처리도(기능 흐름도)(○)
+질문: 틀린 버튼이 눌린 뒤 차단이 걸리고 풀리기까지 누가 무엇을 하나
+출처: [사실 ⑥ 오답 누름 · EMO · BLOCK 해제 · EMO 미복귀 거부 — D/fsm.py:331-334, 349-353, 402-416 · D/safety_console.py:1867-1878] [사실 ⑦ 개입 · 차단 화면 · 음성 — D/overlay.py:625-640 · D/voice_card.py:214] [사실 통신 경로 — RUN/WARN/BLOCK + ACK] (응답 없음 · 보드 끊김 대비는 S30) · 사용자 2026-10-20 댓글 반영(글 줄임)
+1차: 20
+-->
+<style>
+[data-id="S23"] .who { position: absolute; left: 0; width: 196px; display: flex; align-items: center; justify-content: center; text-align: center; background: var(--soft); border-radius: 10px; font-size: 20px; font-weight: 700; color: var(--navy); line-height: 1.35; padding: 8px; }
+[data-id="S23"] .st { position: absolute; left: 222px; width: 770px; border: 2px solid var(--main); border-radius: 12px; background: #fff; padding: 14px 20px; }
+[data-id="S23"] .st h4 { font-size: 24px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+[data-id="S23"] .st p { font-size: 20px; line-height: 1.45; }
+[data-id="S23"] .st.red { border-color: var(--red); background: #FDF1F0; color: var(--ink); }
+[data-id="S23"] .st.red h4 { color: var(--red-ink); }
+[data-id="S23"] .st.green { border-color: var(--green); background: #EFF7F2; color: var(--ink); }
+[data-id="S23"] .st.green h4 { color: var(--green-ink); }
+[data-id="S23"] .sb { position: absolute; border: 2px solid var(--line); border-radius: 10px; background: #fff; padding: 10px 12px; font-size: 19px; line-height: 1.4; }
+[data-id="S23"] .sb b { display: block; color: var(--main); font-size: 23px; margin-bottom: 4px; }
+[data-id="S23"] .emo { position: absolute; left: 1052px; top: 0; width: 260px; height: 760px; border-radius: 12px; background: #FDF1F0; border: 3px solid var(--red); padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; }
+[data-id="S23"] .emo h4 + p { margin-top: 6px; }
+[data-id="S23"] .emo h4 { font-size: 26px; font-weight: 800; color: var(--red-ink); }
+[data-id="S23"] .emo p { font-size: 20px; line-height: 1.5; }
+[data-id="S23"] .dg .t { font-size: 18px; color: var(--muted); }
+</style>
+<p class="ask">판정이 먼저 입력을 막고 장치가 불빛과 소리로 알리면, 차단은 작업자가 확인한 뒤 직접 푼다</p>
+<div class="dg" style="width:1312px;height:760px">
+  <!-- ① 막는다 -->
+  <div class="who" style="top:0;height:140px">시연 프로그램<br>(파이 1)</div>
+  <div class="st red" style="top:0;height:140px"><h4>① 막는다</h4><p>틀린 버튼이 눌리면 바로 차단한다. 이때부터 시연 프로그램은 비상정지를 뺀 버튼 입력을 무시한다.</p></div>
+  <div class="v" style="left:605px;top:140px;height:30px;border-left-width:5px"></div>
+  <div class="ad" style="left:598px;top:166px;border-width:11px;border-top-width:16px"></div>
+  <!-- ② 알린다 -->
+  <div class="who" style="top:184px;height:262px">제어 보드<br>화면<br>스마트 글라스</div>
+  <div class="st" style="top:184px;height:262px"><h4>② 알린다</h4></div>
+  <div class="sb" style="left:244px;top:234px;width:236px;height:194px"><b>제어 보드</b>BLOCK을 받으면 적색등과 부저를 켜고 응답(ACK)을 돌려준다</div>
+  <div class="sb" style="left:494px;top:234px;width:220px;height:194px"><b>화면</b>차단 상자를 띄우고 영상 가장자리를 빨강으로 두른다</div>
+  <div class="sb" style="left:728px;top:234px;width:244px;height:194px"><b>스마트 글라스 음성</b>차단을 알리고 다시 누를 버튼을 안내한다</div>
+  <div class="v" style="left:605px;top:446px;height:30px;border-left-width:5px"></div>
+  <div class="ad" style="left:598px;top:472px;border-width:11px;border-top-width:16px"></div>
+  <!-- ③ 푼다 -->
+  <div class="who" style="top:490px;height:270px">작업자</div>
+  <div class="st green" style="top:490px;height:270px"><h4>③ 푼다</h4></div>
+  <div class="sb" style="left:244px;top:546px;width:250px;height:196px;border-color:var(--main);display:flex;flex-direction:column;justify-content:center"><b>「차단 해제」 누름</b>작업자가 화면 왼쪽 아래 버튼을 직접 누른다</div>
+  <div class="h" style="left:494px;top:643px;width:34px"></div>
+  <div class="ar" style="left:524px;top:635px"></div>
+  <div class="sb" style="left:540px;top:546px;width:432px;height:92px;border-color:var(--green)"><b style="display:inline;color:var(--green-ink);font-size:20px">비상정지가 복귀해 있으면</b> 녹색등을 켜고, 차단 전에 차례였던 버튼부터 다시 한다</div>
+  <div class="sb" style="left:540px;top:650px;width:432px;height:92px"><b style="display:inline;color:var(--muted);font-size:20px">비상정지가 눌려 있으면</b> 해제를 거부한다</div>
+  <!-- 비상정지 띠 -->
+  <div class="emo"><div><h4>비상정지</h4><p>어느 상태에서든 바로 차단한다.</p></div><p>비상정지 차단을 풀면 「작업 시작」 전으로 돌아가 1단계부터 다시 한다.</p></div>
+  <div class="h red" style="left:1004px;top:69px;width:48px"></div>
+  <div class="al red" style="left:992px;top:61px"></div>
+  <div class="h red" style="left:1004px;top:661px;width:48px"></div>
+  <div class="al red" style="left:992px;top:653px"></div>
+</div>

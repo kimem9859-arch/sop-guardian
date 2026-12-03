@@ -1,0 +1,120 @@
+✅ test_anim                  3.1s
+✅ test_audience_audio        0.1s
+✅ test_audience_speaker     14.3s
+✅ test_bench_tool_hef        1.9s
+✅ test_box_colors            1.2s
+✅ test_camera_calib          1.2s
+❌ test_camera_link           2.2s  — 종료 코드 1
+          ~~~^^
+        File "/home/pi/sop-project/Rpi5/Demo/selftest/test_camera_link.py", line 182, in test_c16_console_passes_frame_time
+          sc.SafetyConsole._on_roi(fake, "B2", 2, 77.25)              # 손끝을 안 주는 옛 호출(시험들) — 기본값 NaN
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+        File "/home/pi/sop-project/Rpi5/Demo/safety_console.py", line 1304, in _on_roi
+          if self._mon_feed.on:                                 # 모니터링(TV) — 꺼져 있으면 아무 일도 없다
+             ^^^^^^^^^^^^^^
+      AttributeError: 'types.SimpleNamespace' object has no attribute '_mon_feed'
+✅ test_capture_dataset       2.7s
+✅ test_console_flow         45.2s
+❌ test_demo_errlog          23.1s  — 종료 코드 1
+        ❌ 터미널에 트레이스백 · ''
+        ❌ 파일에도 · ['/tmp/tmpnlplydxn/logs/demo_err_20261124_221942.log']
+        ❌ 빈 파일 없음 · ['/tmp/tmp28kueqtq/logs/demo_err_20261124_221954.log']
+      ❌ 실패 3건
+✅ test_demo_guide           11.5s
+✅ test_demo_recorder         1.1s
+✅ test_eval_questions        0.2s
+✅ test_fake_devices          2.7s
+✅ test_fake_glass            6.3s
+✅ test_firmware_camera_sync   0.0s
+✅ test_flash_options         0.1s
+✅ test_font                  0.1s
+✅ test_frame_orient          3.0s
+✅ test_fsm                   0.2s
+✅ test_gate_button           2.2s
+✅ test_glass_finder          0.1s
+✅ test_glass_sound_check     0.2s
+✅ test_gpio_input            0.3s
+✅ test_guide_lines           0.1s
+✅ test_guide_page            0.4s
+✅ test_hailo_infer           2.3s
+✅ test_hand_group            0.0s
+✅ test_hoi_metrics           0.0s
+✅ test_hoi_sim               0.1s
+✅ test_holdout_score         0.0s
+✅ test_imports               1.3s
+✅ test_interlock             2.6s
+✅ test_label_batch          13.2s
+✅ test_label_review          2.5s
+✅ test_lamp_latency         19.5s
+✅ test_log_view              0.0s
+✅ test_make_answers          0.2s
+✅ test_make_guide            2.0s
+✅ test_measure_basis         1.0s
+✅ test_measure_camera        1.5s
+✅ test_measure_check         0.0s
+✅ test_measure_console       2.9s
+✅ test_measure_count         0.2s
+✅ test_measure_guide         2.0s
+✅ test_measure_interlock     0.1s
+✅ test_measure_log           1.0s
+✅ test_measure_logtime       1.6s
+✅ test_measure_report        1.7s
+✅ test_measure_runner        7.6s
+✅ test_measure_script        0.1s
+✅ test_measure_session       1.2s
+✅ test_measure_voice         0.4s
+✅ test_model_files           0.0s
+✅ test_monitor_feed          0.1s
+✅ test_overlay               2.2s
+❌ test_overlay_menu          0.5s  — 종료 코드 1
+        ❌ SettingsPanel 599,81 722×1071
+      ❌ 실패 1건
+✅ test_precheck              0.0s
+✅ test_question_set          0.2s
+✅ test_raw_recorder          1.0s
+✅ test_read_esp32_ip         5.1s
+✅ test_recipe                0.1s
+✅ test_recognition           1.0s
+✅ test_rehearse_judge        0.0s
+✅ test_rehearse_worker       0.1s
+✅ test_run_all               5.7s
+✅ test_school_check          4.8s
+✅ test_score_hef_names       1.0s
+✅ test_serial_ports          0.2s
+✅ test_session_stats         0.0s
+✅ test_state_publisher       0.0s
+✅ test_sub_task              0.2s
+✅ test_theme                 0.0s
+✅ test_tool_gate             1.3s
+✅ test_tool_gate_hailo       0.9s
+✅ test_tool_round            0.1s
+✅ test_tool_state            0.0s
+✅ test_train_cli             0.3s
+✅ test_train_conf            0.2s
+✅ test_train_hef             1.0s
+✅ test_train_ledger          0.0s
+✅ test_train_memguard        0.1s
+✅ test_train_names           0.2s
+✅ test_train_one             2.0s
+✅ test_train_runner         21.8s
+✅ test_train_scoring         0.1s
+✅ test_train_speed           0.1s
+✅ test_train_split           0.1s
+✅ test_train_stop            0.0s
+✅ test_train_tune            0.1s
+✅ test_ui_icons              0.1s
+✅ test_voice_card            0.2s
+✅ test_voice_cue             1.4s
+✅ test_voice_guide           0.4s
+✅ test_voice_lib             1.2s
+✅ test_voice_llm             1.7s
+✅ test_voice_llm_claude      0.3s
+✅ test_voice_loop          101.4s
+✅ test_voice_mic             6.8s
+✅ test_voice_mirror          1.8s
+✅ test_voice_speaker         4.9s
+✅ test_voice_supervisor     16.8s
+✅ test_voice_tools           0.1s
+✅ test_voice_tts            14.4s
+✅ test_xany_io               0.0s
+SELFTEST 102 pass / 3 fail / 0 skip (390.5s)

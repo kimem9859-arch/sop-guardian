@@ -1,0 +1,43 @@
+<!--
+제목: UI 구성도
+구분: 본문
+산출물: 화면 영역 정의(1차 계획 밖 · 화면 설계서 보조)
+질문: 작업자 화면의 어느 자리에 무엇이 있나
+출처: [개발보고서 그림 s06_작업중] [사실 작업자 화면 · 상태 막대 = 카메라 │ 인터락 │ 버튼] [코드 D/overlay.py ConnBar 「인터락」 = 제어 보드 연결 상태] [specs/2026-10-13-시연UI-개선-design.md §2.1 부품 위치] — 인식 상자 색 규칙은 S15 표로 단일화 · 아래 상자 제거 · 범례 문구마다 배경 카드 = 사용자 2026-10-20 댓글 반영
+1차: 12
+-->
+<style>
+[data-id="S16"] .legend { gap: 10px; }
+[data-id="S16"] .legend li { flex: 1; gap: 12px; align-items: center; background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+[data-id="S16"] .legend li b { display: block; font-size: 24px; line-height: 1.3; color: var(--navy); margin-bottom: 2px; }
+[data-id="S16"] .legend li .d { display: block; font-size: 19px; line-height: 1.38; color: #3c4048; }
+[data-id="S16"] .col .box { font-size: 19px; }
+</style>
+<p class="ask">영상은 화면 가운데를 채우고, 안내 요소는 네 모서리에 둬 손과 버튼을 가리지 않는다</p>
+<div class="row grow">
+  <div class="col" style="width:960px;flex:none;justify-content:center">
+    <div class="shot" style="width:960px;height:640px">
+      <img src="../../개발보고서/그림/화면/s06_작업중.jpg" alt="작업 진행 화면">
+      <span class="callout" style="left:70px;top:17px;width:229px;height:164px"></span>
+      <span class="pin" style="left:304px;top:14px">1</span>
+      <span class="callout" style="left:625px;top:17px;width:229px;height:83px"></span>
+      <span class="pin" style="left:586px;top:14px">2</span>
+      <span class="callout" style="left:859px;top:13px;width:35px;height:33px"></span>
+      <span class="pin" style="left:859px;top:52px">3</span>
+      <span class="callout" style="left:420px;top:542px;width:64px;height:70px"></span>
+      <span class="pin" style="left:490px;top:546px">4</span>
+      <span class="callout" style="left:66px;top:598px;width:35px;height:30px"></span>
+      <span class="pin" style="left:108px;top:596px">5</span>
+      <span class="callout" style="left:698px;top:598px;width:196px;height:30px"></span>
+      <span class="pin" style="left:658px;top:596px">6</span>
+    </div>
+  </div>
+  <ul class="legend" style="flex:1">
+      <li><span class="pin">1</span><span><b>단계 카드</b><span class="d">상태 이름, 「4단계 중 N단계」, 단계 목록</span></span></li>
+      <li><span class="pin">2</span><span><b>대기·공구 상자</b><span class="d">버튼을 누른 뒤 이어지는 작업 이름, 남은 대기 시간, 쥐어야 할 공구</span></span></li>
+      <li><span class="pin">3</span><span><b>메뉴</b><span class="d">점검, 로그, 설정, 작업 초기화</span></span></li>
+      <li><span class="pin">4</span><span><b>인식 상자</b><span class="d">버튼마다 모서리 꺾쇠와 단계별 색</span></span></li>
+      <li><span class="pin">5</span><span><b>알림</b><span class="d">쌓인 알림 수, 누르면 기록 보기</span></span></li>
+      <li><span class="pin">6</span><span><b>상태 막대</b><span class="d">카메라, 인터락, 버튼 연결. 화면의 「인터락」은 제어 보드 연결을 뜻한다.</span></span></li>
+  </ul>
+</div>

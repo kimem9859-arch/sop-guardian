@@ -1,0 +1,57 @@
+<!--
+제목: 요구사항 정의서 — S/W ② 화면 · 제어 · 음성 · 운용
+구분: 본문
+산출물: 요구사항 정의서(○)
+질문: 판정 결과를 작업자에게 어떻게 알리고, 장치를 어떻게 움직이고, 작업을 어떻게 운용하나
+출처: [사실 Ⅱ-2 FR-2 · FR-4 · FR-6 · FR-7 · 음성 알림 · 결과창 · 점검 · 설정] [사실 Ⅱ-3 ⑥ 경고 자동 해제 3.0초 · 차단 해제 · 비상정지 미복귀 거부] [사실 작업자 화면] [개발보고서 Ⅱ-2]
+1차: 4
+-->
+<style>
+[data-id="S07"] .flow > .box { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+[data-id="S07"] .flow > .box > h4 { font-size: 24px; margin: 0; padding: 10px 18px; background: #EAF0FB; }
+[data-id="S07"] .flow > .box.red > h4 { background: #FADCD9; }
+[data-id="S07"] .flow > .box.green > h4 { background: #D5EBDD; }
+[data-id="S07"] .flow .items { flex: 1; display: flex; flex-direction: column; gap: 0; padding: 0 18px; }
+[data-id="S07"] .flow .items .sr { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 10px 0; }
+[data-id="S07"] .flow .items .sr + .sr { border-top: 1px solid #C9D0DC; }
+[data-id="S07"] .op .sr + .sr { border-left: 1px solid #C9D0DC; padding-left: 18px; }
+[data-id="S07"] .flow .arrow { width: 40px; font-size: 30px; }
+[data-id="S07"] .sr .nm { font-size: 24px; font-weight: 700; color: var(--navy); line-height: 1.35; }
+[data-id="S07"] .sr .id { color: var(--main); margin-right: 8px; }
+[data-id="S07"] .sr p { font-size: 20px; line-height: 1.45; margin-top: 4px; }
+[data-id="S07"] .op { display: grid; grid-template-columns: 130px 1fr 1fr 1fr; gap: 0 18px; border: 2px solid var(--line); background: var(--soft); border-radius: 10px; padding: 14px 18px; }
+[data-id="S07"] .op h4 { font-size: 24px; font-weight: 700; color: var(--navy); align-self: center; }
+</style>
+<p class="ask">판정 결과를 화면, 불빛, 소리로 알리고 틀린 입력은 막되, 푸는 일은 작업자가 직접 한다</p>
+<div class="flow grow">
+  <div class="box" style="flex:1.12">
+    <h4>알린다</h4>
+    <div class="items">
+    <div class="sr"><div class="nm"><span class="id">SR-11</span>작업자 화면</div><p>작업자 시점 영상 위에 지금 단계, 인식 상자, 대기 시간, 연결 상태를 표시한다.</p></div>
+    <div class="sr"><div class="nm"><span class="id">SR-12</span>시청각 경고</div><p>경고는 화면 상자, 황색등, 음성으로 알리고 차단은 적색등, 부저, 화면, 음성으로 알린다.</p></div>
+    <div class="sr"><div class="nm"><span class="id">SR-20</span>음성 알림</div><p>경고, 차단, 비상정지 순간에 안내 음성을 들려주고, 비상 상황에는 음성비서가 반응하지 않는다.</p></div>
+    </div>
+  </div>
+  <div class="arrow">→</div>
+  <div class="box red" style="flex:1.12">
+    <h4>막는다</h4>
+    <div class="items">
+    <div class="sr"><div class="nm"><span class="id">SR-13</span>위반 입력 차단</div><p>차단 중에는 비상정지를 뺀 버튼 입력을 받지 않는다.</p></div>
+    <div class="sr"><div class="nm"><span class="id">SR-14</span>제어 명령 전송</div><p>정상, 경고, 차단 명령을 제어 보드로 보내고, 차단 명령은 받았다는 응답을 확인한다.</p></div>
+    <div class="sr"><div class="nm"><span class="id">SR-16</span>비상정지</div><p>어느 상태에서든 비상정지를 누르면 즉시 차단한다.</p></div>
+    </div>
+  </div>
+  <div class="arrow">→</div>
+  <div class="box green" style="flex:0.9">
+    <h4>푼다</h4>
+    <div class="items">
+    <div class="sr"><div class="nm"><span class="id">SR-15</span>경고·차단 해제</div><p>경고는 3초가 지나고 손이 떠나 있으면 저절로 풀린다.</p><p>차단은 작업자가 화면에서 직접 푼다. 비상정지가 복귀하지 않았으면 해제를 거부한다.</p></div>
+    </div>
+  </div>
+</div>
+<div class="op">
+  <h4>운용</h4>
+  <div class="sr"><div class="nm"><span class="id">SR-17</span>결과창</div><p>작업이 끝나면 누른 순서, 단계별 소요 시간, 순서 위반과 차단 횟수를 보여 준다.</p></div>
+  <div class="sr"><div class="nm"><span class="id">SR-18</span>점검·설정</div><p>메뉴에서 연결 점검, 로그, 설정, 작업 초기화를 한다.</p></div>
+  <div class="sr"><div class="nm"><span class="id">SR-19</span>음성 질문·답변</div><p>호출어 「가디언」 뒤 질문을 받아 작업 상태 질문에는 바로 답하고, 그 밖의 질문에는 생성형 AI가 답한다.</p></div>
+</div>

@@ -1,0 +1,60 @@
+<!--
+제목: 알고리즘 상세 설명서 ② 판정 기준 — 머문 시간과 손끝 속도
+구분: 본문
+산출물: 알고리즘 상세 설명서(○)
+질문: 경고 기준을 왜 「0.3초 머묾」과 「느린 손끝」 두 개로 두었나
+출처: [개발보고서 Ⅱ-5 직접 측정과 반복 시험 — 위반 37번으로 0.5초 · 0.3초 비교] [사실 ⑤ 체류 0.3초 · 속도 문턱 XGA 700px/s] [사실 성능 수치 A — 88.5%(54/61) · 정상 판 헛경고 0회 · 놓친 7건 모두 체류 미달 · 옛 규칙 첫 판정 1.3%(1/76, 10/10~11)] [통합 §7.4 · §12 [CURRENT]] 700px/s 감각 = 1024px 폭의 약 2/3(계산) · 사용자 2026-10-20 댓글 반영(글 줄임)
+1차: 30
+-->
+<style>
+[data-id="S34"] .box h4 { display: flex; align-items: center; }
+[data-id="S34"] .num { color: #fff; }
+[data-id="S34"] .box p + p { margin-top: 6px; }
+[data-id="S34"] .sc { position: relative; height: 170px; margin: 14px 0 10px; }
+[data-id="S34"] .seg { position: absolute; top: 52px; height: 56px; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 700; }
+[data-id="S34"] .tk { position: absolute; top: 114px; font-size: 18px; color: var(--muted); width: 40px; text-align: center; white-space: nowrap; }
+[data-id="S34"] .mk { position: absolute; top: 36px; height: 76px; width: 0; }
+[data-id="S34"] .ml { position: absolute; top: 0; font-size: 18px; font-weight: 700; white-space: nowrap; }
+[data-id="S34"] .ft2 { position: absolute; top: 64px; width: 20px; height: 20px; border-radius: 50%; background: #C2185B; border: 2px solid #fff; box-shadow: 0 0 0 2px #C2185B; }
+[data-id="S34"] .res { display: flex; align-items: stretch; gap: 26px; }
+[data-id="S34"] .res > .box { display: flex; flex-direction: column; justify-content: center; }
+[data-id="S34"] .res .arrow { align-self: center; }
+[data-id="S34"] .res .box { text-align: center; }
+[data-id="S34"] .res .big { margin: 6px 0; font-size: 60px; }
+[data-id="S34"] .res p, [data-id="S34"] .res li { font-size: 21px; }
+</style>
+<p class="ask">머문 시간만 보면 곧장 누르는 손을 놓치므로, 버튼 앞에서 손끝이 느려지는 순간도 함께 잡는다</p>
+<div class="row" style="gap:16px;align-items:stretch">
+  <div class="box" style="flex:1.3"><h4><span class="num orange">1</span>머문 시간: 0.3초</h4>
+    <div class="sc">
+      <div class="seg" style="left:20px;width:247px;background:#E8ECF3;color:var(--muted)">스친 손으로 본다</div>
+      <div class="seg" style="left:267px;width:413px;background:#FCE3C8;color:var(--orange-ink);justify-content:flex-end;padding-right:16px">누르려는 손으로 보고 경고</div>
+      <span class="tk" style="left:0">0</span><span class="tk" style="left:165px">0.2</span><span class="tk" style="left:330px">0.4</span><span class="tk" style="left:495px">0.6</span><span class="tk" style="left:660px">0.8</span><span class="tk" style="left:576px;top:142px;width:110px;text-align:right">머문 시간(초)</span>
+      <div class="mk" style="left:266px;border-left:4px solid var(--navy)"></div>
+      <div class="mk" style="left:431px;border-left:3px dashed var(--gray)"></div>
+      <span class="ml" style="left:104px;color:var(--navy)">지금 기준 0.3초</span>
+      <span class="ml" style="left:442px;color:var(--muted)">처음 값 0.5초</span>
+      <div class="dg" style="position:absolute;left:0;top:0;width:700px;height:40px">
+        <div class="h" style="left:290px;top:18px;width:130px;border-color:var(--navy)"></div><div class="al" style="left:278px;top:10px;border-right-color:var(--navy)"></div>
+      </div>
+    </div>
+    <p>위반 37번을 실제로 눌러 보며 0.5초와 0.3초를 비교해 정했다. 0.5초로는 경고가 뜨기 전에 눌러 버리는 일이 많았다.</p></div>
+  <div class="box" style="flex:1"><h4><span class="num red">2</span>느린 손끝: 초당 700px 이하</h4>
+    <div class="dg" style="width:460px;height:160px;margin:14px 0 10px">
+      <div class="h dash gray" style="left:20px;top:73px;width:300px"></div>
+      <span class="ft2" style="left:10px"></span><span class="ft2" style="left:120px"></span><span class="ft2" style="left:205px"></span><span class="ft2" style="left:262px"></span><span class="ft2" style="left:296px"></span>
+      <div class="n" style="left:330px;top:28px;width:100px;height:92px;border-radius:50%;background:#3a3f48;border-color:#3a3f48;color:#fff;font-size:19px">버튼</div>
+      <span class="t" style="left:12px;top:132px;font-size:18px;color:var(--muted)">점: 영상 한 장마다의 손끝 · 간격이 좁을수록 느리다</span>
+      <span class="t" style="left:12px;top:24px;font-size:18px;color:var(--navy);font-weight:700">빠르게 다가옴</span><span class="t" style="left:220px;top:24px;font-size:18px;color:var(--red-ink);font-weight:700">느려짐</span>
+    </div>
+    <p>누르기 직전의 손끝은 버튼 위에서 속도가 크게 줄어든다.</p>
+    <p>700px은 여러 값을 넣어 보며 고르고 시연 콘솔에서 다시 확인했다.</p></div>
+</div>
+<div class="sec">누르기 전에 경고가 뜬 위반의 비율</div>
+<div class="res grow">
+  <div class="box soft" style="width:300px"><p class="gray">머문 시간 기준만</p><p class="big" style="color:var(--muted)">1.3%</p><p class="gray">위반 76번 중 1번</p></div>
+  <div class="arrow" style="font-size:44px;width:auto">→</div>
+  <div class="box" style="width:330px;border-color:var(--main);border-width:3px"><p class="gray">두 기준과 처리 속도 개선</p><p class="big">88.5%</p><p class="gray">위반 61번 중 54번</p></div>
+  <div class="box soft" style="flex:1"><p class="gray">정상 작업 판의 헛경고</p><p class="big" style="color:var(--green-ink)">0번</p><p class="gray">정상 작업 10판</p></div>
+</div>
+<p class="cite">측정 조건: 시연 콘솔 · 작업자 1인 · 위반 작업 27판에서 위반 61번 · 정상 작업 10판 · 머문 시간 기준만 쓴 값(1.3%)은 첫 측정</p>

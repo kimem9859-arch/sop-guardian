@@ -1,0 +1,50 @@
+<!--
+제목: 개발 환경 ③ 사람과 AI의 개발 절차
+구분: 본문
+산출물: 참조 — 개발 환경 및 설명
+질문: 사람과 AI는 일을 어떻게 나누고 어떤 순서로 개발했나
+출처: [발표 부록 S61 개발 절차(Skill) — ① 브레인스토밍 · 설계서 superpowers:brainstorming ② 계획서 writing-plans ③ 실행 executing-plans ④ 검토 requesting-code-review ⑤ 공동 확인 사람 + Claude Code ⑥ 마무리 기록 work-close(이 프로젝트가 만든 스킬) · 매 단계 전 verification-before-completion 「다 됐다」고 말하기 전에 출력으로 확인 · superpowers = 개발 절차를 스킬로 묶은 Claude Code 플러그인] [발표 부록 S29 사람과 AI — 사람: 기능 구상 · 목표 · 실물에서만 보이는 동작 · 소리 · 화면 확인 · 되돌리기 어려운 일 결정 / 함께: 검증 결과 확인 · 실물 최종 확인 · 「완료」는 둘이 함께 / Claude Code: 계획 · 구현 · 검토(별도 검토 AI 포함) · 확인 절차와 증거 준비 · 사람의 지시도 먼저 대조] [CLAUDE.md §1 역할 분담 · Claude 단독으로 완료를 선언하지 않음 · 사용자 프롬프트도 착수 전 대조] [작업갈래 스킬 — 갈래 순서] — 옛 S54 「AI 개발 도구와 일하는 순서」 도식을 이 장으로 옮김 · 사용자 2026-10-20 댓글 요청
+1차: 없음
+-->
+<style>
+[data-id="S52"] .steps { display: flex; align-items: stretch; }
+[data-id="S52"] .st { flex: 1; border: 2px solid var(--main); border-radius: 12px; background: #fff; padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 8px; position: relative; }
+[data-id="S52"] .st.both { border-color: var(--green); background: #EFF7F2; }
+[data-id="S52"] .st .no { width: 30px; height: 30px; border-radius: 50%; background: var(--main); color: #fff; font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+[data-id="S52"] .st.both .no { background: var(--green-ink); }
+[data-id="S52"] .st h4 { font-size: 25px; font-weight: 800; color: var(--navy); line-height: 1.25; }
+[data-id="S52"] .st p { font-size: 20px; line-height: 1.45; color: #2a2f3a; }
+[data-id="S52"] .st .sk { margin-top: auto; font-family: var(--mono); font-size: 18px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 6px; overflow-wrap: break-word; }
+[data-id="S52"] .ar2 { flex: none; width: 26px; display: flex; align-items: center; justify-content: center; }
+[data-id="S52"] .ar2 i { width: 0; height: 0; border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-left: 13px solid var(--main); }
+[data-id="S52"] .chk { display: flex; align-items: center; gap: 14px; background: #FEF5EC; border: 2px solid var(--orange); border-radius: 10px; padding: 10px 18px; font-size: 20px; line-height: 1.4; }
+[data-id="S52"] .chk b { font-size: 24px; color: var(--orange-ink); flex: none; }
+[data-id="S52"] .chk .sk { margin-left: auto; font-family: var(--mono); font-size: 18px; color: var(--muted); flex: none; }
+[data-id="S52"] .roles { display: grid; grid-template-rows: repeat(3, 1fr); gap: 10px; }
+[data-id="S52"] .rl { display: grid; grid-template-columns: 210px 1fr; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+[data-id="S52"] .rl > .k { display: flex; align-items: center; padding: 10px 18px; font-size: 26px; font-weight: 800; color: #fff; }
+[data-id="S52"] .rl > .v { display: flex; align-items: center; padding: 10px 20px; font-size: 21px; line-height: 1.45; background: #fff; }
+</style>
+<p class="ask">방향은 사람이 정하고 만드는 일은 Claude Code가 맡되, 정해 둔 절차를 따르고 완료는 함께 확인한다</p>
+<div class="sec">개발 절차</div>
+<div class="steps">
+  <div class="st"><span class="no">1</span><h4>구상 · 설계</h4><p>사람의 구상을 묻고 다듬어 설계서로 남긴다.</p><span class="sk">brainstorming</span></div>
+  <div class="ar2"><i></i></div>
+  <div class="st"><span class="no">2</span><h4>계획</h4><p>멈출 조건과 검증 기준을 넣어 계획서를 쓴다.</p><span class="sk">writing-plans</span></div>
+  <div class="ar2"><i></i></div>
+  <div class="st"><span class="no">3</span><h4>실행</h4><p>계획대로 구현하고 시험한다.</p><span class="sk">executing-plans</span></div>
+  <div class="ar2"><i></i></div>
+  <div class="st"><span class="no">4</span><h4>검토</h4><p>새로 띄운 검토 AI가 전체를 한 번 점검한다.</p><span class="sk">requesting-code-review</span></div>
+  <div class="ar2"><i></i></div>
+  <div class="st both"><span class="no">5</span><h4>공동 확인</h4><p>검증 결과와 실물 동작을 사람과 함께 확인한다.</p><span class="sk">사람과 Claude Code</span></div>
+  <div class="ar2"><i></i></div>
+  <div class="st"><span class="no">6</span><h4>마무리 기록</h4><p>기록을 남기고 저장소에 올린다.</p><span class="sk">work-close</span></div>
+</div>
+<div class="chk"><b>매 단계 전</b><span>「다 됐다」고 말하기 전에 실행 결과로 먼저 확인한다.</span><span class="sk">verification-before-completion</span></div>
+<div class="sec">역할</div>
+<div class="roles grow">
+  <div class="rl"><div class="k" style="background:var(--navy)">사람</div><div class="v">기능을 구상하고 목표를 정한다. 실물에서만 보이는 동작, 소리, 화면과 되돌리기 어려운 일도 결정한다.</div></div>
+  <div class="rl"><div class="k" style="background:var(--green-ink)">함께</div><div class="v">검증 결과와 실물의 최종 동작을 같이 확인하고 「완료」는 둘이 정한다.</div></div>
+  <div class="rl"><div class="k" style="background:var(--main)">Claude Code</div><div class="v">계획, 구현, 검토와 확인 증거 준비를 맡고 사람의 지시도 먼저 사실과 대조한다.</div></div>
+</div>
+<p class="cite">스킬: Claude Code가 그 작업을 시작할 때 읽는 작업 절차서. 꼬리표는 그 단계에서 쓴 스킬 이름이다. work-close만 이 프로젝트가 만들었고, 나머지는 superpowers 플러그인에 들어 있다.</p>

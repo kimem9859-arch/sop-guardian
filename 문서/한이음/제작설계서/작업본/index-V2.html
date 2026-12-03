@@ -1,0 +1,1156 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제작설계서</title>
+<link rel="stylesheet" href="../틀/제작설계서.css">
+<style>.slide-title::before{content:"| "}</style>
+</head><body>
+<div class="stage">
+<section class="slide" data-id="S21" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">화면 설계서 ④ 차단 · 결과창</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S21"] .wire .pane { font-size: 16px; }
+[data-id="S21"] .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; }
+[data-id="S21"] .rowl { line-height: 1.7; color: #e8ecf1; }
+[data-id="S21"] .rowl .cur { display: block; background: rgba(255,107,107,0.16); border: 1px solid rgba(255,107,107,0.6); border-radius: 6px; padding: 0 6px; margin: 2px -6px; }
+[data-id="S21"] .nope { display: inline-flex; width: 28px; height: 28px; border-radius: 50%; background: #ff6b6b; align-items: center; justify-content: center; vertical-align: -5px; margin-right: 8px; }
+[data-id="S21"] .nope i { display: block; width: 16px; height: 4px; background: #fff; border-radius: 1px; }
+[data-id="S21"] .rel { position: absolute; width: 104px; height: 104px; border-radius: 50%; background: #ff6b6b; display: flex; align-items: center; justify-content: center; }
+[data-id="S21"] .rel span { width: 92px; height: 92px; border-radius: 50%; border: 4px solid #fff; background: #c83a3a; color: #fff; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 18px; font-weight: 800; line-height: 1.2; }
+[data-id="S21"] .res { position: absolute; left: 14px; top: 14px; right: 14px; bottom: 14px; background: #101317; border: 1px solid rgba(255,255,255,0.18); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+[data-id="S21"] .res .band2 { padding: 6px 10px; border-radius: 6px; background: rgba(125,255,168,0.12); line-height: 1.4; }
+[data-id="S21"] .res .g4 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+[data-id="S21"] .res .g4 > div { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.16); border-radius: 6px; padding: 5px 10px; line-height: 1.35; }
+[data-id="S21"] .res .hd3 { color: #ffd75c; font-weight: 700; }
+[data-id="S21"] .res .tr { display: flex; align-items: center; gap: 10px; line-height: 1.5; }
+[data-id="S21"] .res .tr i { flex: 1; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.18); }
+[data-id="S21"] .res .note2 { margin-top: auto; color: #aab2bc; line-height: 1.4; }
+</style>
+<p class="ask">차단은 작업자가 직접 풀어야 다시 진행되고, 결과창은 이번 작업에서 일어난 일을 숫자로 남긴다</p>
+<div class="row" style="gap:18px">
+  <div class="col" style="width:800px;flex:none;gap:6px">
+    <figure class="wire" style="width:800px;height:606px;border:4px solid #ff6b6b">
+      <div class="vid" style="background:#1a1d22"></div>
+      <div class="pane" style="left:58px;top:16px;width:236px"><b class="r"><span class="dot" style="background:#ff6b6b"></span>차단</b><br><span class="s">공정 단계 · 4단계 중 2단계</span><div class="rowl"><span class="g">1단계 공정 정지</span><span class="cur r">2단계 냉각</span>3단계 가스 퍼지<br>4단계 챔버 벤트</div></div>
+      <div class="pane" style="left:150px;top:236px;width:492px;border-color:#ff6b6b;padding:14px 18px"><b class="r" style="font-size:24px"><span class="nope"><i></i></span>버튼 입력 차단</b><div style="font-size:17px;margin-top:6px">B4는 지금 순서가 아닙니다 · 지금은 2단계 냉각(B2) 차례</div><span class="s">왼쪽 아래 「차단 해제」를 누른 뒤 B2부터 다시 누르세요</span></div>
+      <div class="rel" style="left:58px;top:470px"><span>차단<br>해제</span></div>
+    </figure>
+    <p class="cap">차단 화면: 빨강 테두리, 적색등, 부저, 음성</p>
+  </div>
+  <div class="col" style="flex:1;gap:6px">
+    <figure class="wire" style="width:494px;height:606px">
+      <div class="res">
+        <div><span class="y">RESULT</span><br><b style="font-size:22px">작업 결과</b></div>
+        <div class="band2"><b class="g" style="font-size:20px">완주 성공</b><br><span class="s">순서 위반 없이 4단계를 모두 마쳤습니다</span></div>
+        <div class="g4"><div><span class="s">총 소요 시간</span><br><b>00:01:12</b></div><div><span class="s">순서 위반</span><br><b class="g">0건</b></div><div><span class="s">차단</span><br><b class="g">0건</b></div><div><span class="s">카메라 미확인</span><br><b class="g">0건</b></div></div>
+        <div><span class="hd3">누른 순서</span><br>B1 → B2 → B3 → B4</div>
+        <div><span class="hd3">단계별 소요 시간</span><div class="tr"><span>1. B1 공정 정지</span><i></i></div><div class="tr"><span>2. B2 냉각</span><i></i></div><div class="tr"><span>3. B3 가스 퍼지</span><i></i></div><div class="tr"><span>4. B4 챔버 벤트</span><i></i></div></div>
+        <div class="note2">이 값은 이번 1회 시연에서 관측된 수치이며 모델 성능이 아닙니다.</div>
+      </div>
+    </figure>
+    <p class="cap">결과창: 마지막 단계(B4)를 마치면 저절로 뜨는 화면, 숫자는 예시</p>
+  </div>
+</div>
+<ul class="notes">
+  <li>차단 중에는 시연 프로그램이 비상정지를 뺀 모든 버튼 입력을 무시한다.</li>
+  <li>「차단 해제」를 누르면 차단 전에 차례였던 버튼부터 다시 한다. 비상정지가 복귀하지 않았으면 해제를 거부한다.</li>
+</ul>
+<p class="cite">화면 구성(시연 프로그램 화면 글자 기준)</p>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S22" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">기능 처리도 ① 판정 · 개입 흐름</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S22"] .fig { width: 1030px; flex: none; }
+[data-id="S22"] .side { flex: 1; display: flex; flex-direction: column; gap: 16px; justify-content: center; }
+[data-id="S22"] .lg { display: flex; flex-direction: column; gap: 12px; font-size: 19px; line-height: 1.35; margin-top: 6px; }
+[data-id="S22"] .lg div { display: flex; align-items: center; gap: 10px; }
+[data-id="S22"] .ln { width: 40px; height: 0; border-top: 3px solid var(--navy); flex: none; }
+[data-id="S22"] .ln.d { border-top-style: dashed; }
+[data-id="S22"] .bd { width: 40px; height: 22px; border-radius: 6px; flex: none; }
+</style>
+<p class="ask">영상은 한 장마다 인식, 구역 판정, 순서 판정을 차례로 거치고, 버튼 눌림은 AI 없이 곧바로 판정으로 간다</p>
+<div class="row grow" style="gap:22px">
+  <div class="photo fig"><img src="../그림/재사용/그림5_시퀀스.jpg" alt="판정 개입 시퀀스"></div>
+  <div class="side">
+    <div class="box soft"><h4>그림 읽는 법</h4>
+      <div class="lg">
+        <div><span class="ln"></span>실선: 보내는 신호</div>
+        <div><span class="ln d"></span>점선: 돌아오는 응답</div>
+        <div><span class="bd" style="background:#FBE3A6"></span>노랑: 경고</div>
+        <div><span class="bd" style="background:#CDEBD5"></span>초록: 정상</div>
+        <div><span class="bd" style="background:#F6C9C6"></span>빨강: 차단</div>
+      </div></div>
+    <div class="box"><h4>최신 한 장만</h4><p>영상을 받는 쪽과 처리하는 쪽을 나눴다. 처리가 밀리면 쌓인 장은 버리고 최신 한 장만 판정한다.</p></div>
+    <div class="box orange"><h4>누름 카메라 확인</h4><p>누르기 2초 전부터 0.5초 뒤까지 그 버튼에서 손을 못 봤으면 단계는 넘기고 「카메라 미확인」으로 알린 뒤 결과창에 센다.</p></div>
+  </div>
+</div>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S23" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">기능 처리도 ② 차단 · 해제</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S23"] .who { position: absolute; left: 0; width: 196px; display: flex; align-items: center; justify-content: center; text-align: center; background: var(--soft); border-radius: 10px; font-size: 20px; font-weight: 700; color: var(--navy); line-height: 1.35; padding: 8px; }
+[data-id="S23"] .st { position: absolute; left: 222px; width: 770px; border: 2px solid var(--main); border-radius: 12px; background: #fff; padding: 14px 20px; }
+[data-id="S23"] .st h4 { font-size: 24px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+[data-id="S23"] .st p { font-size: 20px; line-height: 1.45; }
+[data-id="S23"] .st.red { border-color: var(--red); background: #FDF1F0; color: var(--ink); }
+[data-id="S23"] .st.red h4 { color: var(--red-ink); }
+[data-id="S23"] .st.green { border-color: var(--green); background: #EFF7F2; color: var(--ink); }
+[data-id="S23"] .st.green h4 { color: var(--green-ink); }
+[data-id="S23"] .sb { position: absolute; border: 2px solid var(--line); border-radius: 10px; background: #fff; padding: 10px 12px; font-size: 19px; line-height: 1.4; }
+[data-id="S23"] .sb b { display: block; color: var(--main); font-size: 23px; margin-bottom: 4px; }
+[data-id="S23"] .emo { position: absolute; left: 1052px; top: 0; width: 260px; height: 760px; border-radius: 12px; background: #FDF1F0; border: 3px solid var(--red); padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; }
+[data-id="S23"] .emo h4 + p { margin-top: 6px; }
+[data-id="S23"] .emo h4 { font-size: 26px; font-weight: 800; color: var(--red-ink); }
+[data-id="S23"] .emo p { font-size: 20px; line-height: 1.5; }
+[data-id="S23"] .dg .t { font-size: 18px; color: var(--muted); }
+</style>
+<p class="ask">판정이 먼저 입력을 막고 장치가 불빛과 소리로 알리면, 차단은 작업자가 확인한 뒤 직접 푼다</p>
+<div class="dg" style="width:1312px;height:760px">
+  <!-- ① 막는다 -->
+  <div class="who" style="top:0;height:140px">시연 프로그램<br>(파이 1)</div>
+  <div class="st red" style="top:0;height:140px"><h4>① 막는다</h4><p>틀린 버튼이 눌리면 바로 차단한다. 이때부터 시연 프로그램은 비상정지를 뺀 버튼 입력을 무시한다.</p></div>
+  <div class="v" style="left:605px;top:140px;height:30px;border-left-width:5px"></div>
+  <div class="ad" style="left:598px;top:166px;border-width:11px;border-top-width:16px"></div>
+  <!-- ② 알린다 -->
+  <div class="who" style="top:184px;height:262px">제어 보드<br>화면<br>스마트 글라스</div>
+  <div class="st" style="top:184px;height:262px"><h4>② 알린다</h4></div>
+  <div class="sb" style="left:244px;top:234px;width:236px;height:194px"><b>제어 보드</b>BLOCK을 받으면 적색등과 부저를 켜고 응답(ACK)을 돌려준다</div>
+  <div class="sb" style="left:494px;top:234px;width:220px;height:194px"><b>화면</b>차단 상자를 띄우고 영상 가장자리를 빨강으로 두른다</div>
+  <div class="sb" style="left:728px;top:234px;width:244px;height:194px"><b>스마트 글라스 음성</b>차단을 알리고 다시 누를 버튼을 안내한다</div>
+  <div class="v" style="left:605px;top:446px;height:30px;border-left-width:5px"></div>
+  <div class="ad" style="left:598px;top:472px;border-width:11px;border-top-width:16px"></div>
+  <!-- ③ 푼다 -->
+  <div class="who" style="top:490px;height:270px">작업자</div>
+  <div class="st green" style="top:490px;height:270px"><h4>③ 푼다</h4></div>
+  <div class="sb" style="left:244px;top:546px;width:250px;height:196px;border-color:var(--main);display:flex;flex-direction:column;justify-content:center"><b>「차단 해제」 누름</b>작업자가 화면 왼쪽 아래 버튼을 직접 누른다</div>
+  <div class="h" style="left:494px;top:643px;width:34px"></div>
+  <div class="ar" style="left:524px;top:635px"></div>
+  <div class="sb" style="left:540px;top:546px;width:432px;height:92px;border-color:var(--green)"><b style="display:inline;color:var(--green-ink);font-size:20px">비상정지가 복귀해 있으면</b> 녹색등을 켜고, 차단 전에 차례였던 버튼부터 다시 한다</div>
+  <div class="sb" style="left:540px;top:650px;width:432px;height:92px"><b style="display:inline;color:var(--muted);font-size:20px">비상정지가 눌려 있으면</b> 해제를 거부한다</div>
+  <!-- 비상정지 띠 -->
+  <div class="emo"><div><h4>비상정지</h4><p>어느 상태에서든 바로 차단한다.</p></div><p>비상정지 차단을 풀면 「작업 시작」 전으로 돌아가 1단계부터 다시 한다.</p></div>
+  <div class="h red" style="left:1004px;top:69px;width:48px"></div>
+  <div class="al red" style="left:992px;top:61px"></div>
+  <div class="h red" style="left:1004px;top:661px;width:48px"></div>
+  <div class="al red" style="left:992px;top:653px"></div>
+</div>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S24" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">기능 처리도 ③ 음성비서</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S24"] .dg .n { font-size: 20px; }
+[data-id="S24"] .q { position: absolute; left: 322px; width: 300px; height: 96px; border: 2px solid var(--main); border-radius: 10px; background: #fff; padding: 8px 14px; display: flex; flex-direction: column; justify-content: center; line-height: 1.3; }
+[data-id="S24"] .q b { font-size: 22px; color: var(--navy); }
+[data-id="S24"] .q span { font-size: 18px; color: var(--muted); }
+[data-id="S24"] .a { position: absolute; height: 96px; border-radius: 10px; background: var(--soft); padding: 8px 16px; display: flex; align-items: center; font-size: 20px; line-height: 1.35; }
+[data-id="S24"] .a.llm { background: #FEF5EC; border: 2px solid var(--orange); flex-direction: column; justify-content: center; text-align: center; }
+[data-id="S24"] .hint { position: absolute; left: 0; top: 452px; width: 250px; font-size: 19px; line-height: 1.45; color: var(--muted); }
+[data-id="S24"] .emg { position: absolute; left: 0; top: 616px; width: 1312px; height: 130px; display: flex; border: 2px solid var(--red); border-radius: 12px; overflow: hidden; }
+[data-id="S24"] .ek { width: 250px; flex: none; background: var(--red-ink); color: #fff; font-size: 26px; font-weight: 800; line-height: 1.35; display: flex; flex-direction: column; justify-content: center; padding: 0 20px; }
+[data-id="S24"] .ek span { font-size: 19px; font-weight: 600; }
+[data-id="S24"] .ev { flex: 1; background: #FDF1F0; font-size: 21px; line-height: 1.5; display: flex; align-items: center; padding: 0 24px; }
+</style>
+<p class="ask">작업 상태 질문은 시스템이 바로 답하고 그 밖의 질문만 생성형 AI가 답하며, 위험한 순간에는 먼저 알린다</p>
+<div class="dg" style="width:1312px;height:746px">
+  <!-- 줄기 -->
+  <div class="n" style="left:0;top:0;width:250px;height:76px">「가디언」 부르기</div>
+  <div class="v" style="left:124px;top:76px;height:22px"></div><div class="ad" style="left:117px;top:98px"></div>
+  <div class="n" style="left:0;top:112px;width:250px;height:76px">띠링 뒤 5초 동안<br>질문 듣기</div>
+  <div class="v" style="left:124px;top:188px;height:22px"></div><div class="ad" style="left:117px;top:210px"></div>
+  <div class="n" style="left:0;top:224px;width:250px;height:76px">받아쓰기(파이 1)</div>
+  <div class="v" style="left:124px;top:300px;height:22px"></div><div class="ad" style="left:117px;top:322px"></div>
+  <div class="n navy" style="left:0;top:336px;width:250px;height:96px;font-weight:700">질문 가르기</div>
+  <p class="hint">위에서부터 차례로 맞춰 보고, 처음 맞는 줄에서 답한다.</p>
+  <!-- 갈래 -->
+  <div class="h" style="left:250px;top:383px;width:40px"></div>
+  <div class="v" style="left:289px;top:48px;height:466px"></div>
+  <div class="h" style="left:289px;top:47px;width:20px"></div><div class="ar" style="left:308px;top:39px"></div>
+  <div class="h" style="left:289px;top:163px;width:20px"></div><div class="ar" style="left:308px;top:155px"></div>
+  <div class="h" style="left:289px;top:279px;width:20px"></div><div class="ar" style="left:308px;top:271px"></div>
+  <div class="h" style="left:289px;top:395px;width:20px"></div><div class="ar" style="left:308px;top:387px"></div>
+  <div class="h" style="left:289px;top:511px;width:20px"></div><div class="ar" style="left:308px;top:503px"></div>
+  <!-- 1 작업 전 -->
+  <div class="q" style="top:0"><b>작업 시작 전</b><span>「작업 시작」을 누르기 전</span></div>
+  <div class="h gray" style="left:622px;top:47px;width:26px"></div><div class="ar" style="left:646px;top:39px;border-left-color:var(--gray)"></div>
+  <div class="a" style="left:662px;top:0;width:650px">정해 둔 문장으로 답한다</div>
+  <!-- 2 허가 -->
+  <div class="q" style="top:116px"><b>허가를 묻는 질문</b><span>「눌러도 돼?」</span></div>
+  <div class="h gray" style="left:622px;top:163px;width:26px"></div><div class="ar" style="left:646px;top:155px;border-left-color:var(--gray)"></div>
+  <div class="a" style="left:662px;top:116px;width:650px">생성형 AI에 맡기지 않고, 지금 할 일을 적은 사실 문장으로 답한다</div>
+  <!-- 3 센서 -->
+  <div class="q" style="top:232px"><b>장비 센서 질문</b><span>가스, 압력, 온도 같은 값</span></div>
+  <div class="h gray" style="left:622px;top:279px;width:26px"></div><div class="ar" style="left:646px;top:271px;border-left-color:var(--gray)"></div>
+  <div class="a" style="left:662px;top:232px;width:650px">이 시스템은 센서를 보지 않아 「그 정보는 이 시스템이 확인할 수 없습니다.」로 답한다</div>
+  <!-- 4 상태 -->
+  <div class="q" style="top:348px"><b>작업 상태 질문 7종</b><span>「지금 몇 단계야?」</span></div>
+  <div class="h gray" style="left:622px;top:395px;width:26px"></div><div class="ar" style="left:646px;top:387px;border-left-color:var(--gray)"></div>
+  <div class="a" style="left:662px;top:348px;width:650px;flex-direction:column;align-items:flex-start;justify-content:center"><span>화면 상태로 바로 답한다</span><span style="font-size:18px;color:var(--muted)">단계, 다음 버튼, 지금 버튼, 필요 공구, 보이는 공구, 상태, 결과</span></div>
+  <!-- 5 그 밖 -->
+  <div class="q" style="top:464px;border-color:var(--orange)"><b>그 밖의 질문</b><span>「N2 퍼지는 왜 해?」</span></div>
+  <div class="h gray" style="left:622px;top:511px;width:26px"></div><div class="ar" style="left:646px;top:503px;border-left-color:var(--gray)"></div>
+  <div class="a llm" style="left:662px;top:464px;width:300px">파이 2 생성형 AI<br><span style="font-size:18px">사실 카드와 질문을 함께</span></div>
+  <div class="h" style="left:962px;top:511px;width:26px"></div><div class="ar" style="left:986px;top:503px"></div>
+  <div class="a" style="left:1002px;top:464px;width:150px;justify-content:center;text-align:center">다시 확인</div>
+  <div class="h" style="left:1152px;top:511px;width:26px"></div><div class="ar" style="left:1176px;top:503px"></div>
+  <div class="a" style="left:1192px;top:464px;width:120px;justify-content:center">재생</div>
+  <!-- 비상 상황 -->
+  <div class="emg"><div class="ek">비상 상황<br><span>경고·차단·비상정지</span></div><div class="ev">화면 상태가 바뀌는 순간 미리 만든 안내 음성을 먼저 재생한다. 음성비서는 풀릴 때까지 호출에도 질문에도 반응하지 않는다.</div></div>
+</div>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S25" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">알고리즘 명세서 ① 작업 절차서 · 단계 진행</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S25"] .file { display: flex; align-items: center; gap: 14px; background: var(--soft); border-radius: 10px; padding: 10px 18px; font-size: 20px; line-height: 1.4; }
+[data-id="S25"] .file .fn { font-family: var(--mono); font-size: 20px; font-weight: 700; color: #fff; background: var(--navy); border-radius: 6px; padding: 3px 10px; flex: none; }
+[data-id="S25"] .bnd { display: flex; align-items: stretch; }
+[data-id="S25"] .stp { flex: 1; border: 2px solid var(--main); border-radius: 12px; background: #fff; display: flex; flex-direction: column; overflow: hidden; }
+[data-id="S25"] .stp .hd2 { display: flex; align-items: center; gap: 14px; background: #EAF0FB; padding: 18px 16px; }
+[data-id="S25"] .stp .hd2 b { display: block; font-size: 18px; color: var(--muted); font-weight: 600; }
+[data-id="S25"] .stp .hd2 span.nm { font-size: 26px; font-weight: 800; color: var(--navy); }
+[data-id="S25"] .bt { width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; flex: none; border: 3px solid #3a3f48; }
+[data-id="S25"] .bd2 { flex: 1; padding: 18px 16px 14px; display: flex; flex-direction: column; gap: 16px; }
+[data-id="S25"] .act { font-size: 24px; font-weight: 700; color: var(--navy); display: flex; align-items: center; gap: 8px; }
+[data-id="S25"] .wait { position: relative; border-radius: 8px; background: #FEF5EC; border: 2px solid var(--orange); padding: 10px 12px; font-size: 20px; line-height: 1.35; }
+[data-id="S25"] .sg { display: flex; gap: 4px; margin-top: 8px; }
+[data-id="S25"] .sg i { flex: 1; height: 20px; border-radius: 3px; background: var(--orange); }
+[data-id="S25"] .lb { font-size: 18px; color: var(--muted); margin-bottom: -4px; }
+[data-id="S25"] .tool { border-radius: 8px; background: #EFF7F2; border: 2px solid var(--green); padding: 10px 12px; font-size: 20px; line-height: 1.35; }
+[data-id="S25"] .nx { margin-top: auto; font-size: 20px; color: var(--main); font-weight: 700; border-top: 1px dashed var(--line); padding-top: 8px; }
+[data-id="S25"] .arr { width: 30px; flex: none; display: flex; align-items: center; justify-content: center; position: relative; }
+[data-id="S25"] .arr .h { position: absolute; left: 2px; top: 50%; width: 14px; height: 0; border-top: 3px solid var(--main); }
+[data-id="S25"] .arr .ar { position: absolute; left: 14px; top: calc(50% - 8px); width: 0; height: 0; border: 9px solid transparent; border-left: 14px solid var(--main); border-right: 0; }
+[data-id="S25"] .num { width: 28px; height: 28px; font-size: 18px; color: #fff; margin: 0; }
+[data-id="S25"] .rl { display: flex; gap: 8px; font-size: 20px; line-height: 1.45; color: #3c4048; }
+[data-id="S25"] .rl .num { margin-top: 1px; }
+</style>
+<p class="ask">정답 순서는 절차서 파일 하나에 적고, 단계는 버튼 누름과 뒤따르는 대기, 공구 조건이 모두 차야 넘어간다</p>
+<div class="file"><span class="fn">recipe.json</span><span>작업 절차서 파일 하나에 정답 순서, 대기 시간, 필요 공구, 머문 시간 기준(0.3초)을 적는다. 장비가 바뀌면 이 파일과 인식 모델만 바꾼다.</span></div>
+<div class="bnd grow">
+  <div class="stp"><div class="hd2"><span class="bt" style="background:#F5C518">B1</span><div><b>1단계</b><span class="nm">공정 정지</span></div></div>
+    <div class="bd2"><div class="act">B1 누름</div>
+      <div class="lb">버튼 뒤 작업</div>
+      <div class="wait">대기 5초: 플라즈마 정지<span class="sg"><i></i><i></i><i></i><i></i><i></i></span></div>
+      <div class="rl"><span class="num">1</span><span>대기가 끝나기 전에 다른 버튼을 누르면 순서 위반이다. B1을 누르고 기다리는 것까지가 하나의 B1 작업이다.</span></div>
+      <div class="rl"><span class="num">2</span><span>대기 중 같은 버튼을 다시 누르면 무시한다.</span></div>
+      <div class="nx">끝나면 2단계로 저절로</div></div></div>
+  <div class="arr"><span class="h"></span><span class="ar"></span></div>
+  <div class="stp"><div class="hd2"><span class="bt" style="background:#fff">B2</span><div><b>2단계</b><span class="nm">냉각</span></div></div>
+    <div class="bd2"><div class="act">B2 누름</div>
+      <div class="lb">버튼 뒤 작업</div>
+      <div class="wait">대기 5초: 전극 온도 하강<span class="sg"><i></i><i></i><i></i><i></i><i></i></span></div>
+      <div class="tool">렌치 쥐기<br><span style="font-size:18px;color:var(--muted)">선택지: 드라이버, 렌치, 플라이어</span></div>
+      <div class="rl"><span class="num">3</span><span>대기 시간이 끝나고 렌치도 쥐어야 넘어간다.</span></div>
+      <div class="nx">둘 다 차면 3단계로</div></div></div>
+  <div class="arr"><span class="h"></span><span class="ar"></span></div>
+  <div class="stp"><div class="hd2"><span class="bt" style="background:#F4A6C0">B3</span><div><b>3단계</b><span class="nm">가스 퍼지</span></div></div>
+    <div class="bd2"><div class="act">B3 누름</div>
+      <div class="lb">버튼 뒤 작업</div>
+      <div class="wait">대기 5초: N2 퍼지<span class="sg"><i></i><i></i><i></i><i></i><i></i></span></div>
+      <div class="rl"><span class="num">4</span><span>경고가 뜨면 대기를 일시정지한다. 차단되면 이 단계를 취소하고 B3부터 다시 한다.</span></div>
+      <div class="nx">끝나면 4단계로 저절로</div></div></div>
+  <div class="arr"><span class="h"></span><span class="ar"></span></div>
+  <div class="stp"><div class="hd2"><span class="bt" style="background:#2b2f36;color:#fff;box-shadow:inset 0 0 0 9px #2b2f36,inset 0 0 0 13px #3E7BE6">B4</span><div><b>4단계</b><span class="nm">챔버 벤트</span></div></div>
+    <div class="bd2"><div class="act">B4 누름</div>
+      <div class="lb">버튼 뒤 작업 없음</div>
+      <div class="rl" style="color:var(--ink)">누르면 작업이 끝나고 결과창이 저절로 뜬다.</div>
+      <div class="nx">작업 완료</div></div></div>
+</div>
+<div class="box soft"><p><b class="main">절차서 검사:</b> 순서 번호 끊김, 버튼 중복, 0 이하의 시간, 선택지 밖 공구처럼 하나라도 어긋나면 작업을 시작하지 않는다.</p></div>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S26" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">알고리즘 명세서 ② 버튼 검출</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S26"] .dg .t { font-size: 18px; }
+[data-id="S26"] .col0 { position: absolute; top: 0; width: 96px; height: 330px; border-radius: 8px; }
+[data-id="S26"] .bar { position: absolute; width: 44px; border-radius: 6px 6px 0 0; background: var(--main); }
+[data-id="S26"] .fl { position: absolute; top: 342px; width: 96px; text-align: center; font-size: 18px; line-height: 1.3; color: var(--ink); }
+[data-id="S26"] .fl b { display: block; font-size: 20px; color: var(--navy); }
+[data-id="S26"] .hid { position: absolute; top: 262px; width: 96px; text-align: center; font-size: 18px; color: var(--muted); }
+[data-id="S26"] .brk { position: absolute; top: 410px; height: 12px; border: 3px solid var(--main); border-top: 0; border-radius: 0 0 6px 6px; }
+[data-id="S26"] .bl { position: absolute; top: 430px; text-align: center; font-size: 19px; line-height: 1.35; font-weight: 700; color: var(--navy); }
+[data-id="S26"] .ax { position: absolute; left: 0; width: 150px; text-align: right; font-size: 19px; line-height: 1; }
+[data-id="S26"] .steps { display: flex; gap: 14px; }
+[data-id="S26"] .steps div { flex: 1; display: flex; gap: 8px; font-size: 19px; line-height: 1.4; background: var(--soft); border-radius: 10px; padding: 10px 12px; }
+[data-id="S26"] .steps .num { flex: none; margin: 1px 0 0; }
+</style>
+<p class="ask">버튼 위치를 영상 한 장마다 새로 찾고, 한 번 확정한 버튼은 잠깐 가려져도 5장 동안 붙잡아 둔다</p>
+<p class="ask-sub">1인칭 영상은 고개를 돌리면 버튼 위치가 크게 바뀌어 고정 좌표를 쓸 수 없고, 누르려는 순간 손이 버튼을 가린다.</p>
+<div class="terms"><span><b>신뢰도</b>모델이 버튼이라고 판단한 확신의 정도(0~1)</span><span><b>추적</b>앞 장에서 찾은 버튼과 이번 장의 버튼을 같은 것으로 잇는 일</span></div>
+<div class="dg grow" style="width:1312px;min-height:466px">
+  <!-- 칸 바탕(상태) -->
+  <div class="col0" style="left:166px;background:#F1F3F6"></div>
+  <div class="col0" style="left:271px;background:#FEF1E2"></div>
+  <div class="col0" style="left:376px;background:#E3EBFA"></div>
+  <div class="col0" style="left:481px;background:#E3EBFA"></div>
+  <div class="col0" style="left:586px;background:#EEF2FA"></div>
+  <div class="col0" style="left:691px;background:#EEF2FA"></div>
+  <div class="col0" style="left:796px;background:#EEF2FA"></div>
+  <div class="col0" style="left:901px;background:#EEF2FA"></div>
+  <div class="col0" style="left:1006px;background:#EEF2FA"></div>
+  <div class="col0" style="left:1111px;background:#E3EBFA"></div>
+  <div class="col0" style="left:1216px;background:#F1F3F6"></div>
+  <!-- 막대(신뢰도 · 예시) -->
+  <div class="bar" style="left:297px;top:92px;height:238px;background:var(--orange)"></div>
+  <div class="bar" style="left:402px;top:66px;height:264px"></div>
+  <div class="bar" style="left:507px;top:142px;height:188px"></div>
+  <div class="bar" style="left:1137px;top:132px;height:198px"></div>
+  <span class="hid" style="left:586px">손에 가림</span>
+  <span class="hid" style="left:691px">가림</span>
+  <span class="hid" style="left:796px">가림</span>
+  <span class="hid" style="left:901px">가림</span>
+  <span class="hid" style="left:1006px">가림</span>
+  <!-- 기준선 -->
+  <div class="h red" style="left:156px;top:115px;width:1156px"></div>
+  <div class="h dash" style="left:156px;top:164px;width:1156px;border-color:var(--orange-ink)"></div>
+  <div class="h gray" style="left:156px;top:329px;width:1156px"></div>
+  <span class="ax" style="top:6px;color:var(--muted)">신뢰도</span>
+  <span class="ax" style="top:106px;color:var(--red-ink);font-weight:800">0.65</span>
+  <span class="ax" style="top:155px;color:var(--orange-ink);font-weight:800">0.50</span>
+  <span class="ax" style="top:320px;color:var(--muted)">0</span>
+  <!-- 장 번호 · 상태 -->
+  <div class="fl" style="left:166px"><b>1</b>안 보임</div>
+  <div class="fl" style="left:271px"><b>2</b>새 추적</div>
+  <div class="fl" style="left:376px"><b>3</b>확정</div>
+  <div class="fl" style="left:481px"><b>4</b>이어 감</div>
+  <div class="fl" style="left:586px"><b>5</b>놓침 1</div>
+  <div class="fl" style="left:691px"><b>6</b>놓침 2</div>
+  <div class="fl" style="left:796px"><b>7</b>놓침 3</div>
+  <div class="fl" style="left:901px"><b>8</b>놓침 4</div>
+  <div class="fl" style="left:1006px"><b>9</b>놓침 5</div>
+  <div class="fl" style="left:1111px"><b>10</b>다시 보임</div>
+  <div class="fl" style="left:1216px"><b>…</b>6장째 놓치면 해제</div>
+  <!-- 묶음 꼬리표 -->
+  <div class="brk" style="left:280px;width:183px"></div>
+  <div class="bl" style="left:236px;width:270px">확정: 0.65 이상 2장 연속</div>
+  <div class="brk" style="left:595px;width:498px"></div>
+  <div class="bl" style="left:595px;width:498px">가려도 유지: 최대 5장(약 0.3초)</div>
+  <span class="t" style="left:0;top:210px;width:150px;text-align:right;color:var(--muted)">막대 높이:<br>그 장의 신뢰도<br>(설명용 예시)</span>
+</div>
+<p class="cap" style="text-align:left;margin-top:-6px">빨간 선 0.65: 새 추적을 시작하고 확정하는 기준 · 주황 점선 0.50: 확정한 추적을 이어 가는 하한 · 한 칸은 영상 한 장, 초당 17장이면 약 0.06초</p>
+<div class="steps">
+  <div><span class="num">1</span><span>세로 768×1024 영상을 비율과 상관없이 640×640으로 맞춰 넣는다</span></div>
+  <div><span class="num">2</span><span>AI 가속 칩이 YOLOv8n 모델로 버튼 5종(B1~B4·비상정지) 상자를 낸다</span></div>
+  <div><span class="num">3</span><span>앞 장 추적과 겹치는 상자를 이어 붙인다</span></div>
+  <div><span class="num">4</span><span>같은 버튼이 여럿이면 지금 보이는 것, 최근 것, 신뢰도 높은 것 순으로 하나만 남긴다</span></div>
+</div>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S27" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">알고리즘 명세서 ③ 손 추적</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S27"] .fl3 { display: flex; align-items: stretch; }
+[data-id="S27"] .fl3 .box { flex: 1; display: flex; align-items: center; gap: 14px; padding: 14px 18px; }
+[data-id="S27"] .fl3 .box h4 { margin: 0; }
+[data-id="S27"] .fl3 .box p { color: var(--muted); font-size: 19px; }
+[data-id="S27"] .pic { width: 880px; height: 560px; flex: none; }
+[data-id="S27"] .num { color: #fff; }
+[data-id="S27"] .tbl td { padding: 26px 12px; }
+</style>
+<p class="ask">손 관절 21점을 찾은 뒤 버튼을 누르는 검지 끝 한 점만 판정에 쓴다</p>
+<div class="fl3">
+  <div class="box"><span class="num">1</span><div><h4>손바닥 찾기</h4><p>BlazePalm 모델</p></div></div>
+  <div class="arrow">→</div>
+  <div class="box"><span class="num">2</span><div><h4>관절 21점 찾기</h4><p>BlazeHandLandmark 모델</p></div></div>
+  <div class="arrow">→</div>
+  <div class="box green"><span class="num green">3</span><div><h4>검지 끝 한 점</h4><p>21점 중 8번 점</p></div></div>
+</div>
+<div class="row grow" style="gap:24px;align-items:flex-start">
+  <div class="col" style="width:880px;flex:none">
+    <div class="photo frame pic"><img src="../그림/화면/s02_손21점_자름.jpg" alt="손 21점 검출 화면" style="object-fit:cover;object-position:35% 50%"></div>
+    <p class="cap">손 21점 검출 화면: 점 색은 손가락마다 다르고, 큰 원이 검지 끝(8번)이다</p>
+  </div>
+  <table class="tbl" style="flex:1">
+  <tr><th style="width:30%">규칙</th><th>내용</th></tr>
+  <tr><td class="k">판정점</td><td>검지 끝(8번), 버튼을 실제로 누르는 손가락 끝</td></tr>
+  <tr><td class="k">손이 여럿</td><td>신뢰도가 가장 높은 손 하나만 판정한다</td></tr>
+  <tr><td class="k">잠깐 놓침</td><td>0.3초까지는 직전 위치를 이어 써서 판정이 끊기지 않는다</td></tr>
+  <tr><td class="k">모델</td><td>공개 MediaPipe 손 모델 두 개를 직접 학습하지 않고 AI 가속 칩용으로 변환해 실행한다</td></tr>
+  </table>
+</div>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S28" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">알고리즘 명세서 ④ 손끝 접촉 · 머묾 · 속도</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S28"] .tip { width: 32px; height: 32px; font-size: 18px; color: #fff; }
+[data-id="S28"] .plan .lbl { font-size: 19px; }
+[data-id="S28"] .plan .tip.gray, [data-id="S28"] .tip.gray { background: var(--muted); }
+[data-id="S28"] .plan .tip.gray { box-shadow: 0 0 0 2px var(--muted); }
+[data-id="S28"] .cards { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+[data-id="S28"] .cards .box { padding: 12px 16px; flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+[data-id="S28"] .cards h4 { display: flex; align-items: center; gap: 4px; }
+[data-id="S28"] .vv { display: inline-block; margin-top: 6px; font-size: 18px; font-weight: 700; color: var(--navy); background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 1px 8px; }
+[data-id="S28"] .box.soft .vv { background: #fff; }
+</style>
+<p class="ask">손끝이 버튼 테두리에 들어오면 시간을 재기 시작하고, 상자 안에서 느려지거나 머물 때만 경고한다</p>
+<div class="row grow" style="gap:26px">
+  <div class="plan note" style="width:640px;height:600px">
+    <div class="ringz" style="left:50px;top:60px;width:520px;height:460px"></div>
+    <div class="boxz" style="left:150px;top:160px;width:320px;height:260px"></div>
+    <div class="btn" style="left:230px;top:210px;width:160px;height:160px"></div>
+    <span class="lbl red" style="left:162px;top:168px">버튼 상자: 위험 구역</span>
+    <span class="lbl orange" style="left:64px;top:70px">테두리 링: 접근 구역, 상자를 40px 넓힌 띠</span>
+    <span class="tip" style="left:86px;top:300px">A</span>
+    <span class="tip" style="left:200px;top:376px">B</span>
+    <span class="tip" style="left:414px;top:220px">C</span>
+    <div class="dg" style="position:absolute;left:0;top:0;width:640px;height:600px">
+      <div class="h dash gray" style="left:486px;top:479px;width:104px"></div>
+      <div class="ar" style="left:588px;top:471px;border-left-color:var(--gray)"></div>
+    </div>
+    <span class="tip gray" style="left:604px;top:464px">D</span>
+    <span class="lbl" style="left:64px;top:548px;color:var(--muted)">카메라 화면 속 버튼 하나와 그 둘레(1024×768 화면 기준)</span>
+  </div>
+  <div class="cards">
+    <div class="box"><h4><span class="tip">A</span>링 안</h4><p>경고하지 않고 머문 시간만 쌓는다.</p><span class="vv">링 폭 40px</span></div>
+    <div class="box red"><h4><span class="tip">B</span>상자 안에서 손끝이 느릴 때</h4><p>누르기 직전으로 보고 바로 경고한다.</p><span class="vv">초당 700px 이하</span></div>
+    <div class="box orange"><h4><span class="tip">C</span>손끝이 상자 안, 머문 시간 0.3초</h4><p>링에 들어온 때부터 센 머문 시간이 0.3초가 되면 경고한다.</p><span class="vv">경고 기준 0.3초</span></div>
+    <div class="box soft"><h4><span class="tip gray">D</span>구역을 완전히 벗어날 때</h4><p>쌓인 시간을 지우고 스친 손으로 본다. 손 검출이 잠깐 끊긴 것은 벗어남으로 보지 않는다.</p><span class="vv">끊김 견딤 0.3초</span></div>
+  </div>
+</div>
+<p class="cite">경고하지 않는 손: 지금 차례의 정답 버튼, 방금 끝낸 버튼, 비상정지 위에 올린 손.</p>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S29" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">알고리즘 명세서 ⑤ 순서 판정 FSM</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S29"] .r3 { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 3px solid var(--main); }
+[data-id="S29"] .r3 > div { padding: 12px 18px 4px; font-size: 20px; line-height: 1.45; }
+[data-id="S29"] .r3 > div + div { border-left: 1px solid var(--line); }
+[data-id="S29"] .r3 b { display: block; font-size: 24px; color: var(--navy); margin-bottom: 4px; }
+</style>
+<p class="ask">6개 상태와 옮겨 가는 조건을 고정해, 같은 상황이면 언제나 같은 판정이 나온다</p>
+<div class="terms"><span><b>FSM(유한 상태 머신)</b>지금 어느 상태인지 기억하고, 들어온 신호에 따라 정해진 다음 상태로 옮겨 가는 판정 방식</span></div>
+<div class="photo grow"><img src="../그림/재사용/그림6_상태전이도.jpg" alt="상태 전이도"></div>
+<div class="r3">
+  <div><b>단계 누락과 순서 뒤바뀜을 한 규칙으로</b>지금 단계의 버튼만 정답으로 보아, 앞 버튼과 뒤 버튼을 함께 거른다.</div>
+  <div><b>위반은 제자리</b>틀린 버튼으로는 다음 단계로 넘어가지 않고, 차단을 풀어도 지금 단계는 그대로다.</div>
+  <div><b>경고 중 정답은 통과</b>경고가 떠 있어도 정답 버튼을 누르면 경고를 풀고 그 단계를 마친다.</div>
+</div>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S30" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">알고리즘 명세서 ⑥ 제어 보드 명령 · 응답 확인</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S30"] .cmds { display: flex; gap: 14px; }
+[data-id="S30"] .cmd { flex: 1; flex-direction: row; align-items: center; gap: 14px; padding: 10px 16px; color: var(--ink); }
+[data-id="S30"] .cmd .nm { width: 96px; flex: none; }
+[data-id="S30"] .cmd p { font-size: 19px; line-height: 1.35; }
+[data-id="S30"] .lamp i { width: 30px; height: 18px; }
+[data-id="S30"] .dg .n { font-size: 20px; }
+[data-id="S30"] .dg .t { font-size: 18px; font-weight: 700; color: var(--navy); }
+[data-id="S30"] .dt { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 19px; line-height: 1.3; font-weight: 700; color: var(--navy); }
+[data-id="S30"] .dec { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+[data-id="S30"] .dec .box { flex: 1; display: flex; align-items: center; }
+[data-id="S30"] .dec .box p { font-size: 20px; }
+</style>
+<p class="ask">차단 명령만은 받았다는 응답을 확인하고, 없으면 두 번 더 보낸 뒤 알람을 띄운다</p>
+<div class="cmds">
+  <div class="cmd" style="border-color:var(--green);background:#EFF7F2"><span class="nm green">RUN</span><span class="lamp"><i></i><i></i><i class="g"></i></span><p>정상: 녹색등<br><span style="color:var(--muted)">버튼 입력 허용</span></p></div>
+  <div class="cmd" style="border-color:var(--orange);background:#FEF5EC;flex:1.25"><span class="nm orange">WARN</span><span class="lamp"><i></i><i class="y"></i><i></i></span><p>경고: 황색등만<br><span style="color:var(--muted)">버튼 입력 허용</span></p></div>
+  <div class="cmd" style="border-color:var(--red);background:#FDF1F0"><span class="nm red">BLOCK</span><span class="lamp"><i class="r"></i><i></i><i></i></span><p>차단: 적색등과 부저<br><span style="color:var(--muted)">버튼 입력 무시</span></p></div>
+</div>
+<div class="row grow" style="gap:30px">
+  <div class="dg" style="width:770px;height:560px">
+    <div class="n soft" style="left:30px;top:0;width:300px;height:60px">받은 것 비우기</div>
+    <div class="v" style="left:179px;top:60px;height:22px"></div><div class="ad" style="left:172px;top:80px"></div>
+    <div class="n fill" style="left:30px;top:96px;width:300px;height:60px;font-weight:700">BLOCK 한 줄 보내기</div>
+    <div class="v" style="left:179px;top:156px;height:16px"></div><div class="ad" style="left:172px;top:170px"></div>
+    <!-- ◇ 1초 안에 ACK? -->
+    <div class="dia" style="left:120px;top:211px;width:120px;height:120px"></div>
+    <div class="dt" style="left:100px;top:241px;width:160px;height:60px">1초 안에<br>ACK?</div>
+    <div class="h green" style="left:265px;top:270px;width:146px;border-color:var(--green)"></div><div class="ar" style="left:409px;top:262px;border-left-color:var(--green)"></div>
+    <span class="t" style="left:300px;top:240px;color:var(--green-ink)">예</span>
+    <div class="n green" style="left:425px;top:226px;width:345px;height:90px">차단 확인<br>상태 막대 「인터락」 초록</div>
+    <div class="v" style="left:179px;top:356px;height:16px"></div><div class="ad" style="left:172px;top:370px"></div>
+    <span class="t" style="left:196px;top:352px">아니오</span>
+    <!-- ◇ 다시 보낼 기회? -->
+    <div class="dia" style="left:120px;top:411px;width:120px;height:120px"></div>
+    <div class="dt" style="left:95px;top:436px;width:170px;height:70px">다시 보낼<br>기회?(두 번까지)</div>
+    <div class="h red" style="left:265px;top:470px;width:146px"></div><div class="ar red" style="left:409px;top:462px"></div>
+    <span class="t" style="left:300px;top:440px;color:var(--red-ink)">아니오</span>
+    <div class="n red" style="left:425px;top:426px;width:345px;height:90px">「릴레이 차단 미확인」<br>알람을 화면에 띄운다</div>
+    <!-- 예 → 다시 보내기로 되돌아감 -->
+    <div class="h" style="left:0;top:470px;width:96px"></div>
+    <div class="v" style="left:0;top:126px;height:347px"></div>
+    <div class="h" style="left:0;top:125px;width:18px"></div><div class="ar" style="left:16px;top:117px"></div>
+    <span class="t" style="left:12px;top:296px;width:80px">예<br>다시<br>보낸다</span>
+  </div>
+  <div class="dec">
+    <div class="sec">설계 결정</div>
+    <div class="box soft"><p>보내기 직전에 받은 것을 비운다. 늦게 온 지난 응답을 이번 응답으로 읽지 않기 위해서다.</p></div>
+    <div class="box soft"><p>다시 보내는 것은 BLOCK뿐이다. RUN과 WARN은 응답이 없으면 「미확인」으로 남긴다.</p></div>
+    <div class="box orange"><p>제어 보드가 끊기면 보내지 않고 「화면에서만 차단 중」 배너를 띄운다. 3초마다 다시 잇고, 이어지면 지금 상태를 보낸다.</p></div>
+  </div>
+</div>
+<p class="cite">통신: USB 시리얼 115200bps · 한 줄 명령과 줄바꿈 · 응답 「ACK」 · ACK: 제어 보드가 명령을 받았다는 응답</p>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S31" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">알고리즘 명세서 ⑦ 공구 확인</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S31"] .g4 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; width: 770px; flex: none; }
+[data-id="S31"] .cell { border: 2px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+[data-id="S31"] .sc { position: relative; flex: 1; background: #F4F1EA; }
+[data-id="S31"] .tb { position: absolute; border: 3px solid var(--green); border-radius: 6px; background: rgba(46,139,87,0.10); }
+[data-id="S31"] .tb.o { border-color: var(--gray); background: rgba(119,120,123,0.10); }
+[data-id="S31"] .tb span { position: absolute; left: 6px; top: 2px; font-size: 18px; font-weight: 700; color: var(--green-ink); }
+[data-id="S31"] .tb.o span { color: var(--muted); }
+[data-id="S31"] .ft { position: absolute; width: 24px; height: 24px; border-radius: 50%; background: #C2185B; border: 3px solid #fff; box-shadow: 0 0 0 2px #C2185B; }
+[data-id="S31"] .jd { padding: 8px 12px; font-size: 19px; line-height: 1.38; background: #fff; border-top: 1px solid var(--line); }
+[data-id="S31"] .jd b { display: block; font-size: 23px; color: var(--navy); }
+[data-id="S31"] .cell.ok { border-color: var(--green); } [data-id="S31"] .cell.ok .jd b { color: var(--green-ink); }
+[data-id="S31"] .cell.ng { border-color: var(--red); } [data-id="S31"] .cell.ng .jd b { color: var(--red-ink); }
+[data-id="S31"] .num { color: #fff; }
+[data-id="S31"] .pg { display: flex; gap: 6px; }
+[data-id="S31"] .pg div { flex: 1; text-align: center; font-size: 19px; line-height: 1.4; }
+[data-id="S31"] .pg i { display: block; height: 30px; border-radius: 6px; background: var(--green); margin-bottom: 6px; }
+[data-id="S31"] .side { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+[data-id="S31"] .side .box { flex: 1; display: flex; align-items: center; }
+[data-id="S31"] .side .box p { font-size: 20px; }
+</style>
+<p class="ask">보이는 공구가 아니라 검지 끝이 그 공구 상자 안에 있는지를 세 번 연속 확인해 쥐었다고 확정한다</p>
+<div class="row grow" style="gap:24px">
+  <div class="g4">
+    <div class="cell"><div class="sc">
+      <div class="tb" style="left:36px;top:66px;width:176px;height:124px"><span>렌치</span></div>
+      <div class="tb o" style="left:236px;top:100px;width:120px;height:124px"><span>드라이버</span></div>
+      <span style="position:absolute;left:40px;top:226px;font-size:19px;color:var(--muted)">손이 화면에 없음</span></div>
+      <div class="jd"><b><span class="num" style="background:var(--muted)">1</span>손이 안 보일 때</b>판정하지 않고, 놓친 검사로 한 번만 센다</div></div>
+    <div class="cell"><div class="sc">
+      <div class="tb" style="left:36px;top:66px;width:176px;height:124px"><span>렌치</span></div>
+      <div class="tb o" style="left:236px;top:100px;width:120px;height:124px"><span>드라이버</span></div>
+      <span class="ft" style="left:170px;top:236px"></span></div>
+      <div class="jd"><b><span class="num">2</span>손이 공구에 안 닿을 때</b>공구가 화면에 있어도 쥔 것이 아니다</div></div>
+    <div class="cell ok"><div class="sc">
+      <div class="tb" style="left:36px;top:66px;width:176px;height:124px"><span>렌치</span></div>
+      <div class="tb o" style="left:236px;top:100px;width:120px;height:124px"><span>드라이버</span></div>
+      <span class="ft" style="left:110px;top:124px"></span></div>
+      <div class="jd"><b><span class="num green">3</span>검지 끝이 렌치 상자 안</b>확인 한 번, 세 번 이어지면 쥐었다고 확정한다</div></div>
+    <div class="cell ng"><div class="sc">
+      <div class="tb" style="left:36px;top:66px;width:176px;height:124px"><span>렌치</span></div>
+      <div class="tb o" style="left:236px;top:100px;width:120px;height:124px"><span>드라이버</span></div>
+      <span class="ft" style="left:282px;top:158px"></span></div>
+      <div class="jd"><b><span class="num red">4</span>다른 공구 상자 안</b>바로 「다른 공구를 쥐고 있습니다」로 경고하고 처음부터 다시 센다</div></div>
+  </div>
+  <div class="side">
+    <div class="sec">1초에 한 번 검사해 확정한다</div>
+    <div class="pg">
+      <div><i></i>검사 1<br>「확인 중 1/3」</div>
+      <div><i></i>검사 2<br>「확인 중 2/3」</div>
+      <div><i style="background:var(--green-ink)"></i>검사 3<br>「렌치를 쥐었습니다」</div>
+    </div>
+    <div class="box green"><p>약 2초 쥐고 있어야 확정된다. 확정 뒤에는 유지하고, 빈손이 세 번 이어지면 내려놓은 것으로 본다.</p></div>
+    <div class="box soft"><p><b class="main">검사 구간:</b> 공구가 필요한 냉각 단계 동안만 검사한다. B2를 누른 때부터 B3를 누를 때까지다.</p></div>
+    <div class="box"><p><b class="main">공구를 든 손:</b> 버튼 근처에 있어도 손-버튼 경고를 멈춰 공구 작업 중 헛경고를 막는다. 버튼 누름 판정은 그대로 한다.</p></div>
+  </div>
+</div>
+<p class="cite">공구 모델: 3종(드라이버, 렌치, 플라이어), AI 가속 칩에서 실행, 신뢰도 0.65 이상만 근거로 쓴다. 분홍 점은 검지 끝이다.</p>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S32" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">알고리즘 명세서 ⑧ 음성 파이프라인</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S32"] .stage-row .st { font-size: 19px; padding: 8px 6px; }
+[data-id="S32"] .stage-row .st b { font-size: 23px; margin: 2px 0; }
+[data-id="S32"] .stage-row .st .n { width: 26px; height: 26px; font-size: 17px; color: #fff; }
+[data-id="S32"] .card { position: relative; background: #fff; border: 1px solid #C9D0DC; border-top: 8px solid var(--orange); border-radius: 4px 4px 10px 10px; box-shadow: 4px 6px 0 #E6E9EF; padding: 14px 20px 12px; display: flex; flex-direction: column; gap: 6px; }
+[data-id="S32"] .card .hd3 { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px dashed var(--line); padding-bottom: 6px; margin-bottom: 2px; }
+[data-id="S32"] .card .hd3 b { font-family: var(--mono); font-size: 22px; color: var(--navy); }
+[data-id="S32"] .card .hd3 span { font-size: 18px; color: var(--muted); }
+[data-id="S32"] .ln { font-size: 18px; line-height: 1.4; color: #2a2f3a; padding-left: 10px; border-left: 4px solid transparent; display: flex; gap: 8px; align-items: flex-start; }
+[data-id="S32"] .ln.k { border-left-color: var(--main); background: #F2F5FC; }
+[data-id="S32"] .ln.u { border-left-color: var(--orange); background: #FEF5EC; }
+[data-id="S32"] .ln .cn { flex: none; margin-top: 1px; width: 28px; height: 28px; font-size: 18px; }
+[data-id="S32"] .why { display: flex; gap: 10px; font-size: 19px; line-height: 1.45; }
+[data-id="S32"] .why .cn { flex: none; width: 28px; height: 28px; font-size: 18px; margin-top: 1px; }
+[data-id="S32"] .kv { font-size: 19px; gap: 4px 14px; }
+</style>
+<p class="ask">판단은 코드가 하고 말은 생성형 AI가 만들며, AI가 만든 문장도 재생 직전에 사실과 다시 맞춰 본다</p>
+<div class="stage-row note">
+  <div class="st"><span class="n">1</span><b>듣기</b>스마트 글라스 마이크 16kHz</div>
+  <div class="st"><span class="n">2</span><b>받아쓰기</b>sherpa-onnx 한국어</div>
+  <div class="st"><span class="n">3</span><b>호출어</b>받아쓴 글자에서 「가디언」</div>
+  <div class="st"><span class="n">4</span><b>질문 받기</b>띠링 뒤, 말이 끝나면 끊는다</div>
+  <div class="st"><span class="n">5</span><b>답 고르기</b>코드가 답할 길을 고른다</div>
+  <div class="st llm"><span class="n">6</span><b>문장 만들기</b>파이 2 생성형 AI, 아래 카드를 받는다</div>
+  <div class="st"><span class="n">7</span><b>합성·다시 확인</b>Supertonic 2로 합성한 뒤 맞춰 보고 보낸다</div>
+</div>
+<div class="row grow" style="gap:24px">
+  <div class="col" style="width:820px;flex:none;gap:14px">
+    <div class="card" style="flex:1;justify-content:space-between">
+      <div class="hd3"><b>[사실]</b><span>⑥에 질문과 함께 주는 사실 카드 · 실제 줄 형식</span></div>
+      <div class="ln k"><span class="cn">1</span><span>지금 할 일: 렌치를 찾아 쥔다 — 쥐고 약 3초가 지나면 자동으로 3단계로 넘어간다</span></div>
+      <div class="ln"><span>현재 진행 중인 단계: 2단계 「냉각」 — 아직 끝나지 않음 · 이 단계의 버튼: B2</span></div>
+      <div class="ln"><span>순서 판정: 정상 (경고·차단 없음)</span></div>
+      <div class="ln k"><span class="cn">2</span><span>그 다음에 올 단계: 3단계 「가스 퍼지」 · 버튼 B3 (현재 단계가 끝난 뒤에만 누른다 — 지금 누르면 순서 위반이다)</span></div>
+      <div class="ln"><span>2단계의 서브작업: 전극 온도 하강 5초 · 2단계에 필요한 공구 = 렌치</span></div>
+      <div class="ln"><span>공구 상황: 렌치를 찾아야 한다</span></div>
+      <div class="ln"><span>카메라에 지금 보이는 공구: 없음 (보고 있지만 아무 공구도 안 보인다)</span></div>
+      <div class="ln u"><span class="cn" style="background:var(--orange-ink)">3</span><span>이 시스템이 모르는 것: 가스·압력·온도 같은 장비 센서 값 · 다른 작업자</span></div>
+      <p class="cap" style="text-align:left;margin-top:2px">예: 2단계 진행 중, 렌치를 아직 쥐지 않았을 때 · 줄 일부 생략</p>
+    </div>
+    <div class="box soft"><dl class="kv"><dt>모델</dt><dd>gemma4:e2b-it-qat(Ollama, 파이 2)</dd></dl></div>
+  </div>
+  <div class="col" style="flex:1;gap:14px">
+    <div class="sec">카드를 이렇게 쓰는 이유</div>
+    <div class="why"><span class="cn">1</span><span>맨 위 줄은 코드가 정한 「지금 할 일」이다. 누르라는 말은 이 줄에만 둔다.</span></div>
+    <div class="why"><span class="cn">2</span><span>다음 버튼에는 「끝난 뒤에만」 조건을 같은 줄에 붙인다. 다음 버튼만 적었을 때 생성형 AI가 그 버튼을 지금 누르라고 권했다.</span></div>
+    <div class="why"><span class="cn" style="background:var(--orange-ink)">3</span><span>모르는 것도 적어 생성형 AI가 지어내지 않게 한다.</span></div>
+    <div class="box green" style="margin-top:auto"><h4>⑦ 다시 확인</h4><p>합성한 뒤 보내기 전에 문장에 나온 단계, 버튼, 공구, 상태를 지금 상태와 다시 맞춰 본다. 어긋나면 그 문장을 버리고 미리 만든 안내로 답한다.</p><p style="margin-top:6px;color:var(--muted)">답을 만드는 사이 작업자가 다음 단계로 넘어가면, 만든 문장은 틀린 말이 되기 때문이다.</p></div>
+  </div>
+</div>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S33" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">알고리즘 상세 설명서 ① 2단 구역 판정</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S33"] .m3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+[data-id="S33"] .mc { border: 2px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; background: #fff; }
+[data-id="S33"] .mc.pick { border: 3px solid var(--main); }
+[data-id="S33"] .mh { padding: 12px 16px; font-size: 22px; font-weight: 800; color: var(--navy); background: var(--soft); display: flex; justify-content: space-between; align-items: center; }
+[data-id="S33"] .mc.pick .mh { background: #EAF0FB; }
+[data-id="S33"] .mh .tag { font-size: 18px; }
+[data-id="S33"] .dgw { position: relative; height: 420px; border-bottom: 1px solid var(--line); background: #FAFBFD; }
+[data-id="S33"] .rg { position: absolute; left: 56px; top: 60px; width: 330px; height: 300px; border: 3px dashed var(--orange); border-radius: 18px; background: #FFF7EE; }
+[data-id="S33"] .bx { position: absolute; left: 126px; top: 140px; width: 190px; height: 140px; border: 4px solid var(--red); border-radius: 8px; background: #FDEDEC; }
+[data-id="S33"] .lb { position: absolute; font-size: 18px; font-weight: 700; }
+[data-id="S33"] .fp { position: absolute; left: 4px; top: 199px; width: 22px; height: 22px; border-radius: 50%; background: #C2185B; border: 3px solid #fff; box-shadow: 0 0 0 2px #C2185B; }
+[data-id="S33"] .path { position: absolute; left: 30px; top: 211px; width: 192px; height: 0; border-top: 3px solid var(--navy); z-index: 2; }
+[data-id="S33"] .pa { position: absolute; left: 222px; top: 204px; width: 0; height: 0; border: 9px solid transparent; border-left: 14px solid var(--navy); border-right: 0; z-index: 2; }
+[data-id="S33"] .warn { position: absolute; top: 203px; height: 20px; border-radius: 10px; background: rgba(215,38,30,0.30); z-index: 1; }
+[data-id="S33"] .st { position: absolute; top: 204px; width: 18px; height: 18px; border-radius: 50%; background: var(--navy); box-shadow: 0 0 0 3px #fff; z-index: 3; }
+[data-id="S33"] .fp { z-index: 3; }
+[data-id="S33"] .jd { padding: 12px 16px; flex: 1; }
+[data-id="S33"] .jd h4 { font-size: 26px; font-weight: 800; margin-bottom: 4px; }
+[data-id="S33"] .jd p { font-size: 21px; line-height: 1.45; }
+[data-id="S33"] .lg { display: flex; gap: 30px; align-items: center; font-size: 19px; color: var(--muted); }
+[data-id="S33"] .lg span { display: inline-flex; align-items: center; gap: 8px; }
+</style>
+<p class="ask">구역이 한 단이면 경고가 늦거나 스치는 손에도 울려서, 두 단으로 나눠 둘 다 피했다</p>
+<div class="m3 grow">
+  <div class="mc">
+    <div class="mh">방식 1: 상자 안에서만 잰다</div>
+    <div class="dgw">
+      <div class="bx"></div><span class="lb" style="left:136px;top:246px;color:var(--red-ink)">상자</span>
+      <span class="fp"></span><div class="path"></div><div class="pa"></div>
+      <div class="warn" style="left:120px;width:122px"></div>
+      <span class="st" style="left:119px"></span>
+    </div>
+    <div class="jd"><h4 class="red">늦다</h4><p>손이 상자에 닿은 뒤에야 시간을 재기 시작해 경고가 누르기 직전에야 뜬다.</p></div>
+  </div>
+  <div class="mc">
+    <div class="mh">방식 2: 테두리 링부터 경고한다</div>
+    <div class="dgw">
+      <div class="rg" style="background:#FDEDEC;border-color:var(--red)"></div><span class="lb" style="left:68px;top:70px;color:var(--red-ink)">링</span>
+      <div class="bx" style="background:transparent;border-color:var(--gray)"></div><span class="lb" style="left:136px;top:246px;color:var(--muted)">상자</span>
+      <span class="fp"></span><div class="path"></div><div class="pa"></div>
+      <div class="warn" style="left:50px;width:192px"></div>
+      <span class="st" style="left:49px"></span>
+    </div>
+    <div class="jd"><h4 class="red">헛경고</h4><p>옆 버튼으로 가며 테두리만 스치는 손에도 경고가 울린다.</p></div>
+  </div>
+  <div class="mc pick">
+    <div class="mh">방식 3: 두 단 <span class="tag">채택</span></div>
+    <div class="dgw">
+      <div class="rg"></div><span class="lb" style="left:68px;top:70px;color:var(--orange-ink)">링: 시간만 쌓는다</span>
+      <div class="bx"></div><span class="lb" style="left:136px;top:246px;color:var(--red-ink)">상자: 경고</span>
+      <span class="fp"></span><div class="path"></div><div class="pa"></div>
+      <div class="warn" style="left:120px;width:122px"></div>
+      <span class="st" style="left:49px"></span>
+    </div>
+    <div class="jd"><h4 class="green">빠르고 덜 울린다</h4><p>링에서 미리 시간을 재 두고, 경고는 상자 안에서만 낸다.</p></div>
+  </div>
+</div>
+<div class="lg">
+  <span><i style="display:inline-block;width:18px;height:18px;border-radius:50%;background:#C2185B"></i><i style="display:inline-block;width:34px;height:0;border-top:3px solid var(--navy);margin-left:-8px"></i>손끝이 들어오는 길</span>
+  <span><i style="display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--navy)"></i>시간 재기 시작</span>
+  <span><i style="display:inline-block;width:44px;height:20px;border-radius:10px;background:rgba(215,38,30,0.30)"></i>경고가 날 수 있는 구간</span>
+</div>
+<ul class="notes">
+  <li>구역은 화면에 고정한 좌표가 아니라 버튼 검출 상자를 기준으로 그려서, 고개를 돌려도 구역이 버튼을 따라간다.</li>
+</ul>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S34" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">알고리즘 상세 설명서 ② 판정 기준 — 머문 시간과 손끝 속도</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S34"] .box h4 { display: flex; align-items: center; }
+[data-id="S34"] .num { color: #fff; }
+[data-id="S34"] .box p + p { margin-top: 6px; }
+[data-id="S34"] .sc { position: relative; height: 170px; margin: 14px 0 10px; }
+[data-id="S34"] .seg { position: absolute; top: 52px; height: 56px; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 700; }
+[data-id="S34"] .tk { position: absolute; top: 114px; font-size: 18px; color: var(--muted); width: 40px; text-align: center; white-space: nowrap; }
+[data-id="S34"] .mk { position: absolute; top: 36px; height: 76px; width: 0; }
+[data-id="S34"] .ml { position: absolute; top: 0; font-size: 18px; font-weight: 700; white-space: nowrap; }
+[data-id="S34"] .ft2 { position: absolute; top: 64px; width: 20px; height: 20px; border-radius: 50%; background: #C2185B; border: 2px solid #fff; box-shadow: 0 0 0 2px #C2185B; }
+[data-id="S34"] .res { display: flex; align-items: stretch; gap: 26px; }
+[data-id="S34"] .res > .box { display: flex; flex-direction: column; justify-content: center; }
+[data-id="S34"] .res .arrow { align-self: center; }
+[data-id="S34"] .res .box { text-align: center; }
+[data-id="S34"] .res .big { margin: 6px 0; font-size: 60px; }
+[data-id="S34"] .res p, [data-id="S34"] .res li { font-size: 21px; }
+</style>
+<p class="ask">머문 시간만 보면 곧장 누르는 손을 놓치므로, 버튼 앞에서 손끝이 느려지는 순간도 함께 잡는다</p>
+<div class="row" style="gap:16px;align-items:stretch">
+  <div class="box" style="flex:1.3"><h4><span class="num orange">1</span>머문 시간: 0.3초</h4>
+    <div class="sc">
+      <div class="seg" style="left:20px;width:247px;background:#E8ECF3;color:var(--muted)">스친 손으로 본다</div>
+      <div class="seg" style="left:267px;width:413px;background:#FCE3C8;color:var(--orange-ink);justify-content:flex-end;padding-right:16px">누르려는 손으로 보고 경고</div>
+      <span class="tk" style="left:0">0</span><span class="tk" style="left:165px">0.2</span><span class="tk" style="left:330px">0.4</span><span class="tk" style="left:495px">0.6</span><span class="tk" style="left:660px">0.8</span><span class="tk" style="left:576px;top:142px;width:110px;text-align:right">머문 시간(초)</span>
+      <div class="mk" style="left:266px;border-left:4px solid var(--navy)"></div>
+      <div class="mk" style="left:431px;border-left:3px dashed var(--gray)"></div>
+      <span class="ml" style="left:104px;color:var(--navy)">지금 기준 0.3초</span>
+      <span class="ml" style="left:442px;color:var(--muted)">처음 값 0.5초</span>
+      <div class="dg" style="position:absolute;left:0;top:0;width:700px;height:40px">
+        <div class="h" style="left:290px;top:18px;width:130px;border-color:var(--navy)"></div><div class="al" style="left:278px;top:10px;border-right-color:var(--navy)"></div>
+      </div>
+    </div>
+    <p>위반 37번을 실제로 눌러 보며 0.5초와 0.3초를 비교해 정했다. 0.5초로는 경고가 뜨기 전에 눌러 버리는 일이 많았다.</p></div>
+  <div class="box" style="flex:1"><h4><span class="num red">2</span>느린 손끝: 초당 700px 이하</h4>
+    <div class="dg" style="width:460px;height:160px;margin:14px 0 10px">
+      <div class="h dash gray" style="left:20px;top:73px;width:300px"></div>
+      <span class="ft2" style="left:10px"></span><span class="ft2" style="left:120px"></span><span class="ft2" style="left:205px"></span><span class="ft2" style="left:262px"></span><span class="ft2" style="left:296px"></span>
+      <div class="n" style="left:330px;top:28px;width:100px;height:92px;border-radius:50%;background:#3a3f48;border-color:#3a3f48;color:#fff;font-size:19px">버튼</div>
+      <span class="t" style="left:12px;top:132px;font-size:18px;color:var(--muted)">점: 영상 한 장마다의 손끝 · 간격이 좁을수록 느리다</span>
+      <span class="t" style="left:12px;top:24px;font-size:18px;color:var(--navy);font-weight:700">빠르게 다가옴</span><span class="t" style="left:220px;top:24px;font-size:18px;color:var(--red-ink);font-weight:700">느려짐</span>
+    </div>
+    <p>누르기 직전의 손끝은 버튼 위에서 속도가 크게 줄어든다.</p>
+    <p>700px은 여러 값을 넣어 보며 고르고 시연 콘솔에서 다시 확인했다.</p></div>
+</div>
+<div class="sec">누르기 전에 경고가 뜬 위반의 비율</div>
+<div class="res grow">
+  <div class="box soft" style="width:300px"><p class="gray">머문 시간 기준만</p><p class="big" style="color:var(--muted)">1.3%</p><p class="gray">위반 76번 중 1번</p></div>
+  <div class="arrow" style="font-size:44px;width:auto">→</div>
+  <div class="box" style="width:330px;border-color:var(--main);border-width:3px"><p class="gray">두 기준과 처리 속도 개선</p><p class="big">88.5%</p><p class="gray">위반 61번 중 54번</p></div>
+  <div class="box soft" style="flex:1"><p class="gray">정상 작업 판의 헛경고</p><p class="big" style="color:var(--green-ink)">0번</p><p class="gray">정상 작업 10판</p></div>
+</div>
+<p class="cite">측정 조건: 시연 콘솔 · 작업자 1인 · 2026. 10. 12. · 위반 작업 27판에서 위반 61번 · 정상 작업 10판 · 머문 시간 기준만 쓴 값(1.3%)은 2026. 10. 10.~11. 첫 측정</p>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S35" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">알고리즘 상세 설명서 ③ 영상 입력 설정과 고른 이유</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<p class="ask">판정은 영상이 빠르고 또렷해야 맞는다. 카메라와 처리 설정은 직접 재어 비교한 값으로 골랐다</p>
+<div class="flow" style="margin-bottom:4px">
+  <div class="box c"><h4>스마트 글라스 카메라</h4><p>해상도 · 노출 시간 · 프레임 버퍼</p></div><div class="arrow">→</div>
+  <div class="box c"><h4>공유기</h4><p>무선 경로</p></div><div class="arrow">→</div>
+  <div class="box green c"><h4>파이 1</h4><p>처리 방식</p></div>
+</div>
+<style>[data-id] .n3 td{padding:15px 12px;vertical-align:middle}</style>
+<table class="tbl n3 grow">
+<tr><th style="width:15%">설정</th><th style="width:20%">값</th><th style="width:33%">왜</th><th>재어 본 효과</th></tr>
+<tr><td class="k">해상도</td><td>1024×768</td><td>버튼이 더 크게 찍혀 인식이 나아진다</td><td>시연 모델을 이 해상도 사진으로 학습</td></tr>
+<tr><td class="k">노출 시간</td><td>9.02ms<br><span class="gray">기본값 36.06ms의 약 4분의 1</span></td><td>고개나 손이 움직여도 영상이 덜 번진다</td><td>움직일 때 버튼 검출 최대 61% 증가</td></tr>
+<tr><td class="k">프레임 버퍼</td><td>2장</td><td>한 장을 보내는 동안 다음 장을 찍어 둔다</td><td>스마트 글라스 송출 초당 10.15장에서 23.96장으로</td></tr>
+<tr><td class="k">무선 경로</td><td>공유기 경유</td><td>휴대폰 핫스팟보다 수신이 고르다</td><td>초당 27.8장 수신</td></tr>
+<tr><td class="k">처리 방식</td><td>보정 한 번에, AI 계산 중 다른 일 허용</td><td>처리 속도를 높여 누르기 전에 판정을 마친다</td><td>실시간 처리 초당 17.0장</td></tr>
+</table>
+<p class="cite">측정 조건: 노출 효과는 이전 버튼 모델 기준 · 프레임 버퍼는 고치기 전후 송출 속도 비교 · 무선 경로 2026. 9. 7. · 처리 속도는 시연 콘솔 · 작업자 1인 · 2026. 10. 12.</p>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S36" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">하드웨어 설계도 ① 스케치</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S36"] .col h4 { font-size: 24px; }
+</style>
+<p class="ask">콘솔은 버튼, 화면, 타워램프를 한 판에, 스마트 글라스는 안경 다리에 보드와 배터리를 나눠 담도록 구상했다</p>
+<div class="row grow" style="gap:24px">
+  <div class="col" style="width:520px;flex:none">
+    <div class="photo grow"><img src="../그림/사진/스케치_콘솔_자름.jpg" alt="콘솔 콘셉트 초안"></div>
+    <div class="box soft"><h4>콘솔 콘셉트 초안</h4><p>전면판 하나에 터치 화면, 단계 버튼, 비상정지를 모으고, 상태 불빛은 위의 타워램프로 알린다.</p></div>
+  </div>
+  <div class="col" style="flex:1">
+    <div class="photo grow"><img src="../그림/사진/스케치_글라스.jpg" alt="스마트 글라스 초안 스케치"></div>
+    <div class="box soft"><h4>스마트 글라스 초안 스케치</h4><p>왼쪽 다리에 ESP32-S3 보드와 안테나, 오른쪽 다리에 배터리와 충전 모듈, 앞판에 카메라 렌즈를 둔다.</p></div>
+  </div>
+</div>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S37" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">하드웨어 설계도 ② 모델링</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S37"] .photo { background: var(--soft); }
+</style>
+<p class="ask">콘솔은 직접 3D로 그려 크기와 부품 자리를 정하고, 스마트 글라스 외장은 3D로 설계해 프린팅했다</p>
+<div class="row grow" style="gap:24px">
+  <div class="col" style="width:470px;flex:none"><div class="photo grow"><img src="../그림/사진/모델링_콘솔_자름.jpg" alt="콘솔 초안 모델링"></div><p class="cap">콘솔 초안 모델링(자체 제작)</p></div>
+  <div class="col" style="flex:1"><div class="photo grow"><img src="../그림/사진/모델링_글라스_자름.jpg" alt="스마트 글라스 외장 렌더링"></div><p class="cap">스마트 글라스 외장 렌더링(외주 제작): 정면, 비스듬히, 위, 옆</p></div>
+</div>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S38" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">하드웨어 설계도 ③ 회로도</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S38"] .sch { flex: none; display: block; }
+[data-id="S38"] .sch text { font-family: inherit; fill: var(--ink); }
+[data-id="S38"] .sch .t18 { font-size: 18px; }
+[data-id="S38"] .sch .t20 { font-size: 20px; font-weight: 700; fill: var(--navy); }
+[data-id="S38"] .sch .t21 { font-size: 21px; font-weight: 700; fill: var(--navy); }
+[data-id="S38"] .sch .t22 { font-size: 22px; font-weight: 700; fill: var(--navy); }
+[data-id="S38"] .sch .t23 { font-size: 23px; font-weight: 700; fill: var(--navy); }
+[data-id="S38"] .sch .b { font-weight: 700; fill: var(--navy); }
+[data-id="S38"] .sch .mu { fill: var(--muted); }
+[data-id="S38"] .sch .rd { fill: var(--red-ink); }
+[data-id="S38"] .sch .t21.rd { fill: var(--red-ink); }
+[data-id="S38"] .sch .mono { font-family: var(--mono); font-weight: 700; }
+</style>
+<p class="ask">버튼은 풀업 입력이라 누르면 LOW가 되고, 램프는 릴레이 접점이 12V 전원을 여닫아 켜고 끈다</p>
+<svg class="sch" viewBox="0 0 1312 700" width="1312" height="700" role="img" aria-label="입력 회로와 출력 회로">
+  <rect x="0" y="2" width="5" height="26" style="fill:var(--main)"/><text class="t23" x="14" y="24">입력 회로: 버튼 · 비상정지 → 파이 1</text>
+  <text class="t18 mu" x="0" y="118">평소엔 열려 있고, 누르면 LOW</text>
+  <rect x="400" y="56" width="200" height="634" rx="12" style="fill:#F2F5FC;stroke:var(--navy);stroke-width:3"/>
+  <text class="t22" x="500" y="90" text-anchor="middle">파이 1</text><text class="t18 mu" x="500" y="114" text-anchor="middle">GPIO 40핀</text>
+  <text class="t18 mu" x="474" y="142" text-anchor="middle">내부 풀업</text><text class="t18 b" x="572" y="142" text-anchor="middle">3.3V</text>
+  <line x1="570" y1="150" x2="570" y2="500" style="stroke:var(--navy);stroke-width:3"/>
+  <circle cx="400" cy="190" r="5" style="fill:var(--navy)"/>
+  <line x1="400" y1="190" x2="455" y2="190" style="stroke:var(--navy);stroke-width:3"/>
+  <rect x="455" y="181" width="50" height="18" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/>
+  <line x1="505" y1="190" x2="570" y2="190" style="stroke:var(--navy);stroke-width:3"/><circle cx="570" cy="190" r="4" style="fill:var(--navy)"/>
+  <text class="t18 " x="410" y="174">GPIO 5 · 29번</text>
+  <circle cx="40" cy="190" r="4" style="fill:var(--navy)"/><line x1="40" y1="190" x2="164" y2="190" style="stroke:var(--navy);stroke-width:3"/>
+  <circle cx="170" cy="190" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/><circle cx="230" cy="190" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/>
+  <line x1="236" y1="190" x2="400" y2="190" style="stroke:var(--navy);stroke-width:3"/>
+  <line x1="162" y1="172" x2="238" y2="172" style="stroke:var(--navy);stroke-width:3.5"/><line x1="200" y1="172" x2="200" y2="156" style="stroke:var(--navy);stroke-width:2.5"/><line x1="190" y1="156" x2="210" y2="156" style="stroke:var(--navy);stroke-width:2.5"/>
+  <circle cx="262" cy="168" r="9" style="fill:#F5C518;stroke:#5b616b;stroke-width:1.5"/><text class="t21" x="278" y="175">B1</text><text class="t18 mu" x="308" y="175">공정 정지</text>
+  <circle cx="400" cy="260" r="5" style="fill:var(--navy)"/>
+  <line x1="400" y1="260" x2="455" y2="260" style="stroke:var(--navy);stroke-width:3"/>
+  <rect x="455" y="251" width="50" height="18" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/>
+  <line x1="505" y1="260" x2="570" y2="260" style="stroke:var(--navy);stroke-width:3"/><circle cx="570" cy="260" r="4" style="fill:var(--navy)"/>
+  <text class="t18 " x="410" y="244">GPIO 6 · 31번</text>
+  <circle cx="40" cy="260" r="4" style="fill:var(--navy)"/><line x1="40" y1="260" x2="164" y2="260" style="stroke:var(--navy);stroke-width:3"/>
+  <circle cx="170" cy="260" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/><circle cx="230" cy="260" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/>
+  <line x1="236" y1="260" x2="400" y2="260" style="stroke:var(--navy);stroke-width:3"/>
+  <line x1="162" y1="242" x2="238" y2="242" style="stroke:var(--navy);stroke-width:3.5"/><line x1="200" y1="242" x2="200" y2="226" style="stroke:var(--navy);stroke-width:2.5"/><line x1="190" y1="226" x2="210" y2="226" style="stroke:var(--navy);stroke-width:2.5"/>
+  <circle cx="262" cy="238" r="9" style="fill:#FFFFFF;stroke:#5b616b;stroke-width:1.5"/><text class="t21" x="278" y="245">B2</text><text class="t18 mu" x="308" y="245">냉각</text>
+  <circle cx="400" cy="330" r="5" style="fill:var(--navy)"/>
+  <line x1="400" y1="330" x2="455" y2="330" style="stroke:var(--navy);stroke-width:3"/>
+  <rect x="455" y="321" width="50" height="18" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/>
+  <line x1="505" y1="330" x2="570" y2="330" style="stroke:var(--navy);stroke-width:3"/><circle cx="570" cy="330" r="4" style="fill:var(--navy)"/>
+  <text class="t18 " x="410" y="314">GPIO 13 · 33번</text>
+  <circle cx="40" cy="330" r="4" style="fill:var(--navy)"/><line x1="40" y1="330" x2="164" y2="330" style="stroke:var(--navy);stroke-width:3"/>
+  <circle cx="170" cy="330" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/><circle cx="230" cy="330" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/>
+  <line x1="236" y1="330" x2="400" y2="330" style="stroke:var(--navy);stroke-width:3"/>
+  <line x1="162" y1="312" x2="238" y2="312" style="stroke:var(--navy);stroke-width:3.5"/><line x1="200" y1="312" x2="200" y2="296" style="stroke:var(--navy);stroke-width:2.5"/><line x1="190" y1="296" x2="210" y2="296" style="stroke:var(--navy);stroke-width:2.5"/>
+  <circle cx="262" cy="308" r="9" style="fill:#F4A6C0;stroke:#5b616b;stroke-width:1.5"/><text class="t21" x="278" y="315">B3</text><text class="t18 mu" x="308" y="315">가스 퍼지</text>
+  <circle cx="400" cy="400" r="5" style="fill:var(--navy)"/>
+  <line x1="400" y1="400" x2="455" y2="400" style="stroke:var(--navy);stroke-width:3"/>
+  <rect x="455" y="391" width="50" height="18" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/>
+  <line x1="505" y1="400" x2="570" y2="400" style="stroke:var(--navy);stroke-width:3"/><circle cx="570" cy="400" r="4" style="fill:var(--navy)"/>
+  <text class="t18 " x="410" y="384">GPIO 19 · 35번</text>
+  <circle cx="40" cy="400" r="4" style="fill:var(--navy)"/><line x1="40" y1="400" x2="164" y2="400" style="stroke:var(--navy);stroke-width:3"/>
+  <circle cx="170" cy="400" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/><circle cx="230" cy="400" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/>
+  <line x1="236" y1="400" x2="400" y2="400" style="stroke:var(--navy);stroke-width:3"/>
+  <line x1="162" y1="382" x2="238" y2="382" style="stroke:var(--navy);stroke-width:3.5"/><line x1="200" y1="382" x2="200" y2="366" style="stroke:var(--navy);stroke-width:2.5"/><line x1="190" y1="366" x2="210" y2="366" style="stroke:var(--navy);stroke-width:2.5"/>
+  <circle cx="262" cy="378" r="9" style="fill:#3E7BE6;stroke:#5b616b;stroke-width:1.5"/><text class="t21" x="278" y="385">B4</text><text class="t18 mu" x="308" y="385">챔버 벤트</text>
+  <line x1="40" y1="190" x2="40" y2="620" style="stroke:var(--navy);stroke-width:3"/><line x1="40" y1="620" x2="400" y2="620" style="stroke:var(--navy);stroke-width:3"/>
+  <text class="t18 mu" x="56" y="648">버튼 공통 GND</text>
+  <circle cx="400" cy="500" r="5" style="fill:var(--red-ink)"/>
+  <line x1="400" y1="500" x2="455" y2="500" style="stroke:var(--red-ink);stroke-width:3"/>
+  <rect x="455" y="491" width="50" height="18" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/>
+  <line x1="505" y1="500" x2="570" y2="500" style="stroke:var(--navy);stroke-width:3"/><circle cx="570" cy="500" r="4" style="fill:var(--navy)"/>
+  <text class="t18 rd" x="410" y="484">GPIO 26 · 37번</text>
+  <line x1="236" y1="500" x2="400" y2="500" style="stroke:var(--red-ink);stroke-width:3"/>
+  <circle cx="170" cy="500" r="6" style="fill:#fff;stroke:var(--red-ink);stroke-width:2.5"/><circle cx="230" cy="500" r="6" style="fill:#fff;stroke:var(--red-ink);stroke-width:2.5"/>
+  <line x1="162" y1="494" x2="238" y2="494" style="stroke:var(--red-ink);stroke-width:3.5"/><line x1="200" y1="494" x2="200" y2="474" style="stroke:var(--red-ink);stroke-width:2.5"/><line x1="190" y1="474" x2="210" y2="474" style="stroke:var(--red-ink);stroke-width:2.5"/>
+  <line x1="164" y1="500" x2="110" y2="500" style="stroke:var(--red-ink);stroke-width:3"/><line x1="110" y1="500" x2="110" y2="530" style="stroke:var(--red-ink);stroke-width:3"/>
+  <line x1="94" y1="530" x2="126" y2="530" style="stroke:var(--navy);stroke-width:3"/><line x1="100" y1="537" x2="120" y2="537" style="stroke:var(--navy);stroke-width:3"/><line x1="106" y1="544" x2="114" y2="544" style="stroke:var(--navy);stroke-width:3"/>
+  <text class="t21 rd" x="262" y="478">비상정지</text>
+  <text class="t18 rd" x="150" y="556">평소엔 붙어 있어 LOW</text><text class="t18 rd" x="150" y="580">누르거나 끊기면 HIGH</text><text class="t18 rd" x="150" y="604">둘 다 비상으로 본다</text>
+  <circle cx="400" cy="620" r="5" style="fill:var(--navy)"/><line x1="400" y1="620" x2="440" y2="620" style="stroke:var(--navy);stroke-width:3"/><line x1="440" y1="620" x2="440" y2="640" style="stroke:var(--navy);stroke-width:3"/>
+  <line x1="424" y1="640" x2="456" y2="640" style="stroke:var(--navy);stroke-width:3"/><line x1="430" y1="647" x2="450" y2="647" style="stroke:var(--navy);stroke-width:3"/><line x1="436" y1="654" x2="444" y2="654" style="stroke:var(--navy);stroke-width:3"/>
+  <text class="t18" x="410" y="604">GND · 25번</text>
+  <line x1="600" y1="640" x2="660" y2="640" style="stroke:var(--navy);stroke-width:3"/><text class="t18 b" x="630" y="630" text-anchor="middle">USB</text>
+  <rect x="660" y="2" width="5" height="26" style="fill:var(--main)"/><text class="t23" x="674" y="24">출력 회로: 제어 보드 → 릴레이 → 타워램프</text>
+  <rect x="660" y="56" width="140" height="100" rx="10" style="fill:#fff;stroke:#77787B;stroke-width:2.5"/><text class="t22" x="730" y="112" text-anchor="middle">12V 어댑터</text>
+  <text class="t18 b" x="788" y="74" text-anchor="end">+</text><text class="t18 b" x="788" y="148" text-anchor="end">−</text>
+  <line x1="800" y1="80" x2="1205" y2="80" style="stroke:var(--navy);stroke-width:3"/><text class="t18 mu" x="830" y="66">＋ 쪽: 램프 공통선(흑)</text>
+  <line x1="800" y1="136" x2="820" y2="136" style="stroke:var(--navy);stroke-width:3"/><line x1="820" y1="136" x2="820" y2="380" style="stroke:var(--navy);stroke-width:3"/><line x1="820" y1="380" x2="1205" y2="380" style="stroke:var(--navy);stroke-width:3"/>
+  <text class="t18 mu" x="660" y="398">− 쪽: 각 릴레이 COM</text>
+  <text class="t20" x="660" y="296">릴레이 접점</text><text class="t18 mu" x="660" y="320">평소 열림 NO</text>
+  <text class="t20" x="660" y="466">릴레이 코일</text>
+  <circle cx="860" cy="80" r="4" style="fill:var(--navy)"/><line x1="860" y1="80" x2="860" y2="118" style="stroke:var(--navy);stroke-width:3"/>
+  <circle cx="860" cy="140" r="22" style="fill:#D7261E;stroke:#2b2f36;stroke-width:2"/>
+  <line x1="846" y1="126" x2="874" y2="154" style="stroke:#fff;stroke-width:2.5"/><line x1="874" y1="126" x2="846" y2="154" style="stroke:#fff;stroke-width:2.5"/>
+  <text class="t22" x="890" y="140">적색</text><text class="t18 mono mu" x="890" y="162">BLOCK</text>
+  <line x1="860" y1="162" x2="860" y2="262" style="stroke:#D7261E;stroke-width:3.5"/>
+  <circle cx="860" cy="268" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/><circle cx="860" cy="318" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/>
+  <line x1="860" y1="312" x2="878" y2="278" style="stroke:var(--navy);stroke-width:3.5"/>
+  <line x1="860" y1="324" x2="860" y2="380" style="stroke:var(--navy);stroke-width:3"/><circle cx="860" cy="380" r="4" style="fill:var(--navy)"/>
+  <line x1="882" y1="440" x2="882" y2="300" style="stroke:#77787B;stroke-width:2;stroke-dasharray:5 4"/><line x1="882" y1="300" x2="870" y2="300" style="stroke:#77787B;stroke-width:2;stroke-dasharray:5 4"/>
+  <rect x="835" y="440" width="50" height="40" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/><text class="t18" x="860" y="466" text-anchor="middle">IN1</text>
+  <line x1="860" y1="480" x2="860" y2="572" style="stroke:var(--navy);stroke-width:3"/><line x1="830" y1="572" x2="860" y2="572" style="stroke:var(--navy);stroke-width:3"/><text class="t18 mono" x="836" y="567">D7</text>
+  <circle cx="975" cy="80" r="4" style="fill:var(--navy)"/><line x1="975" y1="80" x2="975" y2="118" style="stroke:var(--navy);stroke-width:3"/>
+  <circle cx="975" cy="140" r="22" style="fill:#F5C518;stroke:#2b2f36;stroke-width:2"/>
+  <line x1="961" y1="126" x2="989" y2="154" style="stroke:#fff;stroke-width:2.5"/><line x1="989" y1="126" x2="961" y2="154" style="stroke:#fff;stroke-width:2.5"/>
+  <text class="t22" x="1005" y="140">황색</text><text class="t18 mono mu" x="1005" y="162">WARN</text>
+  <line x1="975" y1="162" x2="975" y2="262" style="stroke:#D4A300;stroke-width:3.5"/>
+  <circle cx="975" cy="268" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/><circle cx="975" cy="318" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/>
+  <line x1="975" y1="312" x2="993" y2="278" style="stroke:var(--navy);stroke-width:3.5"/>
+  <line x1="975" y1="324" x2="975" y2="380" style="stroke:var(--navy);stroke-width:3"/><circle cx="975" cy="380" r="4" style="fill:var(--navy)"/>
+  <line x1="997" y1="440" x2="997" y2="300" style="stroke:#77787B;stroke-width:2;stroke-dasharray:5 4"/><line x1="997" y1="300" x2="985" y2="300" style="stroke:#77787B;stroke-width:2;stroke-dasharray:5 4"/>
+  <rect x="950" y="440" width="50" height="40" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/><text class="t18" x="975" y="466" text-anchor="middle">IN2</text>
+  <line x1="975" y1="480" x2="975" y2="596" style="stroke:var(--navy);stroke-width:3"/><line x1="830" y1="596" x2="975" y2="596" style="stroke:var(--navy);stroke-width:3"/><text class="t18 mono" x="836" y="591">D6</text>
+  <circle cx="1090" cy="80" r="4" style="fill:var(--navy)"/><line x1="1090" y1="80" x2="1090" y2="118" style="stroke:var(--navy);stroke-width:3"/>
+  <circle cx="1090" cy="140" r="22" style="fill:#2E8B57;stroke:#2b2f36;stroke-width:2"/>
+  <line x1="1076" y1="126" x2="1104" y2="154" style="stroke:#fff;stroke-width:2.5"/><line x1="1104" y1="126" x2="1076" y2="154" style="stroke:#fff;stroke-width:2.5"/>
+  <text class="t22" x="1120" y="140">녹색</text><text class="t18 mono mu" x="1120" y="162">RUN</text>
+  <line x1="1090" y1="162" x2="1090" y2="262" style="stroke:#2E8B57;stroke-width:3.5"/>
+  <circle cx="1090" cy="268" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/><circle cx="1090" cy="318" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/>
+  <line x1="1090" y1="312" x2="1108" y2="278" style="stroke:var(--navy);stroke-width:3.5"/>
+  <line x1="1090" y1="324" x2="1090" y2="380" style="stroke:var(--navy);stroke-width:3"/><circle cx="1090" cy="380" r="4" style="fill:var(--navy)"/>
+  <line x1="1112" y1="440" x2="1112" y2="300" style="stroke:#77787B;stroke-width:2;stroke-dasharray:5 4"/><line x1="1112" y1="300" x2="1100" y2="300" style="stroke:#77787B;stroke-width:2;stroke-dasharray:5 4"/>
+  <rect x="1065" y="440" width="50" height="40" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/><text class="t18" x="1090" y="466" text-anchor="middle">IN3</text>
+  <line x1="1090" y1="480" x2="1090" y2="620" style="stroke:var(--navy);stroke-width:3"/><line x1="830" y1="620" x2="1090" y2="620" style="stroke:var(--navy);stroke-width:3"/><text class="t18 mono" x="836" y="615">D5</text>
+  <circle cx="1205" cy="80" r="4" style="fill:var(--navy)"/><line x1="1205" y1="80" x2="1205" y2="118" style="stroke:var(--navy);stroke-width:3"/>
+  <circle cx="1205" cy="140" r="22" style="fill:#3A3F48;stroke:#2b2f36;stroke-width:2"/>
+  <text class="t22" x="1235" y="140">부저</text><text class="t18 mono mu" x="1235" y="162">BLOCK</text>
+  <line x1="1205" y1="162" x2="1205" y2="262" style="stroke:#7B4A2A;stroke-width:3.5"/>
+  <circle cx="1205" cy="268" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/><circle cx="1205" cy="318" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/>
+  <line x1="1205" y1="312" x2="1223" y2="278" style="stroke:var(--navy);stroke-width:3.5"/>
+  <line x1="1205" y1="324" x2="1205" y2="380" style="stroke:var(--navy);stroke-width:3"/><circle cx="1205" cy="380" r="4" style="fill:var(--navy)"/>
+  <line x1="1227" y1="440" x2="1227" y2="300" style="stroke:#77787B;stroke-width:2;stroke-dasharray:5 4"/><line x1="1227" y1="300" x2="1215" y2="300" style="stroke:#77787B;stroke-width:2;stroke-dasharray:5 4"/>
+  <rect x="1180" y="440" width="50" height="40" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/><text class="t18" x="1205" y="466" text-anchor="middle">IN4</text>
+  <line x1="1205" y1="480" x2="1205" y2="644" style="stroke:var(--navy);stroke-width:3"/><line x1="830" y1="644" x2="1205" y2="644" style="stroke:var(--navy);stroke-width:3"/><text class="t18 mono" x="836" y="639">D4</text>
+  <text class="t18" x="890" y="274">NO</text><text class="t18" x="890" y="324">COM</text>
+  <rect x="660" y="560" width="170" height="130" rx="10" style="fill:#fff;stroke:#77787B;stroke-width:2.5"/>
+  <text class="t22" x="745" y="598" text-anchor="middle">제어 보드</text><text class="t18 mu" x="745" y="624" text-anchor="middle">UNO R4 Minima</text><text class="t18 mu" x="745" y="650" text-anchor="middle">USB 전원 · 시리얼</text>
+    <text class="t18" x="845" y="672">핀이 LOW가 되면 그 릴레이 접점이 붙는다</text><text class="t18 mu" x="845" y="696">코일 전원 5V도 제어 보드가 준다</text>
+</svg>
+<ul class="notes">
+  <li>램프의 12V 쪽은 제어 보드 쪽과 접지를 나눴다.</li>
+</ul>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S39" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">하드웨어 설계도 ④ 핀 배정표</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S39"] .tbl td, [data-id="S39"] .tbl th { padding-top: 9px; padding-bottom: 9px; }
+[data-id="S39"] .hdr { position: relative; height: 186px; width: 700px; margin-top: 6px; }
+[data-id="S39"] .pn { position: absolute; width: 32px; height: 32px; border-radius: 50%; border: 2px solid #C9CFD8; background: #F1F3F6; color: #5b616b; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+[data-id="S39"] .pl { position: absolute; text-align: center; font-size: 20px; font-weight: 800; color: var(--navy); }
+[data-id="S39"] .tbl td.lr { background: #FDECEA; } [data-id="S39"] .tbl td.ly { background: #FFF6D6; } [data-id="S39"] .tbl td.lg { background: #E8F5EC; } [data-id="S39"] .tbl td.lb { background: #ECEEF2; }
+[data-id="S39"] .rt .tbl td { padding-top: 14px; padding-bottom: 14px; }
+</style>
+<p class="ask">파이 1은 40핀 가운데 GPIO 5개와 GND만 쓰고, 제어 보드와 글라스 보드도 정해 둔 핀만 쓴다</p>
+<div class="row grow" style="gap:22px">
+  <div class="col" style="width:700px;flex:none">
+    <div class="sec">Raspberry Pi 5 (파이 1) 40핀 헤더</div>
+    <table class="tbl tight">
+    <tr><th>신호</th><th style="width:12%">GPIO</th><th style="width:15%">물리 핀</th><th style="width:36%">방식</th></tr>
+    <tr><td class="k">B1: 1단계 공정 정지</td><td>5</td><td>29</td><td rowspan="4">풀업 입력,<br>눌리면 LOW</td></tr>
+    <tr><td class="k">B2: 2단계 냉각</td><td>6</td><td>31</td></tr>
+    <tr><td class="k">B3: 3단계 가스 퍼지</td><td>13</td><td>33</td></tr>
+    <tr><td class="k">B4: 4단계 챔버 벤트</td><td>19</td><td>35</td></tr>
+    <tr><td class="k red">비상정지(NC 접점)</td><td>26</td><td>37</td><td>풀업 입력, 누르거나 끊기면 HIGH(비상)</td></tr>
+    <tr><td class="k">버튼 공통 GND</td><td>—</td><td>25</td><td>B1~B4 반대쪽 단자를 한 가닥으로 묶는다</td></tr>
+    </table>
+    <div class="dg note hdr">
+<span class="pn" style="left:10px;top:8px">2</span>
+<span class="pn" style="left:10px;top:50px">1</span>
+<span class="pn" style="left:44px;top:8px">4</span>
+<span class="pn" style="left:44px;top:50px">3</span>
+<span class="pn" style="left:78px;top:8px">6</span>
+<span class="pn" style="left:78px;top:50px">5</span>
+<span class="pn" style="left:112px;top:8px">8</span>
+<span class="pn" style="left:112px;top:50px">7</span>
+<span class="pn" style="left:146px;top:8px">10</span>
+<span class="pn" style="left:146px;top:50px">9</span>
+<span class="pn" style="left:180px;top:8px">12</span>
+<span class="pn" style="left:180px;top:50px">11</span>
+<span class="pn" style="left:214px;top:8px">14</span>
+<span class="pn" style="left:214px;top:50px">13</span>
+<span class="pn" style="left:248px;top:8px">16</span>
+<span class="pn" style="left:248px;top:50px">15</span>
+<span class="pn" style="left:282px;top:8px">18</span>
+<span class="pn" style="left:282px;top:50px">17</span>
+<span class="pn" style="left:316px;top:8px">20</span>
+<span class="pn" style="left:316px;top:50px">19</span>
+<span class="pn" style="left:350px;top:8px">22</span>
+<span class="pn" style="left:350px;top:50px">21</span>
+<span class="pn" style="left:384px;top:8px">24</span>
+<span class="pn" style="left:384px;top:50px">23</span>
+<span class="pn" style="left:418px;top:8px">26</span>
+<span class="pn" style="left:418px;top:50px;background:#3a3f48;color:#fff;border-color:#1f2a44">25</span>
+<span class="pn" style="left:452px;top:8px">28</span>
+<span class="pn" style="left:452px;top:50px">27</span>
+<span class="pn" style="left:486px;top:8px">30</span>
+<span class="pn" style="left:486px;top:50px;background:#F5C518;color:#1f2a44;border-color:#1f2a44">29</span>
+<span class="pn" style="left:520px;top:8px">32</span>
+<span class="pn" style="left:520px;top:50px;background:#ffffff;color:#1f2a44;border-color:#1f2a44">31</span>
+<span class="pn" style="left:554px;top:8px">34</span>
+<span class="pn" style="left:554px;top:50px;background:#F4A6C0;color:#1f2a44;border-color:#1f2a44">33</span>
+<span class="pn" style="left:588px;top:8px">36</span>
+<span class="pn" style="left:588px;top:50px;background:#2b2f36;color:#fff;border-color:#1f2a44;box-shadow:inset 0 0 0 3px #3E7BE6">35</span>
+<span class="pn" style="left:622px;top:8px">38</span>
+<span class="pn" style="left:622px;top:50px;background:#D7261E;color:#fff;border-color:#1f2a44">37</span>
+<span class="pn" style="left:656px;top:8px">40</span>
+<span class="pn" style="left:656px;top:50px">39</span>
+<div class="v gray" style="left:433px;top:82px;height:18px;border-left-width:2px"></div>
+<span class="pl" style="left:406px;top:102px;width:56px">GND</span>
+<div class="v gray" style="left:501px;top:82px;height:52px;border-left-width:2px"></div>
+<span class="pl" style="left:474px;top:136px;width:56px">B1</span>
+<div class="v gray" style="left:535px;top:82px;height:18px;border-left-width:2px"></div>
+<span class="pl" style="left:508px;top:102px;width:56px">B2</span>
+<div class="v gray" style="left:569px;top:82px;height:52px;border-left-width:2px"></div>
+<span class="pl" style="left:542px;top:136px;width:56px">B3</span>
+<div class="v gray" style="left:603px;top:82px;height:18px;border-left-width:2px"></div>
+<span class="pl" style="left:576px;top:102px;width:56px">B4</span>
+<div class="v gray" style="left:637px;top:82px;height:52px;border-left-width:2px"></div>
+<span class="pl" style="left:590px;top:136px;width:96px">비상정지</span>
+    </div>
+    <p class="cite">위 줄은 짝수 핀, 아래 줄은 홀수 핀이다. 비상정지 GND는 버튼 공통 GND와 따로 둔다.</p>
+  </div>
+  <div class="col rt" style="flex:1">
+    <div class="sec">Arduino UNO R4 Minima(제어 보드) → 릴레이</div>
+    <table class="tbl tight">
+    <tr><th>보드 핀</th><th>릴레이</th><th>출력</th><th>켜지는 명령</th></tr>
+    <tr><td class="id">D7</td><td>IN1</td><td class="lr">적색등</td><td>BLOCK</td></tr>
+    <tr><td class="id">D6</td><td>IN2</td><td class="ly">황색등</td><td>WARN</td></tr>
+    <tr><td class="id">D5</td><td>IN3</td><td class="lg">녹색등</td><td>RUN, 보드가 켜질 때</td></tr>
+    <tr><td class="id">D4</td><td>IN4</td><td class="lb">부저</td><td>BLOCK</td></tr>
+    <tr><td class="id">5V·GND</td><td>VCC·GND</td><td colspan="2">릴레이 코일 전원</td></tr>
+    <tr><td class="id">USB-C</td><td colspan="3">파이 1의 USB-A: 시리얼 115200bps, 보드 전원</td></tr>
+    </table>
+    <div class="sec">XIAO ESP32-S3 Sense(글라스 보드)</div>
+    <table class="tbl tight">
+    <tr><th style="width:32%">보드 핀</th><th>연결</th></tr>
+    <tr><td class="id">D0·D1·D2</td><td>I2S 앰프 BCLK·LRC·DIN, 16mm 스피커</td></tr>
+    <tr><td class="id">GPIO 42·41</td><td>내장 PDM 마이크 CLK·DATA(16kHz)</td></tr>
+    <tr><td class="id">카메라·안테나</td><td>OV3660(보드 위), U.FL 외장 안테나</td></tr>
+    </table>
+  </div>
+</div>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S40" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">프로그램 목록 ① 인식</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S40"] .tbl { font-size: 21px; }
+[data-id="S40"] .tbl td { padding-top: 17px; padding-bottom: 17px; vertical-align: middle; }   /* 표 아래 빈 띠 메움 · 재검토 2026-10-20 */
+[data-id="S40"] .tbl td.st { background: #EAF0FB; color: var(--navy); font-weight: 800; text-align: center; border-right: 1px solid var(--line); }
+[data-id="S40"] .tbl td.st span { display: block; font-size: 18px; font-weight: 600; color: var(--muted); }
+[data-id="S40"] .tbl td.k { font-family: var(--mono); font-size: 20px; }
+[data-id="S40"] .tbl td.wg { background: #FEF5EC; } [data-id="S40"] .tbl td.wp { background: #F3F5F9; } [data-id="S40"] .tbl td.wn { background: #EFF7F2; }
+[data-id="S40"] .tbl tr.gs td { border-top: 2px solid var(--main); }
+</style>
+<p class="ask">인식은 파일 여덟 개가 단계별로 나눠 맡는다</p>
+<p class="ask-sub">파이썬 파일은 모두 파이 1에서 돌고, 모델 계산만 AI 가속 칩이 맡는다.</p>
+<table class="tbl">
+<tr><th style="width:15%">단계</th><th style="width:21%">파일</th><th>하는 일</th><th style="width:17%">실행 위치</th></tr>
+<tr><td class="st" rowspan="2">① 받기</td><td class="k">glass_voice.ino</td><td>스마트 글라스 카메라 영상과 마이크 소리를 무선으로 보내고, 받은 안내 소리를 스피커로 낸다</td><td class="wg">스마트 글라스</td></tr>
+<tr><td class="k">camera_thread.py</td><td>영상 처리의 줄기로, 한 장마다 받기, 보정, 버튼 검출과 추적, 손과 공구 검출, 구역 판정을 차례로 부른다</td><td class="wp">파이 1</td></tr>
+<tr class="gs"><td class="st">② 바로 세우기</td><td class="k">frame_orient.py</td><td>옆으로 달린 카메라 영상을 상하 반전, 왜곡 보정, 회전으로 한 번에 바로 세운다</td><td class="wp">파이 1</td></tr>
+<tr class="gs"><td class="st" rowspan="2">③ 칩 나눠 쓰기<span>AI 가속 칩</span></td><td class="k">hailo_device.py</td><td>AI 가속 칩 하나를 네 모델(버튼, 공구, 손바닥, 손 관절)이 번갈아 쓰게 나눈다</td><td class="wp">파이 1</td></tr>
+<tr><td class="k">hailo_infer.py</td><td>칩이 계산하는 동안 화면과 영상 받기가 멈추지 않게 하는 실행 방식</td><td class="wp">파이 1</td></tr>
+<tr class="gs"><td class="st" rowspan="3">④ 검출</td><td class="k">detector.py</td><td>버튼 5종(B1~B4, 비상정지)을 찾는다</td><td class="wn">파이 1, AI 가속 칩 사용</td></tr>
+<tr><td class="k">hand_tracker.py</td><td>손 21점을 찾고 판정에 쓸 검지 끝 좌표를 낸다</td><td class="wn">파이 1, AI 가속 칩 사용</td></tr>
+<tr><td class="k">tool_gate.py</td><td>공구 3종을 공구가 필요한 구간에서만 1초에 한 번 찾는다</td><td class="wn">파이 1, AI 가속 칩 사용</td></tr>
+</table>
+</div>
+<span class="page-num cite"></span>
+</section>
+</div>
+<script src="../../도구/발표덱/틀/동작.js"></script>
+</body></html>

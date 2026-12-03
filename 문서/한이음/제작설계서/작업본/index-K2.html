@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제작설계서</title>
+<link rel="stylesheet" href="../틀/제작설계서.css">
+<style>.slide-title::before{content:"| "}</style>
+</head><body>
+<div class="stage">
+<section class="slide" data-id="S10" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">시스템 구성도 ① 전체 구성</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>[data-id="S10"] .terms { gap: 6px 22px; padding: 10px 16px; flex-wrap: nowrap; white-space: nowrap; }</style>
+<p class="ask">보고, 비교하고, 알리고 막는 세 단계로 작업자의 조작 순서를 지킨다</p>
+<div class="photo grow"><img src="../그림/재사용/그림1_전체시스템.jpg" alt="전체 시스템 구성"></div>
+<div class="terms"><span><b>1인칭 영상</b>작업자 눈높이에서 스마트 글라스가 찍은 영상</span><span><b>손끝</b>버튼과 맞대어 보는 기준점인 검지 끝</span><span><b>순서 위반</b>지금 단계가 아닌 버튼으로 가는 것(단계 누락, 순서 뒤바뀜)</span></div>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S11" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">시스템 구성도 ② 소프트웨어 구성</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S11"] .side { width: 400px; flex: none; display: flex; flex-direction: column; gap: 14px; }
+[data-id="S11"] .side .box { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 14px 18px; }
+[data-id="S11"] .side .box h4 { font-size: 26px; margin-bottom: 8px; }
+[data-id="S11"] .side .box p { font-size: 20px; }
+</style>
+<p class="ask">파이 1이 화면, 판정, 인식, 음성을 맡고 생성형 AI 답변만 파이 2로 나눈다</p>
+<div class="row grow">
+  <div class="photo" style="flex:1"><img src="../그림/재사용/그림4_소프트웨어구성.jpg" alt="소프트웨어 구성"></div>
+  <div class="side">
+    <div class="box" style="background:#EAF0FB"><h4>인식과 판정을 나눈다</h4><p>AI는 위치만 내고, 순서는 판정 규칙이 정한다.</p></div>
+    <div class="box soft"><h4>판정 규칙은 홀로 시험한다</h4><p>장치 없이도 같은 규칙을 시험할 수 있다.</p></div>
+    <div class="box soft"><h4>음성비서는 따로 돈다</h4><p>음성비서가 멈춰도 판정과 화면은 멈추지 않는다.</p></div>
+  </div>
+</div>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S12" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">서비스 흐름도</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<p class="ask">손이 다가가는 길(영상)과 버튼이 눌리는 길(신호선)을 따로 받아 판정에서 합친다</p>
+<p class="ask-sub">머뭇거리는 손은 누르기 전에 경고로 멈추게 하고, 경고를 보고 멈출 틈 없이 곧장 누른 입력은 차단으로 막는다</p>
+<div class="photo grow"><img src="../그림/재사용/그림2_흐름도.jpg" alt="서비스 흐름도"></div>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S13" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">하드웨어 / 센서 구성도</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S13"] .shot .pin { background: var(--main); }
+</style>
+<p class="ask">스마트 글라스와 버튼이 입력을, 파이 1·공유기·파이 2가 연산과 통신을, 제어 보드·램프·화면이 출력과 제어를 맡는다</p>
+<div class="shot" style="width:1186px;height:698px;margin:0 auto">
+  <img src="../그림/재사용/그림3_하드웨어구성.jpg" alt="하드웨어 구성">
+  <span class="pin" style="left:343px;top:182px">1</span>
+  <span class="pin" style="left:431px;top:381px">1</span>
+  <span class="pin" style="left:255px;top:391px">2</span>
+  <span class="pin" style="left:718px;top:92px">3</span>
+  <span class="pin" style="left:945px;top:193px">4</span>
+  <span class="pin" style="left:546px;top:483px">5</span>
+</div>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S14" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">데이터 흐름 · 통신 정의</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S14"] .tbl td.no { text-align: center; padding-left: 4px; padding-right: 4px; color: var(--main); font-weight: 800; font-size: 24px; }
+[data-id="S14"] .tbl td.no.dash { color: var(--muted); }
+[data-id="S14"] .tbl td:nth-child(4) { color: var(--muted); }
+[data-id="S14"] .tbl tr td.to { background: #EAF0FB; }
+[data-id="S14"] .tbl td { padding: 11px 12px; }
+</style>
+<p class="ask">착용하는 스마트 글라스만 무선으로 잇고, 버튼과 제어 보드, 파이 2는 선으로 잇는다</p>
+<div class="terms"><span><b>TCP</b>보낸 순서대로 빠짐없이 전하는 통신 방식</span><span><b>ACK</b>명령을 받았다는 응답</span><span><b>NC</b>평소 붙어 있다가 누르면 끊기는 접점</span><span><b>릴레이</b>작은 신호로 큰 전원을 여닫는 스위치</span></div>
+<table class="tbl">
+<tr><th style="width:5%"></th><th style="width:19%">구간</th><th style="width:24%">오가는 것</th><th style="width:19%">방식</th><th class="to">왜 이렇게</th></tr>
+<tr><td class="no">1</td><td class="k">스마트 글라스 → 파이 1</td><td>영상 한 장씩(JPEG)</td><td>Wi-Fi TCP, 공유기 경유</td><td class="to">밀린 장은 버리고 최신 한 장만 처리해 지연이 쌓이지 않는다</td></tr>
+<tr><td class="no">1</td><td class="k">스마트 글라스 ↔ 파이 1</td><td>마이크 소리 / 안내 음성과 명령</td><td>Wi-Fi TCP, 공유기 경유</td><td class="to">글라스 보드 하나가 영상과 소리를 함께 맡는다</td></tr>
+<tr><td class="no">2</td><td class="k">버튼 → 파이 1</td><td>버튼 4개와 비상정지 눌림</td><td>GPIO 직결</td><td class="to">비상정지는 NC 접점이라 선이 빠져도 눌림으로 본다</td></tr>
+<tr><td class="no">3</td><td class="k">파이 1 ↔ 제어 보드</td><td>RUN·WARN·BLOCK(정상·경고·차단) 한 줄 명령 / 응답(ACK)</td><td>USB 시리얼</td><td class="to">차단 명령이 닿았는지 응답으로 확인한다</td></tr>
+<tr><td class="no">4</td><td class="k">제어 보드 → 램프</td><td>적색·황색·녹색등과 부저 켜기·끄기</td><td>릴레이</td><td class="to">12V 램프 전원은 릴레이가 여닫는다</td></tr>
+<tr><td class="no">5</td><td class="k">파이 1 ↔ 파이 2</td><td>질문과 사실 카드(지금 상태를 적은 글) / 답 문장</td><td>유선 LAN, HTTP</td><td class="to">생성형 AI만 파이 2에서 돈다</td></tr>
+<tr><td class="no dash">—</td><td class="k">파이 1 안</td><td>화면 프로그램의 지금 단계, 상태, 필요 공구</td><td>상태 파일 공유</td><td class="to">음성비서가 상태 질문에 바로 답하는 근거가 된다</td></tr>
+</table>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S15" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">UI/UX 정의서</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S15"] .two { display: grid; grid-template-columns: 540px 1fr; gap: 18px; }
+[data-id="S15"] .two > .col { gap: 12px; }
+[data-id="S15"] .cband { grid-template-columns: 150px 1fr; flex: 1; }
+[data-id="S15"] .cband > .k { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; font-size: 26px; }
+[data-id="S15"] .cband > .k span { font-size: 18px; font-weight: 600; color: #F1F4FA; line-height: 1.3; }
+[data-id="S15"] .cband > .v { display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+[data-id="S15"] .cband > .v .el { font-size: 18px; color: var(--muted); }
+[data-id="S15"] .tbl td { padding: 25px 12px; vertical-align: middle; }
+[data-id="S15"] .tbl td.k { white-space: nowrap; border-bottom-color: #fff; }
+</style>
+<p class="ask">작업자가 시스템이 무엇을 보고 어떻게 판단했는지 바로 알아야 경고를 따른다</p>
+<div class="two grow">
+  <div class="col">
+    <div class="sec">정보 세 층</div>
+    <div class="cband"><div class="k" style="background:var(--main)">지각<span>무엇이 보이는가</span></div><div class="v"><p>작업자 시점 영상 위에 버튼, 공구 인식 상자와 손 관절을 그대로 겹쳐 보여 준다.</p><p class="el">화면 요소: 인식 상자, 손 관절</p></div></div>
+    <div class="cband"><div class="k" style="background:var(--orange-ink)">이해<span>지금 옳은가</span></div><div class="v"><p>단계 카드의 표시와 색, 영상 가장자리 테두리 색으로 지금 상태를 알린다.</p><p class="el">화면 요소: 단계 카드, 가장자리 테두리</p></div></div>
+    <div class="cband"><div class="k" style="background:var(--green-ink)">예측<span>다음에 무엇을 하는가</span></div><div class="v"><p>지금 눌러야 할 버튼, 남은 대기 시간, 손에 쥐어야 할 공구를 글로 알린다.</p><p class="el">화면 요소: 단계 목록, 대기·공구 상자</p></div></div>
+  </div>
+  <div class="col">
+    <div class="sec">화면 상태와 색</div>
+    <table class="tbl">
+    <tr><th style="width:24%">상태</th><th style="width:44%">화면</th><th>색·소리</th></tr>
+    <tr><td class="k" style="background:#E6E8EC">대기</td><td>가운데 「작업 시작」 버튼과 연결 상태</td><td>회색 화면, 녹색등</td></tr>
+    <tr><td class="k" style="background:#FFF1C2">작업 진행</td><td>단계 카드, 대기·공구 상자, 인식 상자, 상태 막대</td><td>지금 노랑, 끝 초록, 남은 단계 회색</td></tr>
+    <tr><td class="k" style="background:#FDE4CC">경고</td><td>가운데 경고 상자와 줄어드는 3초 줄, 대기 일시정지</td><td>주황 테두리, 황색등, 음성</td></tr>
+    <tr><td class="k" style="background:#F9D6D3">차단</td><td>가운데 차단 상자와 왼쪽 아래 「차단 해제」 버튼</td><td>빨강 테두리, 적색등, 부저, 음성</td></tr>
+    <tr><td class="k" style="background:#D3EBDC">결과</td><td>판정 띠, 숫자 칸 4개, 누른 순서, 단계별 소요 시간</td><td>완주 초록, 위반 빨강</td></tr>
+    </table>
+  </div>
+</div>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S16" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">UI 구성도</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S16"] .legend { gap: 10px; }
+[data-id="S16"] .legend li { flex: 1; gap: 12px; align-items: center; background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+[data-id="S16"] .legend li b { display: block; font-size: 24px; line-height: 1.3; color: var(--navy); margin-bottom: 2px; }
+[data-id="S16"] .legend li .d { display: block; font-size: 19px; line-height: 1.38; color: #3c4048; }
+[data-id="S16"] .col .box { font-size: 19px; }
+</style>
+<p class="ask">영상은 화면 가운데를 채우고, 안내 요소는 네 모서리에 둬 손과 버튼을 가리지 않는다</p>
+<div class="row grow">
+  <div class="col" style="width:960px;flex:none;justify-content:center">
+    <div class="shot" style="width:960px;height:640px">
+      <img src="../../개발보고서/그림/화면/s06_작업중.jpg" alt="작업 진행 화면">
+      <span class="callout" style="left:70px;top:17px;width:229px;height:164px"></span>
+      <span class="pin" style="left:304px;top:14px">1</span>
+      <span class="callout" style="left:625px;top:17px;width:229px;height:83px"></span>
+      <span class="pin" style="left:586px;top:14px">2</span>
+      <span class="callout" style="left:859px;top:13px;width:35px;height:33px"></span>
+      <span class="pin" style="left:859px;top:52px">3</span>
+      <span class="callout" style="left:420px;top:542px;width:64px;height:70px"></span>
+      <span class="pin" style="left:490px;top:546px">4</span>
+      <span class="callout" style="left:66px;top:598px;width:35px;height:30px"></span>
+      <span class="pin" style="left:108px;top:596px">5</span>
+      <span class="callout" style="left:698px;top:598px;width:196px;height:30px"></span>
+      <span class="pin" style="left:658px;top:596px">6</span>
+    </div>
+  </div>
+  <ul class="legend" style="flex:1">
+      <li><span class="pin">1</span><span><b>단계 카드</b><span class="d">상태 이름, 「4단계 중 N단계」, 단계 목록</span></span></li>
+      <li><span class="pin">2</span><span><b>대기·공구 상자</b><span class="d">버튼을 누른 뒤 이어지는 작업 이름, 남은 대기 시간, 쥐어야 할 공구</span></span></li>
+      <li><span class="pin">3</span><span><b>메뉴</b><span class="d">점검, 로그, 설정, 작업 초기화</span></span></li>
+      <li><span class="pin">4</span><span><b>인식 상자</b><span class="d">버튼마다 모서리 꺾쇠와 단계별 색</span></span></li>
+      <li><span class="pin">5</span><span><b>알림</b><span class="d">쌓인 알림 수, 누르면 기록 보기</span></span></li>
+      <li><span class="pin">6</span><span><b>상태 막대</b><span class="d">카메라, 인터락, 버튼 연결. 화면의 「인터락」은 제어 보드 연결을 뜻한다.</span></span></li>
+  </ul>
+</div>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S17" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">메뉴 구성도</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S17"] .top3 .box { flex: 1; padding: 10px 16px; }
+[data-id="S17"] .top3 .box h4 { margin-bottom: 2px; }
+[data-id="S17"] .dg .n { font-size: 19px; }
+[data-id="S17"] .dg .n.br { font-size: 21px; font-weight: 700; color: var(--navy); }
+[data-id="S17"] .dg .root { flex-direction: column; gap: 6px; font-size: 22px; font-weight: 700; }
+[data-id="S17"] .dg .root small { font-size: 18px; font-weight: 500; color: #DDE3EF; }
+[data-id="S17"] .hb { display: flex; flex-direction: column; gap: 5px; }
+[data-id="S17"] .hb i { display: block; width: 30px; height: 4px; border-radius: 2px; background: #fff; }
+[data-id="S17"] .dg .t.q { color: var(--muted); font-size: 18px; }
+</style>
+<p class="ask">작업 중에 쓰는 조작은 화면 위에 두고 가끔 쓰는 기능만 메뉴 네 개로 모았다</p>
+<div class="sec">화면 위 조작</div>
+<div class="row top3">
+  <div class="box"><h4>작업 시작</h4><p>대기 화면 가운데. 누르면 1단계 감시를 시작한다.</p></div>
+  <div class="box red"><h4>차단 해제</h4><p>차단 때만 왼쪽 아래에 뜬다.</p></div>
+  <div class="box"><h4>알림</h4><p>왼쪽 아래. 알려야 할 것만 골라 띄운다.</p></div>
+</div>
+<div class="sec">메뉴 네 개</div>
+<div class="dg" style="width:1312px;height:510px">
+  <div class="n navy root" style="left:0;top:205px;width:190px;height:100px"><span class="hb"><i></i><i></i><i></i></span><span>메뉴 <small>오른쪽 위</small></span></div>
+  <span class="h" style="left:190px;top:254px;width:30px"></span>
+  <span class="v" style="left:219px;top:32px;height:446px"></span>
+
+  <span class="h" style="left:220px;top:31px;width:30px"></span><span class="ar" style="left:250px;top:23px"></span>
+  <div class="n br" style="left:264px;top:0;width:210px;height:64px">점검 (연결)</div>
+  <span class="h gray" style="left:474px;top:31px;width:26px"></span>
+  <div class="n soft" style="left:500px;top:0;width:154px;height:64px">카메라 연결</div>
+  <div class="n soft" style="left:664px;top:0;width:154px;height:64px">검출 모델</div>
+  <div class="n soft" style="left:828px;top:0;width:154px;height:64px">손 검출 모델</div>
+  <div class="n soft" style="left:992px;top:0;width:154px;height:64px">인터락 연결</div>
+  <div class="n soft" style="left:1156px;top:0;width:154px;height:64px">GPIO 입력</div>
+  <div class="t q" style="left:502px;top:72px">항목마다 정상, 이상과 그 사유를 보인다</div>
+
+  <span class="h" style="left:220px;top:175px;width:30px"></span><span class="ar" style="left:250px;top:167px"></span>
+  <div class="n br" style="left:264px;top:144px;width:210px;height:64px">로그</div>
+  <span class="h gray" style="left:474px;top:175px;width:26px"></span>
+  <div class="n soft" style="left:500px;top:144px;width:620px;height:64px">시스템이 남긴 모든 기록을 시간순으로 담는다</div>
+
+  <span class="h" style="left:220px;top:269px;width:30px"></span><span class="ar" style="left:250px;top:261px"></span>
+  <div class="n br" style="left:264px;top:238px;width:210px;height:64px">설정</div>
+  <span class="h gray" style="left:474px;top:269px;width:26px"></span>
+  <div class="n soft" style="left:500px;top:238px;width:280px;height:64px">지정 공구(작업 중에는 변경 불가)</div>
+  <div class="n soft" style="left:790px;top:238px;width:280px;height:64px">화면 테마: 다크(기본), 화이트</div>
+  <div class="n soft" style="left:1080px;top:238px;width:230px;height:64px"><span>참여자용 시연 안내 켬/끔</span></div>
+  <div class="n soft" style="left:500px;top:312px;width:810px;height:64px">화면 표시 켬/끔: 공정 단계 패널 배경, 객체 인식 상자, 인식 점수 숫자, 손 인식 오버레이</div>
+  <div class="t q" style="left:502px;top:384px">화면 글자: 「화면 표시만 끕니다 — 순서 위반 감지 · 차단은 그대로 작동합니다」</div>
+
+  <span class="h" style="left:220px;top:477px;width:30px"></span><span class="ar" style="left:250px;top:469px"></span>
+  <div class="n br orange" style="left:264px;top:446px;width:210px;height:64px">작업 초기화</div>
+  <span class="h gray" style="left:474px;top:477px;width:26px"></span>
+  <div class="n soft" style="left:500px;top:446px;width:440px;height:64px">확인 상자를 거쳐 「작업 시작」 전으로 되돌린다</div>
+  <div class="n soft" style="left:950px;top:446px;width:360px;height:64px">비상정지가 복귀하지 않으면 거부한다</div>
+</div>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S18" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">화면 설계서 ① 대기 · 연결 상태</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S18"] .wire .pane { font-size: 16px; }
+[data-id="S18"] .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #7dffa8; margin-right: 6px; vertical-align: 0; }
+[data-id="S18"] .wire .rowl { color: #e8ecf1; line-height: 1.6; }
+[data-id="S18"] .cta { display: flex; align-items: center; gap: 14px; }
+[data-id="S18"] .tile { width: 56px; height: 56px; border-radius: 8px; background: #ffd75c; display: flex; align-items: center; justify-content: center; flex: none; }
+[data-id="S18"] .tri { width: 0; height: 0; border-top: 13px solid transparent; border-bottom: 13px solid transparent; border-left: 20px solid #14171c; margin-left: 4px; }
+[data-id="S18"] .hb { display: flex; flex-direction: column; gap: 4px; }
+[data-id="S18"] .hb i { display: block; width: 20px; height: 3px; border-radius: 2px; background: #e8ecf1; }
+[data-id="S18"] .bar span + span { border-left: 1px solid rgba(255,255,255,0.3); margin-left: 8px; padding-left: 8px; }
+[data-id="S18"] .lst { flex: 1; align-self: flex-start; display: flex; flex-direction: column; }
+[data-id="S18"] .lst .lh, [data-id="S18"] .lst .it { display: grid; grid-template-columns: 44% 1fr; align-items: center; font-size: 22px; line-height: 1.38; }
+[data-id="S18"] .lst .lh { background: var(--main); color: #fff; font-weight: 700; padding: 10px 12px; }
+[data-id="S18"] .lst .it { padding: 24px 10px; border-bottom: 1px solid var(--line); }
+[data-id="S18"] .lst .it:nth-child(odd) { background: #FAFBFD; }
+[data-id="S18"] .lst .nm { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--navy); font-size: 25px; }
+[data-id="S18"] .lst .it > span:last-child { font-size: 20px; }
+[data-id="S18"] .lst .pin { position: static; width: 30px; height: 30px; font-size: 18px; flex: none; }
+</style>
+<p class="ask">작업 전에 장치 연결 상태를 점 색으로 보여 주고, 「작업 시작」 버튼 하나로 감시에 들어간다</p>
+<div class="row">
+  <figure class="wire" style="width:900px;height:600px">
+    <div class="vid"></div>
+    <div class="pane" style="left:62px;top:18px;width:236px"><b class="g"><span class="dot"></span>대기 중</b><br><span class="s">공정 단계 · 4단계 중 1단계</span><div class="rowl">1단계 공정 정지<br>2단계 냉각<br>3단계 가스 퍼지<br>4단계 챔버 벤트</div></div>
+    <div class="pane cta" style="left:312px;top:255px;width:276px;padding:14px 16px;border-color:#ffd75c"><span class="tile"><span class="tri"></span></span><span><span class="y">START</span><br><b style="font-size:26px">작업 시작</b></span></div>
+    <div class="pane" style="left:794px;top:18px;width:44px;height:40px;padding:0;display:flex;align-items:center;justify-content:center"><span class="hb"><i></i><i></i><i></i></span></div>
+    <div class="pane bar" style="right:62px;bottom:16px;padding:5px 12px"><span>카메라 <span class="dot"></span></span><span>인터락 <span class="dot"></span></span><span>버튼 <span class="dot"></span></span></div>
+    <span class="pin" style="left:302px;top:14px">1</span>
+    <span class="pin" style="left:594px;top:243px">2</span>
+    <span class="pin" style="left:560px;top:547px">3</span>
+    <span class="pin" style="left:752px;top:21px">4</span>
+  </figure>
+  <div class="lst">
+    <div class="lh"><span>요소</span><span>내용</span></div>
+    <div class="it"><span class="nm"><span class="pin">1</span>단계 카드</span><span>「대기 중」과 함께 할 일 4단계를 미리 보인다</span></div>
+    <div class="it"><span class="nm"><span class="pin">2</span>작업 시작</span><span>누르면 대기에서 1단계 감시로 넘어간다</span></div>
+    <div class="it"><span class="nm"><span class="pin">3</span>상태 막대</span><span>카메라, 제어 보드, 버튼 연결을 점 색으로 보인다</span></div>
+    <div class="it"><span class="nm"><span class="pin">4</span>메뉴</span><span>점검 결과에서 항목마다 이상과 그 사유를 확인한다</span></div>
+  </div>
+</div>
+<ul class="notes">
+  <li>제어 보드가 연결되지 않아도 프로그램은 멈추지 않고, 차단 때 「화면에서만 차단 중」을 함께 띄운다.</li>
+  <li>켤 때 비상정지가 이미 눌려 있으면 바로 차단하고 「EMO 신호 없음」을 띄운다.</li>
+</ul>
+<p class="cite">화면 구성(시연 프로그램 화면 글자 기준)</p>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S19" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">화면 설계서 ② 작업 진행</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S19"] .shot .pin { left: 8px; top: 8px; }
+[data-id="S19"] .loc .pin { width: 28px; height: 28px; font-size: 18px; }
+[data-id="S19"] .fl { display: flex; flex-direction: column; gap: 10px; }
+[data-id="S19"] .rc { justify-content: space-between; }
+[data-id="S19"] .fl .lab { font-size: 23px; font-weight: 700; color: var(--navy); }
+[data-id="S19"] .fl .flow > .box { display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px 10px; min-height: 86px; font-size: 20px; background: var(--soft); border-color: var(--line); }
+[data-id="S19"] .fl .flow > .box.end { background: #EFF7F2; border-color: var(--green); }
+[data-id="S19"] .fl .side { font-size: 20px; border-left: 4px solid var(--orange); background: #FEF5EC; padding: 10px 14px; border-radius: 0 8px 8px 0; }
+</style>
+<p class="ask">단계 카드는 순서를, 대기·공구 상자는 지금 단계를 끝내는 조건을 알려 준다</p>
+<div class="row grow" style="gap:22px">
+  <div class="col" style="width:600px;flex:none">
+    <div class="shot" style="width:600px;height:433px"><img src="../그림/화면/s06_단계카드.jpg" alt="단계 카드"><span class="pin">1</span></div>
+    <p class="cap">단계 카드: 1단계 끝(초록), 2단계 지금(노랑)</p>
+    <div class="row" style="align-items:center;gap:16px;margin-top:auto">
+      <div class="shot loc" style="width:330px;height:220px">
+        <img src="../../개발보고서/그림/화면/s06_작업중.jpg" alt="작업 화면 전체">
+        <span class="callout" style="left:22px;top:4px;width:82px;height:60px;border-width:3px"></span>
+        <span class="callout" style="left:213px;top:4px;width:82px;height:33px;border-width:3px"></span>
+        <span class="pin" style="left:108px;top:4px">1</span>
+        <span class="pin" style="left:181px;top:4px">2</span>
+      </div>
+      <p class="cap" style="text-align:left;flex:1">두 조각은 작업 화면의 왼쪽 위와 오른쪽 위다</p>
+    </div>
+  </div>
+  <div class="col rc" style="flex:1">
+    <div class="col" style="gap:4px"><div class="shot" style="width:690px;height:274px"><img src="../그림/화면/s06_대기상자.jpg" alt="대기 공구 상자"><span class="pin">2</span></div>
+    <p class="cap">대기·공구 상자: 「전극 온도 하강 4 / 5초」, 「렌치를 손에 쥐어 주세요」</p></div>
+    <div class="fl">
+      <div class="lab">대기 칸</div>
+      <div class="flow"><div class="box">작업 이름과 「N / 5초」</div><div class="arrow">→</div><div class="box end">「완료」</div></div>
+    </div>
+    <div class="fl">
+      <div class="lab">공구 칸</div>
+      <div class="flow"><div class="box">「렌치를 손에 쥐어 주세요」</div><div class="arrow">→</div><div class="box">「확인 중 N/3」</div><div class="arrow">→</div><div class="box end">「렌치를 쥐었습니다」</div></div>
+      <div class="side">다른 공구를 쥐면 「다른 공구를 쥐고 있습니다」를 보인다</div>
+    </div>
+  </div>
+</div>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S20" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">화면 설계서 ③ 경고</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S20"] .side { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+[data-id="S20"] .side .box { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 14px 18px; }
+[data-id="S20"] .side .box p { font-size: 20px; }
+[data-id="S20"] .lamp { flex-direction: column; }
+[data-id="S20"] .lg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+[data-id="S20"] .lg > div { display: flex; gap: 10px; align-items: flex-start; font-size: 20px; line-height: 1.4; }
+[data-id="S20"] .lg .pin { position: static; width: 30px; height: 30px; font-size: 18px; flex: none; }
+</style>
+<p class="ask">경고는 누르기 전에 무엇이 틀렸고 무엇을 누를지 알리고, 3초가 지나고 손이 떠나 있으면 저절로 닫힌다</p>
+<div class="row">
+  <div class="shot" style="width:960px;height:640px">
+    <img src="../../개발보고서/그림/화면/s07_경고.jpg" alt="경고 화면">
+    <span class="pin" style="left:37px;top:300px">1</span>
+    <span class="callout" style="left:78px;top:88px;width:214px;height:34px"></span>
+    <span class="pin" style="left:298px;top:88px">2</span>
+    <span class="callout" style="left:621px;top:13px;width:237px;height:35px"></span>
+    <span class="pin" style="left:581px;top:14px">3</span>
+    <span class="pin" style="left:706px;top:242px">4</span>
+  </div>
+  <div class="side">
+    <div class="box soft"><h4>화면 밖에서 함께</h4><p><span class="lamp"><i></i><i class="y"></i><i></i></span>타워램프에 황색등이 켜진다.</p><p>스마트 글라스 음성: 「순서가 다르니 손을 떼고 B2 버튼을 누르세요」</p></div>
+    <div class="box orange"><h4>바로 닫히는 경우</h4><p>정답 버튼을 누르면 경고가 바로 닫힌다.</p><p>경고 상자에는 해제 버튼이 없다.</p></div>
+  </div>
+</div>
+<div class="lg">
+  <div><span class="pin">1</span><span>영상 가장자리 테두리가 주황으로 바뀐다</span></div>
+  <div><span class="pin">2</span><span>단계 카드의 지금 단계에 경고 표시가 붙는다</span></div>
+  <div><span class="pin">3</span><span>대기 시간이 멈추고 「일시정지」로 바뀐다</span></div>
+  <div><span class="pin">4</span><span>가운데 상자가 틀린 이유와 지금 차례를 알린다</span></div>
+</div>
+</div>
+<span class="page-num cite"></span>
+</section>
+</div>
+<script src="../../도구/발표덱/틀/동작.js"></script>
+</body></html>

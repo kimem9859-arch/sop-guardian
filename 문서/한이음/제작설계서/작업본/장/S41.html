@@ -1,0 +1,53 @@
+<!--
+제목: 프로그램 목록 ② 판정 · 제어
+구분: 본문
+산출물: 프로그램 목록(○)
+질문: 판정은 어느 파일이 하고, 무엇을 받아 무엇을 내보내나
+출처: [초안재료 프로그램-소스 §1 ② — 기준 Rpi5 83c6fe2]
+1차: 36
+-->
+<style>
+[data-id="S41"] .dg .box { position: absolute; display: flex; flex-direction: column; justify-content: center; padding: 12px 18px; }
+[data-id="S41"] .dg .box h4 { font-size: 24px; }
+[data-id="S41"] .dg .box p { font-size: 20px; line-height: 1.42; }
+[data-id="S41"] .dg .box.navy { align-items: center; text-align: center; }
+[data-id="S41"] .dg .box.navy h4 { font-size: 28px; margin-bottom: 8px; }
+[data-id="S41"] .dg .box.navy p { color: #fff; }
+[data-id="S41"] .dg .sec { position: absolute; top: 0; }
+[data-id="S41"] .dg .t { color: var(--muted); font-size: 18px; }
+</style>
+<p class="ask">순서 판정기(fsm.py)를 가운데 두고, 들어오는 신호와 나가는 명령을 파일마다 나눴다</p>
+<div class="dg" style="width:1312px;height:744px">
+  <div class="sec" style="left:0">들어오는 것</div>
+  <div class="sec" style="left:900px">나가는 것</div>
+
+  <div class="box" style="left:0;top:56px;width:430px;height:150px"><h4>recipe.json·recipe.py</h4><p>절차서를 읽고 잘못 쓴 곳이 있으면<br>시작을 거부한다</p></div>
+  <div class="box" style="left:0;top:230px;width:430px;height:150px"><h4>roi_zones.py</h4><p>손끝이 어느 버튼의 상자 안인지, 테두리 링인지 가른다</p></div>
+  <div class="box" style="left:0;top:404px;width:430px;height:150px"><h4>gpio_input.py</h4><p>버튼 4개와 비상정지의 눌림 신호를 받는다</p></div>
+  <div class="box" style="left:0;top:578px;width:430px;height:150px"><h4>sub_task.py·tool_state.py</h4><p>대기 시간과 공구 조건이 모두 차는 순간 단계 완료를 넘긴다</p></div>
+
+  <div class="h" style="left:430px;top:130px;width:50px"></div>
+  <div class="h" style="left:430px;top:304px;width:50px"></div>
+  <div class="h" style="left:430px;top:478px;width:50px"></div>
+  <div class="h" style="left:430px;top:652px;width:50px"></div>
+  <div class="v" style="left:479px;top:130px;height:525px"></div>
+  <div class="h" style="left:480px;top:391px;width:46px"></div>
+  <div class="ar" style="left:526px;top:383px"></div>
+
+  <div class="box navy" style="left:540px;top:297px;width:280px;height:190px"><h4>fsm.py</h4><p>6상태 순서 판정기<br>화면과 장치 없이 계산만 한다</p></div>
+
+  <div class="h" style="left:820px;top:391px;width:66px"></div>
+  <div class="ar" style="left:886px;top:383px"></div>
+
+  <div class="box soft" style="left:900px;top:56px;width:412px;height:150px"><h4>serial_ports.py</h4><p>꽂는 순서에 따라 바뀌는 포트 번호 대신 장치 정보로 제어 보드를 찾는다</p></div>
+  <div class="v gray dash" style="left:1105px;top:206px;height:111px"></div>
+  <div class="t" style="left:1120px;top:248px">포트 찾기</div>
+
+  <div class="box" style="left:900px;top:317px;width:412px;height:150px"><h4>interlock.py</h4><p>판정 결과를 RUN·WARN·BLOCK 한 줄 명령으로 보내고 응답을 확인한다</p></div>
+
+  <div class="v" style="left:1105px;top:467px;height:97px"></div>
+  <div class="ad" style="left:1098px;top:564px"></div>
+  <div class="t" style="left:1120px;top:506px">한 줄 명령, ACK</div>
+
+  <div class="box soft" style="left:900px;top:578px;width:412px;height:150px"><h4>console_interlock.ino</h4><p>제어 보드 펌웨어. 명령대로 램프와 부저<br>릴레이를 켜고 ACK를 돌려준다</p></div>
+</div>

@@ -1,0 +1,82 @@
+<!--
+제목: 알고리즘 명세서 ② 버튼 검출
+구분: 본문
+산출물: 알고리즘 명세서(○)
+질문: 손에 가려 버튼이 잠깐 안 보여도 판정이 끊기지 않게 어떻게 하나
+출처: [사실 ② 버튼 검출 — 0.50 · 0.65 · 2장 확정 · 5장 유지 · 입력 640×640 D/config.py:140-147 · D/camera_thread.py:109-144 · D/detector.py:117-150] [사실 ⑧ 실시간 처리 17.0fps] [개발보고서 Ⅱ-3 버튼 검출] 막대 높이는 설명용 예시 값(측정값 아님)
+1차: 22
+-->
+<style>
+[data-id="S26"] .dg .t { font-size: 18px; }
+[data-id="S26"] .col0 { position: absolute; top: 0; width: 96px; height: 330px; border-radius: 8px; }
+[data-id="S26"] .bar { position: absolute; width: 44px; border-radius: 6px 6px 0 0; background: var(--main); }
+[data-id="S26"] .fl { position: absolute; top: 342px; width: 96px; text-align: center; font-size: 18px; line-height: 1.3; color: var(--ink); }
+[data-id="S26"] .fl b { display: block; font-size: 20px; color: var(--navy); }
+[data-id="S26"] .hid { position: absolute; top: 262px; width: 96px; text-align: center; font-size: 18px; color: var(--muted); }
+[data-id="S26"] .brk { position: absolute; top: 410px; height: 12px; border: 3px solid var(--main); border-top: 0; border-radius: 0 0 6px 6px; }
+[data-id="S26"] .bl { position: absolute; top: 430px; text-align: center; font-size: 19px; line-height: 1.35; font-weight: 700; color: var(--navy); }
+[data-id="S26"] .ax { position: absolute; left: 0; width: 150px; text-align: right; font-size: 19px; line-height: 1; }
+[data-id="S26"] .steps { display: flex; gap: 14px; }
+[data-id="S26"] .steps div { flex: 1; display: flex; gap: 8px; font-size: 19px; line-height: 1.4; background: var(--soft); border-radius: 10px; padding: 10px 12px; }
+[data-id="S26"] .steps .num { flex: none; margin: 1px 0 0; }
+</style>
+<p class="ask">버튼 위치를 영상 한 장마다 새로 찾고, 한 번 확정한 버튼은 잠깐 가려져도 5장 동안 붙잡아 둔다</p>
+<p class="ask-sub">1인칭 영상은 고개를 돌리면 버튼 위치가 크게 바뀌어 고정 좌표를 쓸 수 없고, 누르려는 순간 손이 버튼을 가린다.</p>
+<div class="terms"><span><b>신뢰도</b>모델이 버튼이라고 판단한 확신의 정도(0~1)</span><span><b>추적</b>앞 장에서 찾은 버튼과 이번 장의 버튼을 같은 것으로 잇는 일</span></div>
+<div class="dg grow" style="width:1312px;min-height:466px">
+  <!-- 칸 바탕(상태) -->
+  <div class="col0" style="left:166px;background:#F1F3F6"></div>
+  <div class="col0" style="left:271px;background:#FEF1E2"></div>
+  <div class="col0" style="left:376px;background:#E3EBFA"></div>
+  <div class="col0" style="left:481px;background:#E3EBFA"></div>
+  <div class="col0" style="left:586px;background:#EEF2FA"></div>
+  <div class="col0" style="left:691px;background:#EEF2FA"></div>
+  <div class="col0" style="left:796px;background:#EEF2FA"></div>
+  <div class="col0" style="left:901px;background:#EEF2FA"></div>
+  <div class="col0" style="left:1006px;background:#EEF2FA"></div>
+  <div class="col0" style="left:1111px;background:#E3EBFA"></div>
+  <div class="col0" style="left:1216px;background:#F1F3F6"></div>
+  <!-- 막대(신뢰도 · 예시) -->
+  <div class="bar" style="left:297px;top:92px;height:238px;background:var(--orange)"></div>
+  <div class="bar" style="left:402px;top:66px;height:264px"></div>
+  <div class="bar" style="left:507px;top:142px;height:188px"></div>
+  <div class="bar" style="left:1137px;top:132px;height:198px"></div>
+  <span class="hid" style="left:586px">손에 가림</span>
+  <span class="hid" style="left:691px">가림</span>
+  <span class="hid" style="left:796px">가림</span>
+  <span class="hid" style="left:901px">가림</span>
+  <span class="hid" style="left:1006px">가림</span>
+  <!-- 기준선 -->
+  <div class="h red" style="left:156px;top:115px;width:1156px"></div>
+  <div class="h dash" style="left:156px;top:164px;width:1156px;border-color:var(--orange-ink)"></div>
+  <div class="h gray" style="left:156px;top:329px;width:1156px"></div>
+  <span class="ax" style="top:6px;color:var(--muted)">신뢰도</span>
+  <span class="ax" style="top:106px;color:var(--red-ink);font-weight:800">0.65</span>
+  <span class="ax" style="top:155px;color:var(--orange-ink);font-weight:800">0.50</span>
+  <span class="ax" style="top:320px;color:var(--muted)">0</span>
+  <!-- 장 번호 · 상태 -->
+  <div class="fl" style="left:166px"><b>1</b>안 보임</div>
+  <div class="fl" style="left:271px"><b>2</b>새 추적</div>
+  <div class="fl" style="left:376px"><b>3</b>확정</div>
+  <div class="fl" style="left:481px"><b>4</b>이어 감</div>
+  <div class="fl" style="left:586px"><b>5</b>놓침 1</div>
+  <div class="fl" style="left:691px"><b>6</b>놓침 2</div>
+  <div class="fl" style="left:796px"><b>7</b>놓침 3</div>
+  <div class="fl" style="left:901px"><b>8</b>놓침 4</div>
+  <div class="fl" style="left:1006px"><b>9</b>놓침 5</div>
+  <div class="fl" style="left:1111px"><b>10</b>다시 보임</div>
+  <div class="fl" style="left:1216px"><b>…</b>6장째 놓치면 해제</div>
+  <!-- 묶음 꼬리표 -->
+  <div class="brk" style="left:280px;width:183px"></div>
+  <div class="bl" style="left:236px;width:270px">확정: 0.65 이상 2장 연속</div>
+  <div class="brk" style="left:595px;width:498px"></div>
+  <div class="bl" style="left:595px;width:498px">가려도 유지: 최대 5장(약 0.3초)</div>
+  <span class="t" style="left:0;top:210px;width:150px;text-align:right;color:var(--muted)">막대 높이:<br>그 장의 신뢰도<br>(설명용 예시)</span>
+</div>
+<p class="cap" style="text-align:left;margin-top:-6px">빨간 선 0.65: 새 추적을 시작하고 확정하는 기준 · 주황 점선 0.50: 확정한 추적을 이어 가는 하한 · 한 칸은 영상 한 장, 초당 17장이면 약 0.06초</p>
+<div class="steps">
+  <div><span class="num">1</span><span>세로 768×1024 영상을 비율과 상관없이 640×640으로 맞춰 넣는다</span></div>
+  <div><span class="num">2</span><span>AI 가속 칩이 YOLOv8n 모델로 버튼 5종(B1~B4·비상정지) 상자를 낸다</span></div>
+  <div><span class="num">3</span><span>앞 장 추적과 겹치는 상자를 이어 붙인다</span></div>
+  <div><span class="num">4</span><span>같은 버튼이 여럿이면 지금 보이는 것, 최근 것, 신뢰도 높은 것 순으로 하나만 남긴다</span></div>
+</div>

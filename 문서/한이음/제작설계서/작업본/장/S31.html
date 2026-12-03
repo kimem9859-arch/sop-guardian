@@ -1,0 +1,66 @@
+<!--
+제목: 알고리즘 명세서 ⑦ 공구 확인
+구분: 본문
+산출물: 알고리즘 명세서(○)
+질문: 필요한 공구를 「손에 쥐었는지」 어떻게 확인하나
+출처: [사실 ④ 공구 검출 — 3종 · 1.0초에 한 번 · 공구 구간(B2 누름 → B3 누름) · 쥠 판정 3번 연속(약 2초) · 빈손 3번이면 내려놓음 · 다른 공구는 바로 경고 D/config.py:493-525 · D/tool_state.py:17-27, 117-148 · D/tool_gate.py:228-238] [코드 D/config.py TOOL_GRASP_MISS_ALLOWED = 1(놓침 한 번은 셈 유지)] [사실 작업자 화면 — 공구 칸 문구 D/overlay.py:478-489] [사실 Ⅱ-2 FR-1 · FR-5] [개발보고서 Ⅱ-3 공구 검출]
+1차: 27
+-->
+<style>
+[data-id="S31"] .g4 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; width: 770px; flex: none; }
+[data-id="S31"] .cell { border: 2px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+[data-id="S31"] .sc { position: relative; flex: 1; background: #F4F1EA; }
+[data-id="S31"] .tb { position: absolute; border: 3px solid var(--green); border-radius: 6px; background: rgba(46,139,87,0.10); }
+[data-id="S31"] .tb.o { border-color: var(--gray); background: rgba(119,120,123,0.10); }
+[data-id="S31"] .tb span { position: absolute; left: 6px; top: 2px; font-size: 18px; font-weight: 700; color: var(--green-ink); }
+[data-id="S31"] .tb.o span { color: var(--muted); }
+[data-id="S31"] .ft { position: absolute; width: 24px; height: 24px; border-radius: 50%; background: #C2185B; border: 3px solid #fff; box-shadow: 0 0 0 2px #C2185B; }
+[data-id="S31"] .jd { padding: 8px 12px; font-size: 19px; line-height: 1.38; background: #fff; border-top: 1px solid var(--line); }
+[data-id="S31"] .jd b { display: block; font-size: 23px; color: var(--navy); }
+[data-id="S31"] .cell.ok { border-color: var(--green); } [data-id="S31"] .cell.ok .jd b { color: var(--green-ink); }
+[data-id="S31"] .cell.ng { border-color: var(--red); } [data-id="S31"] .cell.ng .jd b { color: var(--red-ink); }
+[data-id="S31"] .num { color: #fff; }
+[data-id="S31"] .pg { display: flex; gap: 6px; }
+[data-id="S31"] .pg div { flex: 1; text-align: center; font-size: 19px; line-height: 1.4; }
+[data-id="S31"] .pg i { display: block; height: 30px; border-radius: 6px; background: var(--green); margin-bottom: 6px; }
+[data-id="S31"] .side { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+[data-id="S31"] .side .box { flex: 1; display: flex; align-items: center; }
+[data-id="S31"] .side .box p { font-size: 20px; }
+</style>
+<p class="ask">보이는 공구가 아니라 검지 끝이 그 공구 상자 안에 있는지를 세 번 연속 확인해 쥐었다고 확정한다</p>
+<div class="row grow" style="gap:24px">
+  <div class="g4">
+    <div class="cell"><div class="sc">
+      <div class="tb" style="left:36px;top:66px;width:176px;height:124px"><span>렌치</span></div>
+      <div class="tb o" style="left:236px;top:100px;width:120px;height:124px"><span>드라이버</span></div>
+      <span style="position:absolute;left:40px;top:226px;font-size:19px;color:var(--muted)">손이 화면에 없음</span></div>
+      <div class="jd"><b><span class="num" style="background:var(--muted)">1</span>손이 안 보일 때</b>판정하지 않고, 놓친 검사로 한 번만 센다</div></div>
+    <div class="cell"><div class="sc">
+      <div class="tb" style="left:36px;top:66px;width:176px;height:124px"><span>렌치</span></div>
+      <div class="tb o" style="left:236px;top:100px;width:120px;height:124px"><span>드라이버</span></div>
+      <span class="ft" style="left:170px;top:236px"></span></div>
+      <div class="jd"><b><span class="num">2</span>손이 공구에 안 닿을 때</b>공구가 화면에 있어도 쥔 것이 아니다</div></div>
+    <div class="cell ok"><div class="sc">
+      <div class="tb" style="left:36px;top:66px;width:176px;height:124px"><span>렌치</span></div>
+      <div class="tb o" style="left:236px;top:100px;width:120px;height:124px"><span>드라이버</span></div>
+      <span class="ft" style="left:110px;top:124px"></span></div>
+      <div class="jd"><b><span class="num green">3</span>검지 끝이 렌치 상자 안</b>확인 한 번, 세 번 이어지면 쥐었다고 확정한다</div></div>
+    <div class="cell ng"><div class="sc">
+      <div class="tb" style="left:36px;top:66px;width:176px;height:124px"><span>렌치</span></div>
+      <div class="tb o" style="left:236px;top:100px;width:120px;height:124px"><span>드라이버</span></div>
+      <span class="ft" style="left:282px;top:158px"></span></div>
+      <div class="jd"><b><span class="num red">4</span>다른 공구 상자 안</b>바로 「다른 공구를 쥐고 있습니다」로 경고하고 처음부터 다시 센다</div></div>
+  </div>
+  <div class="side">
+    <div class="sec">1초에 한 번 검사해 확정한다</div>
+    <div class="pg">
+      <div><i></i>검사 1<br>「확인 중 1/3」</div>
+      <div><i></i>검사 2<br>「확인 중 2/3」</div>
+      <div><i style="background:var(--green-ink)"></i>검사 3<br>「렌치를 쥐었습니다」</div>
+    </div>
+    <div class="box green"><p>약 2초 쥐고 있어야 확정된다. 확정 뒤에는 유지하고, 빈손이 세 번 이어지면 내려놓은 것으로 본다.</p></div>
+    <div class="box soft"><p><b class="main">검사 구간:</b> 공구가 필요한 냉각 단계 동안만 검사한다. B2를 누른 때부터 B3를 누를 때까지다.</p></div>
+    <div class="box"><p><b class="main">공구를 든 손:</b> 버튼 근처에 있어도 손-버튼 경고를 멈춰 공구 작업 중 헛경고를 막는다. 버튼 누름 판정은 그대로 한다.</p></div>
+  </div>
+</div>
+<p class="cite">공구 모델: 3종(드라이버, 렌치, 플라이어), AI 가속 칩에서 실행, 신뢰도 0.65 이상만 근거로 쓴다. 분홍 점은 검지 끝이다.</p>

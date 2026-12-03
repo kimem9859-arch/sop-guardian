@@ -1,0 +1,65 @@
+<!--
+제목: 알고리즘 명세서 ① 작업 절차서 · 단계 진행
+구분: 본문
+산출물: 알고리즘 명세서(○)
+질문: 정비 순서는 어디에 정의하고, 단계는 어떤 조건에서 넘어가나
+출처: [사실 ① 정비 시나리오 — D/recipe.json:1-28 · D/sub_task.py:6-15, 30 · D/safety_console.py:1400-1416, 2032-2044 · D/sub_task.py:143-155] [사실 Ⅱ-2 서브 작업 자동 진행 D/sub_task.py:122-136] [사실 Ⅱ-1 버튼 색] [코드 D/recipe.py:35-112]
+1차: 38
+-->
+<style>
+[data-id="S25"] .file { display: flex; align-items: center; gap: 14px; background: var(--soft); border-radius: 10px; padding: 10px 18px; font-size: 20px; line-height: 1.4; }
+[data-id="S25"] .file .fn { font-family: var(--mono); font-size: 20px; font-weight: 700; color: #fff; background: var(--navy); border-radius: 6px; padding: 3px 10px; flex: none; }
+[data-id="S25"] .bnd { display: flex; align-items: stretch; }
+[data-id="S25"] .stp { flex: 1; border: 2px solid var(--main); border-radius: 12px; background: #fff; display: flex; flex-direction: column; overflow: hidden; }
+[data-id="S25"] .stp .hd2 { display: flex; align-items: center; gap: 14px; background: #EAF0FB; padding: 18px 16px; }
+[data-id="S25"] .stp .hd2 b { display: block; font-size: 18px; color: var(--muted); font-weight: 600; }
+[data-id="S25"] .stp .hd2 span.nm { font-size: 26px; font-weight: 800; color: var(--navy); }
+[data-id="S25"] .bt { width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; flex: none; border: 3px solid #3a3f48; }
+[data-id="S25"] .bd2 { flex: 1; padding: 18px 16px 14px; display: flex; flex-direction: column; gap: 16px; }
+[data-id="S25"] .act { font-size: 24px; font-weight: 700; color: var(--navy); display: flex; align-items: center; gap: 8px; }
+[data-id="S25"] .wait { position: relative; border-radius: 8px; background: #FEF5EC; border: 2px solid var(--orange); padding: 10px 12px; font-size: 20px; line-height: 1.35; }
+[data-id="S25"] .sg { display: flex; gap: 4px; margin-top: 8px; }
+[data-id="S25"] .sg i { flex: 1; height: 20px; border-radius: 3px; background: var(--orange); }
+[data-id="S25"] .lb { font-size: 18px; color: var(--muted); margin-bottom: -4px; }
+[data-id="S25"] .tool { border-radius: 8px; background: #EFF7F2; border: 2px solid var(--green); padding: 10px 12px; font-size: 20px; line-height: 1.35; }
+[data-id="S25"] .nx { margin-top: auto; font-size: 20px; color: var(--main); font-weight: 700; border-top: 1px dashed var(--line); padding-top: 8px; }
+[data-id="S25"] .arr { width: 30px; flex: none; display: flex; align-items: center; justify-content: center; position: relative; }
+[data-id="S25"] .arr .h { position: absolute; left: 2px; top: 50%; width: 14px; height: 0; border-top: 3px solid var(--main); }
+[data-id="S25"] .arr .ar { position: absolute; left: 14px; top: calc(50% - 8px); width: 0; height: 0; border: 9px solid transparent; border-left: 14px solid var(--main); border-right: 0; }
+[data-id="S25"] .num { width: 28px; height: 28px; font-size: 18px; color: #fff; margin: 0; }
+[data-id="S25"] .rl { display: flex; gap: 8px; font-size: 20px; line-height: 1.45; color: #3c4048; }
+[data-id="S25"] .rl .num { margin-top: 1px; }
+</style>
+<p class="ask">정답 순서는 절차서 파일 하나에 적고, 단계는 버튼 누름과 뒤따르는 대기, 공구 조건이 모두 차야 넘어간다</p>
+<div class="file"><span class="fn">recipe.json</span><span>작업 절차서 파일 하나에 정답 순서, 대기 시간, 필요 공구, 머문 시간 기준(0.3초)을 적는다. 장비가 바뀌면 이 파일과 인식 모델만 바꾼다.</span></div>
+<div class="bnd grow">
+  <div class="stp"><div class="hd2"><span class="bt" style="background:#F5C518">B1</span><div><b>1단계</b><span class="nm">공정 정지</span></div></div>
+    <div class="bd2"><div class="act">B1 누름</div>
+      <div class="lb">버튼 뒤 작업</div>
+      <div class="wait">대기 5초: 플라즈마 정지<span class="sg"><i></i><i></i><i></i><i></i><i></i></span></div>
+      <div class="rl"><span class="num">1</span><span>대기가 끝나기 전에 다른 버튼을 누르면 순서 위반이다. B1을 누르고 기다리는 것까지가 하나의 B1 작업이다.</span></div>
+      <div class="rl"><span class="num">2</span><span>대기 중 같은 버튼을 다시 누르면 무시한다.</span></div>
+      <div class="nx">끝나면 2단계로 저절로</div></div></div>
+  <div class="arr"><span class="h"></span><span class="ar"></span></div>
+  <div class="stp"><div class="hd2"><span class="bt" style="background:#fff">B2</span><div><b>2단계</b><span class="nm">냉각</span></div></div>
+    <div class="bd2"><div class="act">B2 누름</div>
+      <div class="lb">버튼 뒤 작업</div>
+      <div class="wait">대기 5초: 전극 온도 하강<span class="sg"><i></i><i></i><i></i><i></i><i></i></span></div>
+      <div class="tool">렌치 쥐기<br><span style="font-size:18px;color:var(--muted)">선택지: 드라이버, 렌치, 플라이어</span></div>
+      <div class="rl"><span class="num">3</span><span>대기 시간이 끝나고 렌치도 쥐어야 넘어간다.</span></div>
+      <div class="nx">둘 다 차면 3단계로</div></div></div>
+  <div class="arr"><span class="h"></span><span class="ar"></span></div>
+  <div class="stp"><div class="hd2"><span class="bt" style="background:#F4A6C0">B3</span><div><b>3단계</b><span class="nm">가스 퍼지</span></div></div>
+    <div class="bd2"><div class="act">B3 누름</div>
+      <div class="lb">버튼 뒤 작업</div>
+      <div class="wait">대기 5초: N2 퍼지<span class="sg"><i></i><i></i><i></i><i></i><i></i></span></div>
+      <div class="rl"><span class="num">4</span><span>경고가 뜨면 대기를 일시정지한다. 차단되면 이 단계를 취소하고 B3부터 다시 한다.</span></div>
+      <div class="nx">끝나면 4단계로 저절로</div></div></div>
+  <div class="arr"><span class="h"></span><span class="ar"></span></div>
+  <div class="stp"><div class="hd2"><span class="bt" style="background:#2b2f36;color:#fff;box-shadow:inset 0 0 0 9px #2b2f36,inset 0 0 0 13px #3E7BE6">B4</span><div><b>4단계</b><span class="nm">챔버 벤트</span></div></div>
+    <div class="bd2"><div class="act">B4 누름</div>
+      <div class="lb">버튼 뒤 작업 없음</div>
+      <div class="rl" style="color:var(--ink)">누르면 작업이 끝나고 결과창이 저절로 뜬다.</div>
+      <div class="nx">작업 완료</div></div></div>
+</div>
+<div class="box soft"><p><b class="main">절차서 검사:</b> 순서 번호 끊김, 버튼 중복, 0 이하의 시간, 선택지 밖 공구처럼 하나라도 어긋나면 작업을 시작하지 않는다.</p></div>

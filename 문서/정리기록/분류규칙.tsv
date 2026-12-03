@@ -1,0 +1,280 @@
+원본	조건	갈곳	새자리	이유
+# ── 어디서나: 다시 만들 수 있는 것 · 도구 상태
+파이1:~/**/__pycache__/	전부	지움		다시 생기는 파이썬 캐시
+파이1:~/**/.venv/	전부	지움		다시 만들 수 있는 파이썬 환경
+파이1:~/**/.pytest_cache/	전부	지움		다시 생기는 시험 캐시
+파이1:~/**/node_modules/	전부	지움		다시 받을 수 있는 묶음
+파이2:~/**/__pycache__/	전부	지움		다시 생기는 파이썬 캐시
+파이2:~/**/.venv/	전부	지움		다시 만들 수 있는 파이썬 환경
+파이1:~/**/.lgd-nfy0	전부	지움		도구가 남긴 통로 파일(파일이 아님 · 내용 없음)
+파이1:~/sop-project/.impeccable/	전부	지움		도구 상태
+파이1:~/sop-project/.superpowers/	전부	지움		도구 상태(브레인스토밍 임시)
+파이1:~/sop-project/Rpi5/.superpowers/	전부	지움		도구 상태(브레인스토밍 임시)
+파이1:~/sop-project/.claude/settings.local.json	전부	지움		이 기기만의 설정
+파이1:~/sop-project/.claude/.startup-sync.tmp	전부	지움		도구 상태
+파이1:~/sop-project/Rpi5/.claude/	전부	지움		이 기기만의 설정
+파이1:~/project-docs/.superpowers/	전부	지움		도구 상태
+파이1:~/project-docs/.githooks/	전부	지움		sop-project 의 같은 사본
+파이1:~/project-docs/.gitignore	전부	지움		옛 저장소 설정
+# ── 최종 검토(2026-12-01)에서 짚은 중간 판 · 깨진 것
+파이1:~/**/*.bak-*	전부	지움		중간 판(백업 사본)
+파이1:~/**/*.orig	전부	지움		중간 판(백업 사본)
+파이1:~/sop-project/Rpi5/Demo/.camera_ip.prev	전부	지움		중간 판(백업 사본)
+파이1:~/sop-project/Rpi5/Demo/voice/촬영본	전부	지움		이 기기 안을 가리키는 링크(대상은 영상으로 따로 감)
+파이1:~/sop-project/Rpi5/arduino/*/wifi_credentials.h	전부	지움		비밀 파일을 가리키는 링크(대상을 옮기지 않음)
+파이1:~/lab/tts/sherpa-onnx-zipformer-korean-2024-06-24	전부	지움		이 기기 안을 가리키는 링크(받은 모델)
+파이1:~/lab/tts/vits-mimic3-ko_KO-kss_low	전부	지움		이 기기 안을 가리키는 링크(받은 모델)
+파이1:~/lab/section10-regroup/	전부	지움		문서 재구성 시험에 쓴 통합문서 옛 사본
+파이1:~/lab/cc-usage/stats-cache.backup-*	전부	지움		Claude 사용량 통계 사본
+파이1:~/lab/ui-perf/**/stdout_*.out	전부	지움		빈 출력 파일
+파이1:~/lab/esp32-link/**/*.bin.md5	전부	지움		지운 펌웨어 덤프의 지문 파일
+파이1:~/project-docs/README.md	전부	지움		옛 문서 저장소 안내(가리키는 폴더가 없음)
+파이1:~/project-docs/융합프로젝트/최종발표/대본-백지초안.md	전부	지움		발표 자료 옛 판
+파이1:~/project-docs/융합프로젝트/최종발표/원고.md	전부	지움		발표 자료 옛 판
+파이1:~/project-docs/융합프로젝트/최종발표/작업본/	전부	지움		발표 자료 옛 판
+파이1:~/project-docs/융합프로젝트/최종발표/자산/사진/조직도-*	전부	지움		팀원 · 지도교수 얼굴 사진(사용자 결정 2026-12-01 — 공개하지 않음)
+파이1:~/project-docs/융합프로젝트/최종발표/발표-결과중심-본문.pdf	전부	지움		같은 내용의 PPT 만 남김(얼굴 사진이 들어 있음 · 사용자 결정)
+파이1:~/.claude/projects/-home-pi-sop-project/memory/console-api-shared-30.md	전부	지움		개인적인 메모(사용자 결정 2026-12-01 — 공개하지 않음)
+파이1:~/.claude/projects/-home-pi-sop-project/memory/tailscale-key-expiry.md	전부	지움		개인적인 메모(사용자 결정 2026-12-01 — 공개하지 않음)
+파이1:~/.claude/projects/-home-pi-sop-project/memory/pi-home-wifi-5g.md	전부	지움		개인적인 메모(사용자 결정 2026-12-01 — 공개하지 않음)
+파이1:~/.claude/projects/-home-pi-sop-project/memory/desktop-downloads-d-drive.md	전부	지움		개인적인 메모(사용자 결정 2026-12-01 — 공개하지 않음)
+# ── 데스크톱이 최종인 문서(2026-12-01) — 파이 쪽 한이음 작업본은 데스크톱 판으로 바꿈
+파이1:~/project-docs/hanium-장려상/	전부	지움		데스크톱 판이 최종(2026-10-28 제출 전 최종 · 124커밋)
+# ── 두 번째 검토(2026-12-01 · 사용자 「추천대로」)
+파이1:~/lab/ui-perf/캡처-20261014/	전부	지움		화면 캡처 이전 판(「캡처-최종」이 있음)
+파이1:~/sop-project/Rpi5/Demo/measure/폐기/	전부	지움		버린 측정 세션(사유는 성능검증 저널에 있음)
+파이1:~/sop-project/Rpi5/Demo/voice/wav_kss/	전부	지움		옛 음성으로 되돌리기용 소리
+파이1:~/lab/voice-backup/	전부	지움		안내 소리 이전 판 백업
+파이1:~/**/본선영상-720p*.mp4	전부	지움		본선 영상 저화질 판(1080p 판이 있음)
+파이2:~/보관/대응표/	전부	지움		10/16 정리의 옮긴 기록(가리킬 보관함이 사라짐)
+파이1:~/project-docs/융합프로젝트/최종발표/자산/사진/S09-스마트글라스.jpg	전부	지움		같은 사진(견본-스마트글라스.jpg 를 문서가 가리킴)
+파이1:~/sop-project/Rpi5/조사/손속도모니터-20261124/화면_재생2.png	전부	지움		같은 그림(화면_재생.png)
+# ── 비밀 파일
+파이1:~/sop-project/Rpi5/.env	전부	지움		비밀(API 키)
+파이1:~/sop-project/Rpi5/arduino/wifi_credentials.h	전부	지움		비밀(와이파이 정본 · .example 이 남음)
+파이1:~/sop-project/dev/ai_model/Dataset_API_Key/	전부	지움		비밀(API 키)
+파이1:~/lab/esp32-link/**/wifi_credentials.h.bak-*	전부	지움		비밀
+파이1:~/lab/discord-bot/.env	전부	지움		비밀
+# ── 영상(어디에 있든 드라이브 · 공개 저장소 밖)
+파이1:~/**/	영상	드라이브	영상/	영상(공개 저장소 밖 · 사람 얼굴)
+# ── 시연 프로그램(Rpi5)의 큰 자료
+파이1:~/sop-project/Rpi5/arduino/**/build/	전부	지움		펌웨어 빌드 결과(다시 만들 수 있음 · 비밀이 구워짐)
+파이1:~/sop-project/Rpi5/Demo/logs/	전부	지움		시연 · 시험 로그(결과는 문서에 정리됨)
+파이1:~/sop-project/Rpi5/Demo/test/logs/	전부	지움		시연 · 시험 로그(결과는 문서에 정리됨)
+파이1:~/sop-project/Rpi5/**/hailort*.log	전부	지움		시연 · 시험 로그(결과는 문서에 정리됨)
+파이1:~/sop-project/Rpi5/hailort*.log	전부	지움		시연 · 시험 로그(결과는 문서에 정리됨)
+파이1:~/sop-project/dev/**/hailort*.log	전부	지움		시연 · 시험 로그(결과는 문서에 정리됨)
+파이1:~/sop-project/Rpi5/Demo/models/B-full-base-s0_ours-L2.hef	전부	드라이브	시연프로그램/Demo/models/	최종 모델(버튼 · config 가 가리킴)
+파이1:~/sop-project/Rpi5/Demo/models/T-full-base-albu-s0_ours-L2.hef	전부	드라이브	시연프로그램/Demo/models/	최종 모델(공구 · config 가 가리킴)
+파이1:~/sop-project/Rpi5/Demo/models/	전부	지움		최종 판이 아닌 모델(학습 중간 판 · 옛 판 · 공개 기본 모델)
+파이1:~/sop-project/Rpi5/Demo/dataset/	전부	드라이브	시연프로그램/Demo/dataset/	라벨링 데이터셋(사람이 만든 정답)
+파이1:~/sop-project/Rpi5/Demo/test/bench.db	전부	드라이브	시연프로그램/Demo/test/	측정 결과 DB(수치의 근거)
+파이1:~/sop-project/Rpi5/Demo/test/hoi.db	전부	드라이브	시연프로그램/Demo/test/	측정 결과 DB(수치의 근거)
+파이1:~/sop-project/Rpi5/Demo/voice/wav_guide_prev/	전부	지움		안내 소리 이전 판
+파이1:~/sop-project/Rpi5/Demo/voice/	전부	깃허브	개발/시연프로그램/Demo/voice/	시연이 쓰는 소리 · 음성 도구
+파이1:~/sop-project/Rpi5/조사/**/*.npy	전부	지움		녹음 · 측정 원본(요약은 남김)
+파이1:~/sop-project/Rpi5/조사/**/*.wav	전부	지움		녹음 · 측정 원본(요약은 남김)
+파이1:~/sop-project/Rpi5/조사/**/*.pkl	전부	지움		녹음 · 측정 원본(요약은 남김)
+파이1:~/sop-project/Rpi5/조사/	전부	깃허브	개발/시연프로그램/조사/	조사 기록(요약 · 스크립트 · 작은 로그)
+파이1:~/sop-project/Rpi5/Demo/camera_calibration*.npz	전부	깃허브	개발/시연프로그램/Demo/	카메라 보정 파일(시연이 읽음)
+파이1:~/sop-project/Rpi5/Demo/recordings/	전부	지움		녹화에 딸린 기록(영상은 위에서 드라이브로)
+파이1:~/sop-project/Rpi5/	큰자료	드라이브	시연프로그램/	큰 자료(빌더 판정)
+파이1:~/sop-project/Rpi5/	작은자료	깃허브	개발/시연프로그램/	시연 코드
+# ── 문서 저장소(sop-project)
+파이1:~/sop-project/docs/	큰자료	드라이브	문서/	큰 자료(빌더 판정)
+파이1:~/sop-project/docs/	작은자료	깃허브	문서/정본/	정본 문서
+파이1:~/sop-project/dev/	큰자료	지움		개발 실험의 원본 · 모델(과정 산물)
+파이1:~/sop-project/dev/	작은자료	깃허브	개발/실험/dev/	개발 실험
+파이1:~/sop-project/battery_reader/	작은자료	깃허브	개발/실험/battery_reader/	배터리 읽기 도구
+파이1:~/sop-project/media/	큰자료	드라이브	media/	큰 자료(빌더 판정)
+파이1:~/sop-project/media/	작은자료	깃허브	자료/media/	그림 · 표
+파이1:~/sop-project/captures/	작은자료	깃허브	자료/captures/	그림
+파이1:~/sop-project/.githooks/	전부	깃허브	.githooks/	커밋 비밀 검사
+파이1:~/sop-project/	작은자료	깃허브	개발/claude-code/	Claude Code 작업 방식 기록
+파이1:~/sop-project/	큰자료	드라이브	문서/	큰 자료(빌더 판정)
+# ── 제출 · 발표 문서(project-docs · Documents)
+파이1:~/project-docs/백업/	전부	지움		옛 문서 백업(이력은 옛 보관 저장소에 있음)
+파이1:~/project-docs/hanium-장려상/제작설계서/_보관/	전부	지움		작업 중간 산물
+파이1:~/project-docs/hanium-장려상/	큰자료	드라이브	한이음/	큰 자료(빌더 판정)
+파이1:~/project-docs/hanium-장려상/	작은자료	깃허브	문서/한이음/	한이음 문서
+파이1:~/project-docs/융합프로젝트/최종발표/검수/	전부	지움		발표 검수 산물
+파이1:~/project-docs/융합프로젝트/최종발표/*-2026*.pptx	전부	지움		발표 자료 날짜 판(최종 판만 남김)
+파이1:~/project-docs/융합프로젝트/최종발표/*.html	전부	드라이브	융합프로젝트/최종발표/	발표 자료 HTML(그림이 들어 있어 큼 · 최종 산출물)
+파이1:~/project-docs/융합프로젝트/	큰자료	드라이브	융합프로젝트/	50MB 넘는 최종 산출물 · 큰 자료
+파이1:~/project-docs/융합프로젝트/	작은자료	깃허브	문서/융합프로젝트/	학교 프로젝트 문서
+파이1:~/Documents/한이음-제출문서/판본목록.md	전부	지움		지금 없는 판본을 적은 목록(폴더와 맞지 않음)
+파이1:~/Documents/한이음-제출문서/**/*최종.pdf	전부	드라이브	한이음/1차제출본/	1차 제출본(2026-09-08) — 개인 이메일이 보이는 화면 캡처가 있어 비공개로만
+파이1:~/Documents/한이음-제출문서/참고자료/	전부	지움		다른 팀 예시 · 공고문(다시 받을 수 있음)
+파이1:~/Documents/한이음-제출문서/	전부	지움		제출 중간 판
+파이1:~/Documents/성과/	전부	깃허브	자료/성과/	상장
+파이1:~/Documents/2026_충북AI성과발표회_작성본.docx	전부	깃허브	자료/성과/	성과발표회 추천 명단 · 소개서 작성본
+파이1:~/Documents/2026_충북AI성과발표회_양식.docx	전부	지움		빈 양식
+# ── 실험 작업대(lab)
+파이1:~/lab/session-archive/	전부	지움		대화 기록(사용자 결정)
+파이1:~/lab/session-audit/	전부	지움		대화 기록(사용자 결정)
+파이1:~/lab/rule-loads/	전부	지움		대화 기록 파생(사용자 결정)
+파이1:~/lab/storage-audit/	전부	지움		10/16 저장 공간 정리 기록(다른 기기 파일 목록 · 그 작업은 끝남)
+파이1:~/lab/hoi/blaze_app_python/	전부	지움		남의 공개 저장소 사본
+파이1:~/lab/esp32-link/**/*.bin	전부	지움		펌웨어 덤프 · 빌드 결과(사용자 결정 · 비밀이 구워짐)
+파이1:~/lab/esp32-link/**/build/	전부	지움		펌웨어 빌드 결과(다시 만들 수 있음 · 비밀이 구워짐)
+파이1:~/lab/hanium-장려상-백업-20260922/	전부	지움		옛 문서 백업
+파이1:~/lab/discord-bot/	전부	지움		디스코드 설명봇 — 사용자 결정(2026-12-01 「아예 제거」)
+파이1:~/lab/**/*.zip	전부	지움		받은 모델 · 묶음(다시 받을 수 있음)
+파이1:~/lab/*/	큰자료	지움		실험의 원본 · 받은 모델 · 녹음(과정 산물)
+파이1:~/lab/*/**/*.jpg	전부	지움		실험 사진 묶음(과정 산물)
+파이1:~/lab/*/**/*.jpeg	전부	지움		실험 사진 묶음(과정 산물)
+파이1:~/lab/*/	작은자료	깃허브	개발/실험/lab/<폴더>/	실험 도구 · 결과
+파이1:~/lab/	작은자료	깃허브	개발/실험/lab/	실험 작업대
+파이1:~/lab/	큰자료	지움		실험의 원본(과정 산물)
+# ── 홈의 나머지
+파이1:~/shots/	전부	드라이브	화면캡처/	화면 캡처
+파이1:~/Videos/	전부	지움		영상이 아닌 딸린 파일
+파이1:~/data/	전부	깃허브	문서/정리기록/옛-data/	10/16 데이터를 옮긴 자리 안내
+파이1:~/Arduino/	전부	지움		남의 라이브러리(WiFiManager)
+파이1:~/Desktop/백업/	전부	지움		옛 바로가기
+파이1:~/.claude/projects/-home-pi-sop-project/memory/	전부	깃허브	개발/claude-code/메모리/	Claude 메모리(작업 방식 기록)
+파이1:~/.claude/settings.json	전부	깃허브	개발/claude-code/사용자설정/	Claude Code 사용자 설정(이 기기 · 비밀 값 없음 · 사용자 결정 2026-12-01)
+파이1:~/.claude/skills/	전부	지움		계정에서 내려받은 스킬(직접 만든 것 아님 · 다시 받을 수 있음)
+# ── 파이2 보관함
+파이2:~/보관/sop-project/Rpi5/Demo/test/raw/	표본:20	드라이브	측정원본-표본/	측정 원본 프레임 — 세션마다 표본만
+파이2:~/보관/**/.git/	전부	지움		옛 저장소 이력(걸러서 합친 저장소의 옛 갈래로 감)
+파이2:~/보관/_archive/	영상	드라이브	영상/옛저장소/	영상(5월 초기 판 녹화)
+파이2:~/보관/_archive/	전부	지움		옛 저장소 사본 · 옛 모델(코드는 이력으로 감)
+파이2:~/보관/data/**/*.pkl	전부	지움		노출 시험 원본(비교 그림은 남김)
+파이2:~/보관/data/label_models/	전부	지움		라벨링 보조 모델(과정 산물)
+파이2:~/보관/data/	전부	드라이브	보관/data/	시험 결과 그림 · 비교 소리
+파이2:~/보관/lab/**/*요약*	전부	드라이브	보관/lab/	요약 시트
+파이2:~/보관/lab/**/*.png	전부	지움		검사 사진 묶음(요약 시트는 남김)
+파이2:~/보관/lab/**/*.jpg	전부	지움		검사 사진 묶음(요약 시트는 남김)
+파이2:~/보관/lab/**/*.jpeg	전부	지움		검사 사진 묶음(요약 시트는 남김)
+파이2:~/보관/lab/**/*.log	전부	지움		리허설 · 검사 로그
+파이2:~/보관/lab/**/*.wav	전부	지움		리허설 녹음
+파이2:~/보관/lab/	전부	드라이브	보관/lab/	검사 · 리허설의 표 · 스크립트 · 기록
+파이2:~/보관/대응표/	전부	드라이브	보관/대응표/	10/16 옮긴 기록
+파이2:~/보관/README.md	전부	드라이브	보관/	보관함 안내
+파이2:~/보관/	전부	지움		보관함의 나머지(빌더 판정)
+# ── 파이2 실험
+파이2:~/lab/tts_probe/**/models/	전부	지움		받은 음성 합성 모델(다시 받을 수 있음)
+파이2:~/lab/tts_probe/vits-mimic3-ko_KO-kss_low/	전부	지움		받은 음성 합성 모델(다시 받을 수 있음)
+파이2:~/lab/tts_probe/**/*.bz2	전부	지움		받은 묶음(다시 받을 수 있음)
+파이2:~/lab/tts_probe/**/*.onnx	전부	지움		받은 음성 합성 모델(다시 받을 수 있음)
+파이2:~/lab/tts_probe/	전부	드라이브	음성/tts_probe/	음성 합성 비교 결과 소리 · 스크립트
+파이2:~/lab/storage-audit/	전부	지움		10/16 저장 공간 정리 기록(그 작업은 끝남)
+파이2:~/lab/llm-bench/	작은자료	깃허브	개발/실험/파이2-lab/llm-bench/	LLM 측정
+파이2:~/lab/	전부	지움		파이2 실험의 나머지(빌더 판정)
+
+# ══ 데스크톱(2026-12-01 · 사용자 「프로젝트 관련 데이터는 GitHub · 드라이브에만」) ══
+데스크톱:/home/kimem/**/__pycache__/	전부	지움		다시 생기는 파이썬 캐시
+데스크톱:/home/kimem/**/.pytest_cache/	전부	지움		다시 생기는 시험 캐시
+데스크톱:/home/kimem/**/.venv/	전부	지움		다시 만들 수 있는 파이썬 환경
+데스크톱:/home/kimem/**/venv/	전부	지움		다시 만들 수 있는 파이썬 환경
+데스크톱:/home/kimem/**/node_modules/	전부	지움		다시 받을 수 있는 묶음
+데스크톱:/home/kimem/**/.git/	전부	지움		옛 저장소 이력(필요한 이력은 GitHub 옛 갈래로 감)
+데스크톱:/home/kimem/**/.superpowers/	전부	지움		도구 상태
+데스크톱:/home/kimem/**/.claude/	전부	지움		이 기기만의 설정
+데스크톱:/home/kimem/**/*:Zone.Identifier	전부	지움		윈도우가 붙인 내려받기 표시
+# 문서 저장소(데스크톱 판) — 한이음은 이쪽이 최종 · 본선 발표는 파이 쪽이 최종
+# ── 데스크톱분 공개 검토(2026-12-01) — 학번 · 얼굴 · 남의 양식 · 중간 판
+데스크톱:/home/kimem/**/양식/	전부	지움		공모전 · 학교 빈 양식(남의 자료)
+데스크톱:/home/kimem/**/*서식*/	전부	지움		공모전 · 학교 빈 양식(남의 자료)
+데스크톱:/home/kimem/**/*(양식)*	전부	지움		공모전 · 학교 빈 양식(남의 자료)
+데스크톱:/home/kimem/**/양식.hwp	전부	지움		빈 양식
+데스크톱:/home/kimem/**/*서식*.zip	전부	지움		빈 양식 묶음
+데스크톱:/home/kimem/**/초안/	전부	지움		중간 판(초안)
+데스크톱:/home/kimem/**/시안/	전부	지움		중간 판(시안)
+데스크톱:/home/kimem/**/_보관/	전부	지움		중간 판(보관)
+데스크톱:/home/kimem/**/_이전판*/	전부	지움		중간 판(이전 판)
+데스크톱:/home/kimem/project-docs/hanium-장려상/제출본_1027/	전부	지움		중간 판(최종 = 제출본_1028)
+데스크톱:/home/kimem/project-docs/융합프로젝트/hwpx/	전부	지움		같은 문서 · 빈 양식
+데스크톱:/home/kimem/project-docs/융합프로젝트/수행일지/**/*.md	전부	깃허브	문서/융합프로젝트/수행일지/	수행일지 원고 · 지침(학번은 가림)
+데스크톱:/home/kimem/project-docs/융합프로젝트/수행일지/**/*.txt	전부	깃허브	문서/융합프로젝트/수행일지/	수행일지 원고
+데스크톱:/home/kimem/project-docs/융합프로젝트/수행일지/**/*.py	전부	깃허브	문서/융합프로젝트/수행일지/	수행일지 만들기 도구
+데스크톱:/home/kimem/project-docs/융합프로젝트/수행일지/	전부	드라이브	융합프로젝트/수행일지/	수행일지 문서 · 사진(학번 · 사람 얼굴이 있어 비공개로만)
+데스크톱:/home/kimem/학습실험/runs/*/data/	전부	지움		학습에 쓴 데이터 사본(데이터셋은 따로 남김)
+데스크톱:/home/kimem/학습실험/runs/**/last.pt	전부	지움		마지막 판 가중치(최종 = best.pt)
+데스크톱:/mnt/d/SOP가디언/문서/융합프로젝트/발표/2026-10_최종발표/	전부	지움		최종 발표 — 파이 쪽에 있음(얼굴 사진 원본은 남기지 않음)
+데스크톱:/mnt/d/SOP가디언/문서/**/*(1).*	전부	지움		같은 파일의 사본
+데스크톱:/mnt/d/SOP가디언/문서/**/*(2).*	전부	지움		같은 파일의 사본
+데스크톱:/mnt/d/SOP가디언/문서/융합프로젝트/발표/2026-06_중간점검/최종본/중간점검_발표_최종.pptx	전부	지움		같은 발표의 다른 판(최종 = 「중간점검 발표 최종」)
+데스크톱:/mnt/d/SOP가디언/문서/융합프로젝트/발표/2026-02_기획발표/최종본/*공유용*	전부	지움		같은 발표의 공유용 판
+데스크톱:/mnt/d/SOP가디언/문서/융합프로젝트/수행일지/	전부	지움		같은 내용(문서 저장소 쪽 수행일지에 모두 있음)
+데스크톱:/home/kimem/project-docs/융합프로젝트/수행일지/검토표시/	전부	지움		검토 표시 판(중간 판)
+데스크톱:/home/kimem/project-docs/융합프로젝트/수행일지/변경표시/	전부	지움		변경 표시 판(중간 판)
+데스크톱:/home/kimem/project-docs/융합프로젝트/수행일지/합본/*표시*	전부	지움		검토 · 변경 표시 판(중간 판)
+데스크톱:/home/kimem/project-docs/융합프로젝트/수행일지/**/*.zip	전부	지움		같은 내용의 묶음 파일
+데스크톱:/home/kimem/project-docs/hanium-장려상/개발보고서/그림도구/	큰자료	지움		그림 만들기 중간 산물(완성 그림은 그림/ 에)
+데스크톱:/home/kimem/project-docs/hanium-장려상/**/틀/	전부	지움		공모전 서식 틀(남의 양식)
+데스크톱:/home/kimem/project-docs/백업/	전부	지움		옛 문서 백업(이력은 옛 보관 저장소에 있음)
+데스크톱:/home/kimem/project-docs/hanium-장려상/**/판/	전부	지움		문서 중간 판(최종 = 제출본_1027 · 제출본_1028)
+데스크톱:/home/kimem/project-docs/hanium-장려상/제작설계서/_보관/	전부	지움		작업 중간 산물
+데스크톱:/home/kimem/project-docs/hanium-장려상/결과보고서/증빙/	전부	드라이브	한이음/결과보고서-증빙/	결과보고서 증빙(비공개로만)
+데스크톱:/home/kimem/project-docs/hanium-장려상/제출본_*/	전부	깃허브	문서/한이음-제출본/<폴더>/	한이음 최종 제출본(2026-10-27 · 10-28)
+데스크톱:/home/kimem/project-docs/hanium-장려상/	큰자료	드라이브	한이음/	큰 자료(빌더 판정)
+데스크톱:/home/kimem/project-docs/hanium-장려상/	작은자료	깃허브	문서/한이음/	한이음 문서(데스크톱 최종 판)
+데스크톱:/home/kimem/project-docs/학술논문/*강의자료*	전부	지움		남의 강의 자료
+데스크톱:/home/kimem/project-docs/학술논문/	전부	깃허브	문서/학술논문/	학술논문
+데스크톱:/home/kimem/project-docs/융합프로젝트/수행일지/	전부	깃허브	문서/융합프로젝트/수행일지/	수행일지
+데스크톱:/home/kimem/project-docs/융합프로젝트/hwpx/	전부	깃허브	문서/융합프로젝트/hwpx/	한글 문서판
+데스크톱:/home/kimem/project-docs/	전부	지움		파이 쪽이 최종이거나 같은 내용(본선 발표 · 융합프로젝트)
+# D:\SOP가디언
+데스크톱:/mnt/d/SOP가디언/**/양식/	전부	지움		공모전 · 학교 빈 양식(남의 자료 · 다른 팀 예시)
+데스크톱:/mnt/d/SOP가디언/**/*서식*.zip	전부	지움		빈 양식 묶음
+데스크톱:/mnt/d/SOP가디언/**/초안/	전부	지움		중간 판(초안)
+데스크톱:/mnt/d/SOP가디언/**/00_초안/	전부	지움		중간 판(초안)
+데스크톱:/mnt/d/SOP가디언/**/00_백업/	전부	지움		중간 판(백업)
+데스크톱:/mnt/d/SOP가디언/**/*\[초안\]*	전부	지움		중간 판(초안)
+데스크톱:/mnt/d/SOP가디언/문서/융합프로젝트/주차별 보고서/	전부	드라이브	융합프로젝트/주차별 보고서/	주차별 보고서(사람 얼굴 사진이 있어 비공개로만)
+데스크톱:/mnt/c/Users/kimem/Desktop/족자_KCPS/족자 필요 서류*	전부	드라이브	충북성과발표회/	족자 서류(행사장 사람들이 찍힌 사진이 있어 비공개로만)
+데스크톱:/mnt/c/Users/kimem/Desktop/융합프로젝트/26_HC248*.pdf	전부	지움		중간 판(최종 = 제출본_1028)
+데스크톱:/mnt/d/SOP가디언/도구/	전부	지움		프로그램 · 글꼴(다시 받을 수 있음 · 사용자 「프로그램도 정리」)
+데스크톱:/mnt/d/SOP가디언/문서/참고자료/	전부	지움		남의 자료(선배 · 멘토 · 외부)
+데스크톱:/mnt/d/SOP가디언/문서/한이음/안내/	전부	지움		공모전 안내(다시 받을 수 있음)
+데스크톱:/mnt/d/SOP가디언/문서/한이음/정산·증빙/	전부	드라이브	한이음/정산·증빙/	정산 · 증빙(금액 · 개인 정보 — 비공개로만)
+데스크톱:/mnt/d/SOP가디언/문서/한이음/가공지원·검수/	전부	드라이브	한이음/가공지원·검수/	가공 지원 · 검수(업체 · 금액 — 비공개로만)
+데스크톱:/mnt/d/SOP가디언/문서/한이음/	큰자료	드라이브	한이음/과정/	큰 자료
+데스크톱:/mnt/d/SOP가디언/문서/한이음/	작은자료	깃허브	문서/한이음/과정/	한이음 과정 문서(개요서 · 수행계획서 · 보고서 원본)
+데스크톱:/mnt/d/SOP가디언/문서/융합프로젝트/발표/*/최종본/	전부	드라이브	융합프로젝트/발표/	발표 최종본(행사별)
+데스크톱:/mnt/d/SOP가디언/문서/융합프로젝트/발표/*/대본/	전부	깃허브	문서/융합프로젝트/발표대본/	발표 대본
+데스크톱:/mnt/d/SOP가디언/문서/융합프로젝트/발표/	전부	지움		발표 중간 판(초안 · 수정본 · 검수 · 양식 · 첨부)
+데스크톱:/mnt/d/SOP가디언/문서/융합프로젝트/**/수정본/	전부	지움		중간 판(최종본이 있음)
+데스크톱:/mnt/d/SOP가디언/문서/융합프로젝트/	큰자료	드라이브	융합프로젝트/과정/	큰 자료
+데스크톱:/mnt/d/SOP가디언/문서/융합프로젝트/	작은자료	깃허브	문서/융합프로젝트/과정/	융합프로젝트 과정 문서(계획서 · 수행일지 · 주차별 보고 · 일정 · 회의 · 물품 · 결과보고)
+데스크톱:/mnt/d/SOP가디언/문서/도면·순서도/	전부	깃허브	문서/도면/	도면 · 결선도
+데스크톱:/mnt/d/SOP가디언/	전부	지움		나머지(빌더 판정)
+# 바탕화면 · 내려받기 · 카카오톡
+데스크톱:/mnt/c/Users/kimem/Desktop/융합프로젝트/제작설계서.pdf	전부	지움		한이음 문서 중간 판(최종 = 26_HC248_*)
+데스크톱:/mnt/c/Users/kimem/Desktop/융합프로젝트/개발보고서.pdf	전부	지움		한이음 문서 중간 판(최종 = 26_HC248_*)
+데스크톱:/mnt/c/Users/kimem/Desktop/융합프로젝트/*.mp4	전부	드라이브	영상/교내대회/	대회 제출 영상
+데스크톱:/mnt/c/Users/kimem/Desktop/융합프로젝트/반도체시스템과_capstone_KCPS.*	전부	드라이브	융합프로젝트/교내대회/	교내 대회 제출 발표(PPT · HTML)
+데스크톱:/mnt/c/Users/kimem/Desktop/융합프로젝트/	전부	깃허브	문서/융합프로젝트/교내대회/	교내 대회 작품설명서[서식2]
+데스크톱:/mnt/c/Users/kimem/Desktop/족자_KCPS/이전판/	전부	지움		중간 판
+데스크톱:/mnt/c/Users/kimem/Desktop/족자_KCPS/2026_충북AI성과발표회_추천명단·소개서.hwp	전부	지움		중간 판(맞춤법 수정판이 최종)
+데스크톱:/mnt/c/Users/kimem/Desktop/족자_KCPS/	전부	깃허브	문서/충북성과발표회/	충북AI성과발표회 추천 명단 · 소개서 · 족자 서류 · 대표 그림
+데스크톱:/mnt/d/Downloads/융합프로젝트 완료보고서.hwp	전부	깃허브	문서/융합프로젝트/	융합프로젝트 완료보고서
+데스크톱:/mnt/d/Downloads/	전부	지움		같은 내용(파이 쪽에 있음)
+데스크톱:/mnt/d/문서/카카오톡 받은 파일/융합프로젝트실습과제개발 계획서*	전부	깃허브	문서/융합프로젝트/과정/계획서/	융합프로젝트 과제 계획서(최종본)
+데스크톱:/mnt/d/문서/카카오톡 받은 파일/한이음 3차 발표_제출용.pptx	전부	드라이브	한이음/발표/	한이음 3차 발표 제출본
+데스크톱:/mnt/d/문서/카카오톡 받은 파일/	전부	지움		공문 · 양식 · 다른 팀 자료 · 같은 내용
+# 데이터 · 학습 · 옛 판
+데스크톱:/home/kimem/data/시연영상/	전부	지움		촬영 원본(완성 영상은 드라이브에 있음)
+데스크톱:/home/kimem/data/데이터셋/평가/	전부	드라이브	데이터셋/평가/	평가용 데이터셋(사람이 만든 정답)
+데스크톱:/home/kimem/data/데이터셋/	전부	지움		원천 프레임(라벨링된 것은 따로 남김)
+데스크톱:/home/kimem/data/라벨링/검토 후/	전부	드라이브	데이터셋/라벨링-검토후/	사람이 검토한 라벨링 결과
+데스크톱:/home/kimem/data/라벨링/	전부	지움		라벨링 중간 산물(검토 전 · 과정)
+데스크톱:/home/kimem/data/	작은자료	드라이브	데이터-기타/	데이터 폴더의 작은 기록
+데스크톱:/home/kimem/data/	큰자료	지움		데이터 폴더의 원본(빌더 판정)
+데스크톱:/home/kimem/학습실험/runs/E13-tool-base/	전부	드라이브	학습/최종모델/E13-tool-base/	최종 공구 모델 학습(T-full-base-albu-s0)
+데스크톱:/home/kimem/학습실험/runs/E15-button-base/	전부	드라이브	학습/최종모델/E15-button-base/	최종 버튼 모델 학습(B-full-base-s0)
+데스크톱:/home/kimem/학습실험/변환/E13-tool-base/	전부	드라이브	학습/최종모델/변환/E13-tool-base/	최종 공구 모델 변환
+데스크톱:/home/kimem/학습실험/변환/E15-button-base/	전부	드라이브	학습/최종모델/변환/E15-button-base/	최종 버튼 모델 변환
+데스크톱:/home/kimem/학습실험/	전부	지움		최종이 아닌 학습 실험 · 데이터 사본 · 환경(요약은 GitHub 학습/결과)
+데스크톱:/home/kimem/_archive/**/*.whl	전부	지움		받은 설치 파일
+데스크톱:/home/kimem/_archive/	큰자료	지움		옛 판의 데이터 · 영상 · 모델
+데스크톱:/home/kimem/_archive/*/	작은자료	드라이브	옛판/<폴더>/	옛 판의 코드 · 문서 · 기록
+데스크톱:/home/kimem/_archive/	작은자료	드라이브	옛판/	옛 판 안내
+데스크톱:/home/kimem/lab/hailo-setup/	전부	깃허브	개발/실험/lab-데스크톱/hailo-setup/	Hailo 설치 기록
+데스크톱:/home/kimem/lab/TTS비교/	전부	드라이브	음성/TTS비교/	음성 합성 비교
+데스크톱:/home/kimem/lab/	전부	지움		변환 환경 · 정리 기록 · 대화 기록(사용자 결정)
+데스크톱:/home/kimem/projects/media/*.mp4	전부	드라이브	영상/sop-project/media/	영상(데스크톱에만 있던 것)
+데스크톱:/home/kimem/projects/	전부	지움		파이와 같은 저장소(최신은 파이) · 개발 환경 · 옛 실험 · 시험 영상
+데스크톱:/mnt/d/Interview/첨부파일/	전부	드라이브	성과/	수상 확인서 · 상장(사용자 「한이음 관련 파일도 정리」)

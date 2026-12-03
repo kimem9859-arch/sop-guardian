@@ -1,0 +1,49 @@
+<!--
+제목: 개발 환경 ① 만드는 곳 · 도는 곳
+구분: 본문
+산출물: 참고 — 개발 환경
+질문: 모델을 만드는 곳과 시연이 도는 곳은 각각 무엇으로 이뤄졌나
+출처: [사실 Ⅱ-4 OS · 런타임 · 개발 PC · 학습 · 변환(Hailo DFC x86 전용) · 도구] [개발보고서 Ⅱ-4 개발 환경 표]
+1차: 45
+-->
+<style>
+[data-id="S50"] .tbl { flex: 1; border-collapse: collapse; border: 1px solid var(--line); }
+[data-id="S50"] .tbl td { border: 1px solid var(--line); }
+[data-id="S50"] .tbl td { font-size: 21px; line-height: 1.4; padding: 10px 12px; vertical-align: middle; }
+[data-id="S50"] .tbl td.k { width: 150px; white-space: normal; }
+[data-id="S50"] .tbl td.k small { display: block; font-size: 18px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+[data-id="S50"] .bridge .n { flex-direction: column; gap: 4px; }
+[data-id="S50"] .bridge .n b { font-size: 21px; }
+[data-id="S50"] .bridge .t { width: 156px; text-align: center; color: var(--muted); font-size: 18px; }
+</style>
+<p class="ask">학습과 변환은 개발 PC에서 하고, 시연은 인터넷 없이 현장 장치 네 곳에서만 실행된다</p>
+<div class="row grow" style="gap:0;align-items:stretch">
+  <div class="col" style="width:520px">
+    <div class="sec">만드는 곳: 개발 PC</div>
+    <table class="tbl">
+    <tr><td class="k">환경</td><td>Ubuntu 24.04(WSL2)<br>RTX 5060 8GB</td></tr>
+    <tr><td class="k">학습</td><td>Ultralytics 8.4.171, PyTorch 2.12.1<br>Optuna 4.9.0, albumentations 2.0.8</td></tr>
+    <tr><td class="k">변환</td><td>ONNX 1.23.1<br>Hailo DFC 3.33.1(.hef)</td></tr>
+    <tr><td class="k">라벨링</td><td>X-AnyLabeling<br>초벌 모델 반복 학습(Colab T4)</td></tr>
+    <tr><td class="k">편집·<br>형상관리</td><td>VS Code, Claude Code<br>GitHub</td></tr>
+    </table>
+  </div>
+  <div class="dg bridge" style="width:176px;height:560px;align-self:center">
+    <div class="h" style="left:8px;top:279px;width:24px"></div>
+    <div class="ar" style="left:30px;top:271px"></div>
+    <div class="n fill" style="left:44px;top:214px;width:100px;height:132px"><b>.hef</b><span style="font-size:18px">모델<br>파일</span></div>
+    <div class="h" style="left:144px;top:279px;width:18px"></div>
+    <div class="ar" style="left:160px;top:271px"></div>
+    <div class="t" style="left:10px;top:356px">파이 1에<br>올린다</div>
+  </div>
+  <div class="col" style="flex:1">
+    <div class="sec">도는 곳: 현장 장치</div>
+    <table class="tbl">
+    <tr><td class="k">파이 1<small>화면·판정·음성</small></td><td>Raspberry Pi OS 64-bit, Python 3.13<br>PyQt6 6.11.0, OpenCV 4.10.0<br>HailoRT 4.23.0, gpiozero 2.0.1, pySerial 3.5<br>sherpa-onnx 1.13.7, supertonic 1.3.1</td></tr>
+    <tr><td class="k">파이 2<small>생성형 AI</small></td><td>Ollama 0.32.13<br>gemma4:e2b-it-qat</td></tr>
+    <tr><td class="k">제어 보드<small>램프·부저</small></td><td>Arduino UNO R4 Minima<br>arduino-cli 1.4.1</td></tr>
+    <tr><td class="k">스마트 글라스<small>영상·소리</small></td><td>XIAO ESP32-S3 Sense<br>ESP32 Arduino core 3.3.10</td></tr>
+    </table>
+  </div>
+</div>
+<ul class="notes"><li>AI 가속 칩용 변환 도구는 x86 PC에서만 돌아서 변환까지 개발 PC에서 한다.</li></ul>

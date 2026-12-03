@@ -1,0 +1,105 @@
+<!--
+제목: 하드웨어 설계도 ④ 핀 배정표
+구분: 본문
+산출물: 하드웨어 설계도(○)
+질문: 어느 핀에 무엇이 꽂혀 있나
+출처: [코드 D/config.py:640-655 · A/console_interlock.ino:77-84, 117 · A/glass_voice/glass_voice.ino:29-33, 61-101] [초안재료 하드웨어 1.1~1.4 — 녹색등 RUN 은 보드가 켜질 때 기본값] [Raspberry Pi 40핀 헤더 표준 배치 — 물리 핀 번호] ⏳ 버튼 공통 GND 물리 핀 25(1차 · 9/5 사진) — 실물 확인 권장 · 릴레이 채널 표는 이 장이 주인(S38 는 램프 그림과 명령 이름만)
+1차: 34
+-->
+<style>
+[data-id="S39"] .tbl td, [data-id="S39"] .tbl th { padding-top: 9px; padding-bottom: 9px; }
+[data-id="S39"] .hdr { position: relative; height: 186px; width: 700px; margin-top: 6px; }
+[data-id="S39"] .pn { position: absolute; width: 32px; height: 32px; border-radius: 50%; border: 2px solid #C9CFD8; background: #F1F3F6; color: #5b616b; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+[data-id="S39"] .pl { position: absolute; text-align: center; font-size: 20px; font-weight: 800; color: var(--navy); }
+[data-id="S39"] .tbl td.lr { background: #FDECEA; } [data-id="S39"] .tbl td.ly { background: #FFF6D6; } [data-id="S39"] .tbl td.lg { background: #E8F5EC; } [data-id="S39"] .tbl td.lb { background: #ECEEF2; }
+[data-id="S39"] .rt .tbl td { padding-top: 14px; padding-bottom: 14px; }
+</style>
+<p class="ask">파이 1은 40핀 가운데 GPIO 5개와 GND만 쓰고, 제어 보드와 글라스 보드도 정해 둔 핀만 쓴다</p>
+<div class="row grow" style="gap:22px">
+  <div class="col" style="width:700px;flex:none">
+    <div class="sec">Raspberry Pi 5 (파이 1) 40핀 헤더</div>
+    <table class="tbl tight">
+    <tr><th>신호</th><th style="width:12%">GPIO</th><th style="width:15%">물리 핀</th><th style="width:36%">방식</th></tr>
+    <tr><td class="k">B1: 1단계 공정 정지</td><td>5</td><td>29</td><td rowspan="4">풀업 입력,<br>눌리면 LOW</td></tr>
+    <tr><td class="k">B2: 2단계 냉각</td><td>6</td><td>31</td></tr>
+    <tr><td class="k">B3: 3단계 가스 퍼지</td><td>13</td><td>33</td></tr>
+    <tr><td class="k">B4: 4단계 챔버 벤트</td><td>19</td><td>35</td></tr>
+    <tr><td class="k red">비상정지(NC 접점)</td><td>26</td><td>37</td><td>풀업 입력, 누르거나 끊기면 HIGH(비상)</td></tr>
+    <tr><td class="k">버튼 공통 GND</td><td>—</td><td>25</td><td>B1~B4 반대쪽 단자를 한 가닥으로 묶는다</td></tr>
+    </table>
+    <div class="dg note hdr">
+<span class="pn" style="left:10px;top:8px">2</span>
+<span class="pn" style="left:10px;top:50px">1</span>
+<span class="pn" style="left:44px;top:8px">4</span>
+<span class="pn" style="left:44px;top:50px">3</span>
+<span class="pn" style="left:78px;top:8px">6</span>
+<span class="pn" style="left:78px;top:50px">5</span>
+<span class="pn" style="left:112px;top:8px">8</span>
+<span class="pn" style="left:112px;top:50px">7</span>
+<span class="pn" style="left:146px;top:8px">10</span>
+<span class="pn" style="left:146px;top:50px">9</span>
+<span class="pn" style="left:180px;top:8px">12</span>
+<span class="pn" style="left:180px;top:50px">11</span>
+<span class="pn" style="left:214px;top:8px">14</span>
+<span class="pn" style="left:214px;top:50px">13</span>
+<span class="pn" style="left:248px;top:8px">16</span>
+<span class="pn" style="left:248px;top:50px">15</span>
+<span class="pn" style="left:282px;top:8px">18</span>
+<span class="pn" style="left:282px;top:50px">17</span>
+<span class="pn" style="left:316px;top:8px">20</span>
+<span class="pn" style="left:316px;top:50px">19</span>
+<span class="pn" style="left:350px;top:8px">22</span>
+<span class="pn" style="left:350px;top:50px">21</span>
+<span class="pn" style="left:384px;top:8px">24</span>
+<span class="pn" style="left:384px;top:50px">23</span>
+<span class="pn" style="left:418px;top:8px">26</span>
+<span class="pn" style="left:418px;top:50px;background:#3a3f48;color:#fff;border-color:#1f2a44">25</span>
+<span class="pn" style="left:452px;top:8px">28</span>
+<span class="pn" style="left:452px;top:50px">27</span>
+<span class="pn" style="left:486px;top:8px">30</span>
+<span class="pn" style="left:486px;top:50px;background:#F5C518;color:#1f2a44;border-color:#1f2a44">29</span>
+<span class="pn" style="left:520px;top:8px">32</span>
+<span class="pn" style="left:520px;top:50px;background:#ffffff;color:#1f2a44;border-color:#1f2a44">31</span>
+<span class="pn" style="left:554px;top:8px">34</span>
+<span class="pn" style="left:554px;top:50px;background:#F4A6C0;color:#1f2a44;border-color:#1f2a44">33</span>
+<span class="pn" style="left:588px;top:8px">36</span>
+<span class="pn" style="left:588px;top:50px;background:#2b2f36;color:#fff;border-color:#1f2a44;box-shadow:inset 0 0 0 3px #3E7BE6">35</span>
+<span class="pn" style="left:622px;top:8px">38</span>
+<span class="pn" style="left:622px;top:50px;background:#D7261E;color:#fff;border-color:#1f2a44">37</span>
+<span class="pn" style="left:656px;top:8px">40</span>
+<span class="pn" style="left:656px;top:50px">39</span>
+<div class="v gray" style="left:433px;top:82px;height:18px;border-left-width:2px"></div>
+<span class="pl" style="left:406px;top:102px;width:56px">GND</span>
+<div class="v gray" style="left:501px;top:82px;height:52px;border-left-width:2px"></div>
+<span class="pl" style="left:474px;top:136px;width:56px">B1</span>
+<div class="v gray" style="left:535px;top:82px;height:18px;border-left-width:2px"></div>
+<span class="pl" style="left:508px;top:102px;width:56px">B2</span>
+<div class="v gray" style="left:569px;top:82px;height:52px;border-left-width:2px"></div>
+<span class="pl" style="left:542px;top:136px;width:56px">B3</span>
+<div class="v gray" style="left:603px;top:82px;height:18px;border-left-width:2px"></div>
+<span class="pl" style="left:576px;top:102px;width:56px">B4</span>
+<div class="v gray" style="left:637px;top:82px;height:52px;border-left-width:2px"></div>
+<span class="pl" style="left:590px;top:136px;width:96px">비상정지</span>
+    </div>
+    <p class="cite">위 줄은 짝수 핀, 아래 줄은 홀수 핀이다. 비상정지 GND는 버튼 공통 GND와 따로 둔다.</p>
+  </div>
+  <div class="col rt" style="flex:1">
+    <div class="sec">Arduino UNO R4 Minima(제어 보드) → 릴레이</div>
+    <table class="tbl tight">
+    <tr><th>보드 핀</th><th>릴레이</th><th>출력</th><th>켜지는 명령</th></tr>
+    <tr><td class="id">D7</td><td>IN1</td><td class="lr">적색등</td><td>BLOCK</td></tr>
+    <tr><td class="id">D6</td><td>IN2</td><td class="ly">황색등</td><td>WARN</td></tr>
+    <tr><td class="id">D5</td><td>IN3</td><td class="lg">녹색등</td><td>RUN, 보드가 켜질 때</td></tr>
+    <tr><td class="id">D4</td><td>IN4</td><td class="lb">부저</td><td>BLOCK</td></tr>
+    <tr><td class="id">5V·GND</td><td>VCC·GND</td><td colspan="2">릴레이 코일 전원</td></tr>
+    <tr><td class="id">USB-C</td><td colspan="3">파이 1의 USB-A: 시리얼 115200bps, 보드 전원</td></tr>
+    </table>
+    <div class="sec">XIAO ESP32-S3 Sense(글라스 보드)</div>
+    <table class="tbl tight">
+    <tr><th style="width:32%">보드 핀</th><th>연결</th></tr>
+    <tr><td class="id">D0·D1·D2</td><td>I2S 앰프 BCLK·LRC·DIN, 16mm 스피커</td></tr>
+    <tr><td class="id">GPIO 42·41</td><td>내장 PDM 마이크 CLK·DATA(16kHz)</td></tr>
+    <tr><td class="id">카메라·안테나</td><td>OV3660(보드 위), U.FL 외장 안테나</td></tr>
+    </table>
+  </div>
+</div>

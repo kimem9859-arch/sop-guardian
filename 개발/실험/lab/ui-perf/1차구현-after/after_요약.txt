@@ -1,0 +1,6 @@
+main_after_1.out n=8 중앙값=18.60
+main_after_2.out n=8 중앙값=18.80
+main_after_3.out n=8 중앙값=18.25
+main_after_4.out n=8 중앙값=18.70
+main_after_5.out n=7 중앙값=18.70
+기준 중앙값(첫 회 버림)=18.70 · 범위 18.25~18.80

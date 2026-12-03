@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제작설계서</title>
+<link rel="stylesheet" href="../틀/제작설계서.css">
+<style>.slide-title::before{content:"| "}</style>
+</head><body>
+<div class="stage">
+<section class="slide" data-id="S50" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">개발 환경 ① 만드는 곳 · 도는 곳</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S50"] .tbl { flex: 1; }
+[data-id="S50"] .tbl td { font-size: 21px; line-height: 1.4; padding: 10px 12px; vertical-align: middle; }
+[data-id="S50"] .tbl td.k { width: 150px; white-space: normal; }
+[data-id="S50"] .tbl td.k small { display: block; font-size: 18px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+[data-id="S50"] .bridge .n { flex-direction: column; gap: 4px; }
+[data-id="S50"] .bridge .n b { font-size: 21px; }
+[data-id="S50"] .bridge .t { width: 156px; text-align: center; color: var(--muted); font-size: 18px; }
+</style>
+<p class="ask">학습과 변환은 개발 PC에서 하고, 시연은 인터넷 없이 현장 장치 네 곳에서만 실행된다</p>
+<div class="row grow" style="gap:0;align-items:stretch">
+  <div class="col" style="width:520px">
+    <div class="sec">만드는 곳: 개발 PC</div>
+    <table class="tbl">
+    <tr><td class="k">환경</td><td>Ubuntu 24.04(WSL2)<br>RTX 5060 8GB</td></tr>
+    <tr><td class="k">학습</td><td>Ultralytics 8.4.171, PyTorch 2.12.1<br>Optuna 4.9.0, albumentations 2.0.8</td></tr>
+    <tr><td class="k">변환</td><td>ONNX 1.23.1<br>Hailo DFC 3.33.1(.hef)</td></tr>
+    <tr><td class="k">라벨링</td><td>X-AnyLabeling<br>초벌 모델 반복 학습(Colab T4)</td></tr>
+    <tr><td class="k">편집·<br>형상관리</td><td>VS Code, Claude Code<br>GitHub</td></tr>
+    </table>
+  </div>
+  <div class="dg bridge" style="width:176px;height:560px;align-self:center">
+    <div class="h" style="left:8px;top:279px;width:24px"></div>
+    <div class="ar" style="left:30px;top:271px"></div>
+    <div class="n fill" style="left:44px;top:214px;width:100px;height:132px"><b>.hef</b><span style="font-size:18px">모델<br>파일</span></div>
+    <div class="h" style="left:144px;top:279px;width:18px"></div>
+    <div class="ar" style="left:160px;top:271px"></div>
+    <div class="t" style="left:10px;top:356px">파이 1에<br>올린다</div>
+  </div>
+  <div class="col" style="flex:1">
+    <div class="sec">도는 곳: 현장 장치</div>
+    <table class="tbl">
+    <tr><td class="k">파이 1<small>화면·판정·음성</small></td><td>Raspberry Pi OS 64-bit, Python 3.13<br>PyQt6 6.11.0, OpenCV 4.10.0<br>HailoRT 4.23.0, gpiozero 2.0.1, pySerial 3.5<br>sherpa-onnx 1.13.7, supertonic 1.3.1</td></tr>
+    <tr><td class="k">파이 2<small>생성형 AI</small></td><td>Ollama 0.32.13<br>gemma4:e2b-it-qat</td></tr>
+    <tr><td class="k">제어 보드<small>램프·부저</small></td><td>Arduino UNO R4 Minima<br>arduino-cli 1.4.1</td></tr>
+    <tr><td class="k">스마트 글라스<small>영상·소리</small></td><td>XIAO ESP32-S3 Sense<br>ESP32 Arduino core 3.3.10</td></tr>
+    </table>
+  </div>
+</div>
+<ul class="notes"><li>AI 가속 칩용 변환 도구는 x86 PC에서만 돌아서 변환까지 개발 PC에서 한다.</li></ul>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S51" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">개발 환경 ② AI 개발 도구 도입</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S51"] .tbl { flex: 1; }
+[data-id="S51"] .tbl th { font-size: 22px; padding: 12px 16px; }
+[data-id="S51"] .tbl th.cc { background: var(--navy); border-color: var(--navy); }
+[data-id="S51"] .tbl td { font-size: 21px; line-height: 1.45; padding: 18px 16px; vertical-align: middle; }
+[data-id="S51"] .tbl td.k { width: 170px; font-size: 24px; }
+[data-id="S51"] .tbl td.web { color: #4A4F59; }
+[data-id="S51"] .tbl td.cc, [data-id="S51"] .tbl tr:nth-child(even) td.cc { background: #EAF0FB; color: var(--navy); font-weight: 600; }
+[data-id="S51"] .cband > .v { font-size: 20px; line-height: 1.5; }
+</style>
+<p class="ask">대화창에서 답만 받는 AI가 아니라, 프로젝트 폴더 안에서 직접 일하는 AI 개발 도구를 썼다</p>
+<table class="tbl">
+<tr><th style="width:170px">구분</th><th>웹 대화형 AI</th><th class="cc">Claude Code(터미널)</th></tr>
+<tr><td class="k">일하는 곳</td><td class="web">브라우저 대화창에서 일한다.</td><td class="cc">내 컴퓨터의 프로젝트 폴더 안에서 일한다.</td></tr>
+<tr><td class="k">읽는 것</td><td class="web">사람이 붙여 넣은 글과 올린 파일만 읽는다.</td><td class="cc">프로젝트의 코드와 문서를 직접 열어 읽는다.</td></tr>
+<tr><td class="k">하는 일</td><td class="web">답을 글로 주고, 옮겨 붙이는 일은 사람이 한다.</td><td class="cc">파일을 고치고, 명령을 실행하고, 시험하고, 기록(커밋)까지 남긴다.</td></tr>
+<tr><td class="k">규칙</td><td class="web">대화를 새로 열 때마다 처음부터 다시 설명한다.</td><td class="cc">공유 규칙 문서는 매 작업마다, 작업 절차서(스킬)는 그 작업을 시작할 때 스스로 읽는다.</td></tr>
+</table>
+<div class="cband"><div class="k" style="background:var(--main)">그래서</div><div class="v">코드, 문서, 측정 기록을 한 저장소에서 함께 다루는 개발 도구로 썼다.</div></div>
+<p class="cite">Claude Code = Anthropic의 에이전트형 코딩 도구. 공식 문서 풀이: 「코드베이스를 읽고, 파일을 고치고, 명령을 실행한다」(code.claude.com)</p>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S52" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">개발 환경 ③ 사람과 AI의 개발 절차</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S52"] .steps { display: flex; align-items: stretch; }
+[data-id="S52"] .st { flex: 1; border: 2px solid var(--main); border-radius: 12px; background: #fff; padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 8px; position: relative; }
+[data-id="S52"] .st.both { border-color: var(--green); background: #EFF7F2; }
+[data-id="S52"] .st .no { width: 30px; height: 30px; border-radius: 50%; background: var(--main); color: #fff; font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+[data-id="S52"] .st.both .no { background: var(--green-ink); }
+[data-id="S52"] .st h4 { font-size: 25px; font-weight: 800; color: var(--navy); line-height: 1.25; }
+[data-id="S52"] .st p { font-size: 20px; line-height: 1.45; color: #2a2f3a; }
+[data-id="S52"] .st .sk { margin-top: auto; font-family: var(--mono); font-size: 18px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 6px; overflow-wrap: break-word; }
+[data-id="S52"] .ar2 { flex: none; width: 26px; display: flex; align-items: center; justify-content: center; }
+[data-id="S52"] .ar2 i { width: 0; height: 0; border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-left: 13px solid var(--main); }
+[data-id="S52"] .chk { display: flex; align-items: center; gap: 14px; background: #FEF5EC; border: 2px solid var(--orange); border-radius: 10px; padding: 10px 18px; font-size: 20px; line-height: 1.4; }
+[data-id="S52"] .chk b { font-size: 24px; color: var(--orange-ink); flex: none; }
+[data-id="S52"] .chk .sk { margin-left: auto; font-family: var(--mono); font-size: 18px; color: var(--muted); flex: none; }
+[data-id="S52"] .roles { display: grid; grid-template-rows: repeat(3, 1fr); gap: 10px; }
+[data-id="S52"] .rl { display: grid; grid-template-columns: 210px 1fr; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+[data-id="S52"] .rl > .k { display: flex; align-items: center; padding: 10px 18px; font-size: 26px; font-weight: 800; color: #fff; }
+[data-id="S52"] .rl > .v { display: flex; align-items: center; padding: 10px 20px; font-size: 21px; line-height: 1.45; background: #fff; }
+</style>
+<p class="ask">방향은 사람이 정하고 만드는 일은 Claude Code가 맡되, 정해 둔 절차를 따르고 완료는 함께 확인한다</p>
+<div class="sec">개발 절차</div>
+<div class="steps">
+  <div class="st"><span class="no">1</span><h4>구상 · 설계</h4><p>사람의 구상을 묻고 다듬어 설계서로 남긴다.</p><span class="sk">brainstorming</span></div>
+  <div class="ar2"><i></i></div>
+  <div class="st"><span class="no">2</span><h4>계획</h4><p>멈출 조건과 검증 기준을 넣어 계획서를 쓴다.</p><span class="sk">writing-plans</span></div>
+  <div class="ar2"><i></i></div>
+  <div class="st"><span class="no">3</span><h4>실행</h4><p>계획대로 구현하고 시험한다.</p><span class="sk">executing-plans</span></div>
+  <div class="ar2"><i></i></div>
+  <div class="st"><span class="no">4</span><h4>검토</h4><p>새로 띄운 검토 AI가 전체를 한 번 점검한다.</p><span class="sk">requesting-code-review</span></div>
+  <div class="ar2"><i></i></div>
+  <div class="st both"><span class="no">5</span><h4>공동 확인</h4><p>검증 결과와 실물 동작을 사람과 함께 확인한다.</p><span class="sk">사람 + Claude Code</span></div>
+  <div class="ar2"><i></i></div>
+  <div class="st"><span class="no">6</span><h4>마무리 기록</h4><p>기록을 남기고 저장소에 올린다.</p><span class="sk">work-close</span></div>
+</div>
+<div class="chk"><b>매 단계 전</b><span>「다 됐다」고 말하기 전에 실행 결과로 먼저 확인한다.</span><span class="sk">verification-before-completion</span></div>
+<div class="sec">역할</div>
+<div class="roles grow">
+  <div class="rl"><div class="k" style="background:var(--navy)">사람</div><div class="v">기능을 구상하고 목표를 정한다. 실물에서만 보이는 동작, 소리, 화면과 되돌리기 어려운 일은 사람이 결정한다.</div></div>
+  <div class="rl"><div class="k" style="background:var(--green-ink)">함께</div><div class="v">검증 결과와 실물 최종 동작을 함께 확인하고 「완료」는 둘이 함께 정한다.</div></div>
+  <div class="rl"><div class="k" style="background:var(--main)">Claude Code</div><div class="v">계획, 구현, 검토와 확인 증거 준비를 맡고 사람의 지시도 먼저 사실과 대조한다.</div></div>
+</div>
+<p class="cite">스킬 = Claude Code가 그 작업을 시작할 때 읽는 작업 절차서. 꼬리표는 쓴 스킬 이름(superpowers 플러그인 · work-close 는 이 프로젝트가 만든 스킬)</p>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S53" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">개발 환경 ④ 작업 생태계(하네스)</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S53"] .eco { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+[data-id="S53"] .ec { display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; border: 2px solid var(--line); background: #fff; }
+[data-id="S53"] .ec .hd2 { padding: 16px 20px; color: #fff; display: flex; align-items: center; gap: 12px; }
+[data-id="S53"] .ec .hd2 .nn { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.22); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; flex: none; }
+[data-id="S53"] .ec .hd2 h4 { font-size: 26px; font-weight: 800; line-height: 1.25; }
+[data-id="S53"] .ec ul { list-style: none; padding: 18px 22px 12px; display: flex; flex-direction: column; justify-content: center; gap: 26px; flex: 1; }
+[data-id="S53"] .ec li { font-size: 22px; line-height: 1.5; color: #2a2f3a; padding-left: 16px; position: relative; }
+[data-id="S53"] .ec li::before { content: ""; position: absolute; left: 0; top: 12px; width: 7px; height: 7px; border-radius: 50%; background: var(--main); }
+[data-id="S53"] .ec li b { color: var(--navy); }
+[data-id="S53"] .ec .rs { margin: 0 14px 14px; border-radius: 8px; padding: 12px 16px; font-size: 22px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+[data-id="S53"] .ec .rs i { width: 0; height: 0; border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-left: 12px solid currentColor; flex: none; }
+[data-id="S53"] .def { display: flex; align-items: center; gap: 16px; background: var(--soft); border-left: 5px solid var(--main); padding: 12px 20px; font-size: 21px; line-height: 1.45; }
+[data-id="S53"] .def b { font-size: 26px; color: var(--main); flex: none; }
+</style>
+<p class="ask">AI가 프로젝트를 이해하고 작업이 끊겨도 멈춘 곳부터 다시 일하도록, 규칙과 지식 문서와 이어서 하기 장치를 갖췄다</p>
+<div class="eco grow">
+  <div class="ec">
+    <div class="hd2" style="background:var(--main)"><span class="nn">1</span><h4>규칙 · 지시 문서</h4></div>
+    <ul>
+      <li><b>공유 규칙 문서</b>는 매 작업마다 자동으로 읽힌다.</li>
+      <li><b>파일별 규칙</b>은 그 파일을 열 때, <b>작업 절차서(스킬)</b>는 그 작업을 시작할 때 붙는다.</li>
+      <li><b>설정과 자동 점검 명령(훅)</b>은 지켜야 할 것을 기계로 강제한다.</li>
+    </ul>
+    <div class="rs" style="background:#EAF0FB;color:var(--main)"><i></i>AI가 일하는 방식을 정한다</div>
+  </div>
+  <div class="ec">
+    <div class="hd2" style="background:var(--navy)"><span class="nn">2</span><h4>프로젝트 지식 문서</h4></div>
+    <ul>
+      <li><b>통합문서</b>에 지금의 사실과 결정을 모은다.</li>
+      <li><b>측정 저널</b>에 측정 기록을 조건과 함께 남긴다.</li>
+      <li><b>작업로그</b>에 작업마다 진행 상황을 남긴다.</li>
+    </ul>
+    <div class="rs" style="background:#E9ECF3;color:var(--navy)"><i></i>AI가 프로젝트 전체를 이해한다</div>
+  </div>
+  <div class="ec">
+    <div class="hd2" style="background:var(--green-ink)"><span class="nn">3</span><h4>이어서 하기</h4></div>
+    <ul>
+      <li>작업을 시작하면 자동 점검 명령이 원격 저장소와 맞추고 지난번에 멈춘 곳을 알린다.</li>
+      <li><b>「이어하기」</b> 명령으로 남은 일을 이어 받는다.</li>
+      <li><b>「작업 마무리」</b> 명령으로 기록을 남기고 저장소에 올린다.</li>
+    </ul>
+    <div class="rs" style="background:#EFF7F2;color:var(--green-ink)"><i></i>중단돼도 이어서 진행한다</div>
+  </div>
+</div>
+<div class="def"><b>하네스</b><span>AI가 일하도록 감싸는 규칙, 문서, 자동 장치의 묶음이다.</span></div>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S54" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">개발 환경 ⑤ 프로젝트 관리(형상 · 이슈)</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S54"] .env { display: grid; grid-template-columns: 1fr 120px 1fr 120px 1fr; align-items: stretch; }
+[data-id="S54"] .mc { border: 2px solid var(--main); border-radius: 12px; background: #fff; padding: 18px 20px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+[data-id="S54"] .mc h4 { font-size: 25px; font-weight: 800; color: var(--navy); }
+[data-id="S54"] .mc .os { font-size: 18px; color: var(--muted); }
+[data-id="S54"] .mc p { font-size: 21px; line-height: 1.45; }
+[data-id="S54"] .repo { border: 2px solid var(--navy); border-radius: 12px; background: var(--navy); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+[data-id="S54"] .repo h4 { font-size: 25px; font-weight: 800; color: #fff; }
+[data-id="S54"] .repo .rp { background: #fff; border-radius: 8px; padding: 6px 12px; display: flex; align-items: baseline; gap: 10px; font-size: 19px; line-height: 1.35; }
+[data-id="S54"] .repo .rp b { font-family: var(--mono); font-size: 19px; color: var(--navy); flex: none; }
+[data-id="S54"] .sync { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; font-size: 18px; color: var(--main); font-weight: 700; }
+[data-id="S54"] .sync span { display: flex; align-items: center; gap: 6px; }
+[data-id="S54"] .sync .r::after { content: ""; border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-left: 12px solid var(--main); }
+[data-id="S54"] .sync .l::before { content: ""; border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-right: 12px solid var(--main); }
+[data-id="S54"] .mg { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+[data-id="S54"] .mg .box { display: flex; flex-direction: column; gap: 14px; padding: 18px 24px; }
+[data-id="S54"] .mg .box h4 { font-size: 26px; }
+[data-id="S54"] .mg .notes { font-size: 21px; display: flex; flex-direction: column; gap: 18px; }
+[data-id="S54"] .tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; }
+[data-id="S54"] .tools > b { font-size: 23px; color: var(--navy); margin-right: 8px; }
+[data-id="S54"] .tools span { font-size: 19px; border: 1px solid var(--line); background: var(--soft); border-radius: 18px; padding: 4px 14px; }
+[data-id="S54"] .tools span em { font-style: normal; font-family: var(--mono); font-weight: 700; color: var(--main); margin-right: 6px; }
+</style>
+<p class="ask">두 기기가 같은 저장소를 고치고 올리고 받아 형상을 맞췄고, 일의 진행과 멈춘 곳은 작업로그에 남겼다</p>
+<div class="env grow">
+  <div class="mc"><h4>데스크톱</h4><span class="os">Windows 10 + Ubuntu WSL2 · Claude Code</span><p>문서와 발표를 만들고, 모델을 학습해 AI 가속 칩용으로 변환한다.</p></div>
+  <div class="sync"><span class="r">올리기</span><span class="l">받기</span></div>
+  <div class="repo"><h4>GitHub 저장소 3개</h4>
+    <div class="rp"><b>sop-project</b>설계와 문서</div>
+    <div class="rp"><b>Rpi5</b>파이 코드</div>
+    <div class="rp"><b>project-docs</b>제출과 발표 문서</div>
+  </div>
+  <div class="sync"><span class="l">올리기</span><span class="r">받기</span></div>
+  <div class="mc"><h4>라즈베리파이 5</h4><span class="os">Raspberry Pi OS · Claude Code</span><p>시연 프로그램을 돌리고, 실물에서 시험한다.</p></div>
+</div>
+<div class="mg">
+  <div class="box">
+    <h4>형상관리</h4>
+    <ul class="notes">
+      <li>문서 저장소와 코드 저장소를 나눴고, 제출 저장소는 26_HC248(공개)이다.</li>
+      <li>두 기기가 같은 파일을 고치므로 고친 뒤 바로 올리고, 작업을 시작할 때마다 최신 기록부터 받았다.</li>
+      <li>저장소에 올리기(커밋) 전에 비밀번호, 키 같은 비밀 값을 자동으로 검사했다.</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h4>이슈 관리</h4>
+    <ul class="notes">
+      <li>작업마다 한 일, 멈춘 곳, 다음 할 일을 작업로그에 남겼다.</li>
+      <li>실패하거나 중단한 작업도 이유와 함께 빠짐없이 기록했다.</li>
+      <li>결정은 설계 기준 문서 하나에 모으고, 측정값은 조건과 함께 남겼다.</li>
+    </ul>
+  </div>
+</div>
+<div class="tools"><b>Claude Code 안에서 쓴 도구</b>
+  <span><em>superpowers</em>개발 절차</span>
+  <span><em>context7</em>라이브러리 공식 문서</span>
+  <span><em>korean-skills</em>맞춤법 · 문체</span>
+  <span><em>Roboflow</em>데이터셋</span>
+  <span><em>git</em>기록 · 동기화</span>
+</div>
+</div>
+<span class="page-num cite"></span>
+</section>
+</div>
+<script src="../../도구/발표덱/틀/동작.js"></script>
+</body></html>

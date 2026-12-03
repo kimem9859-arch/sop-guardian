@@ -1,0 +1,42 @@
+<!--
+제목: AS-IS / TO-BE
+구분: 본문
+산출물: 시장/기술 환경 분석서(△) — 기존 수단과의 비교
+질문: 기존 안전 수단은 정비 중에 무엇을 놓치고, 이 시스템은 그 빈칸을 어떻게 채우나
+출처: [사실 Ⅰ 개발 배경 근거(SEMI S2 인터락 해제 허용 · Kirk Key 조작 순서 강제 · 정비 중 조작 순서는 장비 신호 아님) — 54% · SEMI S2 근거 줄은 메인이 넣는 새 장(정비 작업 사고 현황)이 주인이라 뺌(10/19 메인 지시) · 특징(기존 방어층 위 한 겹) · 차별점] [개발보고서 Ⅰ-2 · Ⅰ-3] [발표 5 · 6 · 7 · 28]
+1차: 2
+-->
+<style>
+[data-id="S04"] .dg .n { font-size: 21px; }
+[data-id="S04"] .dg .n.gap { border: 2px dashed var(--gray); background: #fff; color: var(--muted); }
+[data-id="S04"] .dg .lb { position: absolute; left: 0; width: 140px; display: flex; align-items: center; font-size: 26px; font-weight: 800; color: var(--navy); }
+[data-id="S04"] .tbl td:nth-child(2) { color: var(--muted); }
+[data-id="S04"] .tbl tr td.to { background: #EAF0FB; }
+[data-id="S04"] .tbl td { padding: 19px 12px; }
+</style>
+<p class="ask">기존 수단은 정비에 들어가는 순서까지만 지키고, 정비 중 조작 순서는 비어 있다</p>
+<div class="dg" style="width:1312px;height:266px">
+  <div class="n soft" style="left:160px;top:0;width:400px;height:50px"><b>정상 운전</b></div>
+  <span class="h" style="left:560px;top:24px;width:16px"></span><span class="ar" style="left:576px;top:16px"></span>
+  <div class="n soft" style="left:590px;top:0;width:260px;height:50px"><b>정비 들어가기</b></div>
+  <span class="h" style="left:850px;top:24px;width:16px"></span><span class="ar" style="left:866px;top:16px"></span>
+  <div class="n soft" style="left:880px;top:0;width:432px;height:50px"><b>정비 중 조작</b></div>
+
+  <div class="lb" style="top:66px;height:92px">기존 수단</div>
+  <div class="n fill" style="left:160px;top:66px;width:400px;height:92px">인터락이 장비 상태와 들어가는 순서를 강제한다</div>
+  <div class="n" style="left:590px;top:66px;width:260px;height:92px">의도적 조작으로 인터락을 푼다</div>
+  <div class="n gap" style="left:880px;top:66px;width:432px;height:92px">작업자의 주의에 기댄다. 인터락은 누르는 순서를 확인하지 않는다</div>
+
+  <div class="lb" style="top:174px;height:92px">본 시스템</div>
+  <div class="n soft" style="left:160px;top:174px;width:690px;height:92px">기존 안전장치는 그대로 두고 그 위에 한 겹을 더한다</div>
+  <div class="n navy" style="left:880px;top:174px;width:432px;height:92px">틀린 버튼에 손이 머물면 경고하고, 강행해 누르면 그 입력을 막는다</div>
+</div>
+<table class="tbl">
+<tr><th style="width:16%">비교 축</th><th style="width:38%">기존 수단(AS-IS)</th><th class="to">본 시스템(TO-BE)</th></tr>
+<tr><td class="k">무엇을 보나</td><td>설비 상태. 에너지 차단과 접근 허용 여부</td><td class="to">작업자의 조작 순서. 손끝이 다가간 버튼을 지금 단계와 대조한다</td></tr>
+<tr><td class="k">카메라 시점</td><td>3인칭 고정 카메라 또는 없음</td><td class="to">1인칭 착용. 작업자 시야와 같다</td></tr>
+<tr><td class="k">사각지대</td><td>작업자 몸에 가려 손과 버튼을 놓친다</td><td class="to">손·버튼·공구가 화면 안에 들어온다</td></tr>
+<tr><td class="k">공구</td><td>작업자가 고른 공구는 설비에 신호로 들어가지 않는다</td><td class="to">손에 쥔 공구를 확인해 단계 진행 조건으로 삼는다</td></tr>
+<tr><td class="k">절차 확인</td><td>지시서를 손에 들고 확인한다</td><td class="to">화면의 단계 카드와 음성 질문으로 지금 차례를 확인한다</td></tr>
+<tr><td class="k">데이터</td><td>—</td><td class="to">영상을 외부 서버로 보내지 않고 현장 장치 안에서 처리한다</td></tr>
+</table>

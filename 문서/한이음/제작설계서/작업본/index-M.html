@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제작설계서</title>
+<link rel="stylesheet" href="../틀/제작설계서.css">
+<style>.slide-title::before{content:"| "}</style>
+</head><body>
+<div class="stage">
+<section class="slide" data-id="S02" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">시장/기술 환경 분석 ① 정비 작업 사고 현황</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<p class="ask">제조업 끼임 사망사고의 절반 넘게가 수리, 정비, 청소 같은 비정형 작업 중에 일어난다</p>
+<p class="ask-sub">반도체 장비 정비는 사람이 장비를 열고 직접 다가가는 작업이라, 조작 순서를 놓치면 설비 손상이나 사고로 이어질 수 있다</p>
+<style>[data-id] .n1 .box p{font-size:22px}[data-id] .n1 .box h4{font-size:24px}[data-id] .n1 .box{padding:16px 20px;flex:1;display:flex;flex-direction:column;justify-content:center}</style>
+<div class="row n1 grow" style="gap:32px;align-items:stretch;margin-top:8px">
+  <div class="col" style="width:520px;justify-content:center;gap:18px">
+    <p class="big" style="font-size:128px">약 54%</p>
+    <div style="height:48px;border-radius:24px;background:var(--soft);border:1px solid var(--line);position:relative;overflow:hidden"><div style="position:absolute;left:0;top:0;bottom:0;width:54%;background:var(--red)"></div></div>
+    <p style="font-size:24px;line-height:1.5">국내 제조업 끼임 사망사고 가운데 비정형 작업에서 일어난 비율<sup class="cite" style="font-size:16px">3</sup></p>
+  </div>
+  <div class="col" style="flex:1;gap:16px">
+    <div class="box"><h4>유해물질을 다루는 장비</h4><p>반도체 공정은 불화수소 같은 유해 화학물질을 다룬다<sup class="cite" style="font-size:16px">1</sup></p></div>
+    <div class="box"><h4>잠금을 풀고 들어가는 정비</h4><p>정비 때는 안전 잠금장치인 인터락을 풀고 보호 구역에 들어가기도 한다<sup class="cite" style="font-size:16px">2</sup></p></div>
+    <div class="box"><h4>사람의 주의에 기대는 관리</h4><p>주의와 절차에 기대는 관리 방법은 설비로 막는 방법보다 효과가 낮다<sup class="cite" style="font-size:16px">4</sup></p></div>
+    <div class="box navy"><h4>그래서 필요한 것</h4><p>정비 중에도 순서 위반을 입력 전에 알리고, 강행하면 그 조작을 막는 장치</p></div>
+  </div>
+</div>
+<p class="cite">출처: 1 삼성반도체 용어사전 「불화수소」 · 2 SEMI S2-0715 · 3 한국산업안전보건공단 「Connect+ 데이터로 보는 안전」(제조업 전체 통계) · 4 NIOSH 「Hierarchy of Controls」</p>
+</div>
+<span class="page-num cite"></span>
+</section>
+
+<section class="slide" data-id="S03" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">시장/기술 환경 분석 ② 기존 기술과 비교</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<p class="ask">현장 비전 AI는 상태를 보고, 스마트 글라스 작업 지원은 안내만 한다. 이 시스템은 정비 중 조작 순서를 보고 막는다</p>
+<style>[data-id] .n2 td{padding:26px 14px}[data-id] .n2b .box{display:flex;flex-direction:column;justify-content:center;padding:16px 20px}[data-id] .n2b .box p{font-size:22px}[data-id] .n2b .box h4{font-size:24px}</style>
+<table class="tbl n2">
+<tr><th style="width:24%">구분</th><th style="width:27%">탐지 대상</th><th style="width:19%">알림 대상</th><th>개입</th></tr>
+<tr><td class="k">산업안전 비전 AI</td><td>현장 카메라 속 안전모 착용, 침입, 쓰러짐, 연기 같은 상태와 사건</td><td>자료에 대상 없음</td><td>알림</td></tr>
+<tr><td class="k">1인칭 오류 검출 연구</td><td>1인칭 영상 속 절차 오류</td><td>연구 단계</td><td>없음</td></tr>
+<tr><td class="k">스마트 글라스 작업 지원</td><td>판정 없음(작업자의 음성과 시선 입력으로 진행)</td><td>작업자</td><td>없음(작업 지시 안내)</td></tr>
+<tr><td class="k to">본 시스템</td><td class="to"><b>정비 중 작업자의 조작 순서</b></td><td class="to"><b>작업자 본인</b></td><td class="to"><b>누르기 전 경고, 강행하면 그 입력 차단</b></td></tr>
+</table>
+<div class="row grow n2b" style="gap:16px">
+  <div class="box soft" style="flex:1"><h4>작업자 시점이 유리한 이유</h4><p>3인칭 카메라에서는 조작 대상이 작게 잡히고 작업자 몸에 자주 가린다. 1인칭 착용 카메라는 손끝의 조작을 가리지 않고 보여 준다<sup class="cite" style="font-size:16px">K</sup></p></div>
+  <div class="box soft" style="flex:1"><h4>조사 결과</h4><p>조사한 범위 안에서 1인칭 판정, 순서 경고, 조작 차단, 웨어러블 네 가지를 정비 작업에 함께 적용한 사례는 찾지 못했다</p></div>
+</div>
+<p class="cite">조사 범위: 2026. 8. 29. 기준 공개 논문 · 웹 문헌 · 상용 제품 페이지(특허 · 비공개 사내 시스템 제외) · 성능 비교가 아닌 기능 비교 · K: EgoProceL(1인칭 절차 학습 연구)</p>
+</div>
+<span class="page-num cite"></span>
+</section>
+</div>
+<script src="../../도구/발표덱/틀/동작.js"></script>
+</body></html>

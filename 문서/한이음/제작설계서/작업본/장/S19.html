@@ -1,0 +1,49 @@
+<!--
+제목: 화면 설계서 ② 작업 진행
+구분: 본문
+산출물: 화면 설계서(△)
+질문: 작업 중에 지금 단계 · 남은 대기 · 필요 공구를 어떻게 보여 주나
+출처: [개발보고서 그림 s06_작업중] [사실 작업자 화면 — 단계 카드 · 대기 칸 · 공구 칸] [코드 D/overlay.py:436-489] — 번호 1 · 2 = S16 화면 번호 · 「대기 중 같은 버튼 재입력 무시」 메모는 판정 규칙이라 뺌(S25 쪽) · 경고 중 「일시정지」는 경고 화면(S20) 몫 · 위치 그림 줄 아래로 = 사용자 2026-10-20 댓글 반영
+⏳ 확대 조각은 1200×800 화면 그림에서 자른 것이라 흐리다 — 실물 고해상도 캡처(파이)를 받으면 다시 자를 것(화면에는 쓰지 않음)
+1차: 15 · 16
+-->
+<style>
+[data-id="S19"] .shot .pin { left: 8px; top: 8px; }
+[data-id="S19"] .loc .pin { width: 28px; height: 28px; font-size: 18px; }
+[data-id="S19"] .fl { display: flex; flex-direction: column; gap: 10px; }
+[data-id="S19"] .rc { justify-content: space-between; }
+[data-id="S19"] .fl .lab { font-size: 23px; font-weight: 700; color: var(--navy); }
+[data-id="S19"] .fl .flow > .box { display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px 10px; min-height: 86px; font-size: 20px; background: var(--soft); border-color: var(--line); }
+[data-id="S19"] .fl .flow > .box.end { background: #EFF7F2; border-color: var(--green); }
+[data-id="S19"] .fl .side { font-size: 20px; border-left: 4px solid var(--orange); background: #FEF5EC; padding: 10px 14px; border-radius: 0 8px 8px 0; }
+</style>
+<p class="ask">단계 카드는 순서를, 대기·공구 상자는 지금 단계를 끝내는 조건을 알려 준다</p>
+<div class="row grow" style="gap:22px">
+  <div class="col" style="width:600px;flex:none">
+    <div class="shot" style="width:600px;height:433px"><img src="../그림/화면/s06_단계카드.jpg" alt="단계 카드"><span class="pin">1</span></div>
+    <p class="cap">단계 카드: 1단계 끝(초록), 2단계 지금(노랑)</p>
+    <div class="row" style="align-items:center;gap:16px;margin-top:auto">
+      <div class="shot loc" style="width:330px;height:220px">
+        <img src="../../개발보고서/그림/화면/s06_작업중.jpg" alt="작업 화면 전체">
+        <span class="callout" style="left:22px;top:4px;width:82px;height:60px;border-width:3px"></span>
+        <span class="callout" style="left:213px;top:4px;width:82px;height:33px;border-width:3px"></span>
+        <span class="pin" style="left:108px;top:4px">1</span>
+        <span class="pin" style="left:181px;top:4px">2</span>
+      </div>
+      <p class="cap" style="text-align:left;flex:1">두 조각은 작업 화면의 왼쪽 위와 오른쪽 위다</p>
+    </div>
+  </div>
+  <div class="col rc" style="flex:1">
+    <div class="col" style="gap:4px"><div class="shot" style="width:690px;height:274px"><img src="../그림/화면/s06_대기상자.jpg" alt="대기 공구 상자"><span class="pin">2</span></div>
+    <p class="cap">대기·공구 상자: 「전극 온도 하강 4 / 5초」, 「렌치를 손에 쥐어 주세요」</p></div>
+    <div class="fl">
+      <div class="lab">대기 칸</div>
+      <div class="flow"><div class="box">작업 이름과 「N / 5초」</div><div class="arrow">→</div><div class="box end">「완료」</div></div>
+    </div>
+    <div class="fl">
+      <div class="lab">공구 칸</div>
+      <div class="flow"><div class="box">「렌치를 손에 쥐어 주세요」</div><div class="arrow">→</div><div class="box">「확인 중 N/3」</div><div class="arrow">→</div><div class="box end">「렌치를 쥐었습니다」</div></div>
+      <div class="side">다른 공구를 쥐면 「다른 공구를 쥐고 있습니다」를 보인다</div>
+    </div>
+  </div>
+</div>

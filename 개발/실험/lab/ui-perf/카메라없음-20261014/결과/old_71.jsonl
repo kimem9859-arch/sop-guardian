@@ -1,0 +1,5 @@
+{"tag": "대기(작업 전)", "sec": 30.0, "total": 1.1, "top": [["python3", 1.07], ["GUI(주 스레드)", 0.03], ["QXcbEventQueue", 0.0], ["QDBusConnection", 0.0], ["CameraThread", 0.0]]}
+{"tag": "작업 진행(게이지 10초)", "sec": 9.0, "total": 5.33, "top": [["GUI(주 스레드)", 4.0], ["python3", 1.33], ["QXcbEventQueue", 0.0], ["QDBusConnection", 0.0], ["CameraThread", 0.0]]}
+{"tag": "작업 중 정지 화면", "sec": 20.0, "total": 1.05, "top": [["python3", 1.0], ["GUI(주 스레드)", 0.05], ["QXcbEventQueue", 0.0], ["QDBusConnection", 0.0], ["CameraThread", 0.0]]}
+{"tag": "차단", "sec": 30.0, "total": 8.2, "top": [["GUI(주 스레드)", 4.7], ["Thread (pooled)", 2.3], ["python3", 1.17], ["QXcbEventQueue", 0.03], ["QDBusConnection", 0.0]]}
+{"tag": "메뉴 열림", "sec": 20.0, "total": 10.35, "top": [["GUI(주 스레드)", 6.8], ["Thread (pooled)", 2.35], ["python3", 1.2], ["QXcbEventQueue", 0.0], ["QDBusConnection", 0.0]]}

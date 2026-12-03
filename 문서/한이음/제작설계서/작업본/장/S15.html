@@ -1,0 +1,40 @@
+<!--
+제목: UI/UX 정의서
+구분: 본문
+산출물: UI/UX 정의서(△)
+질문: 작업자 화면은 무엇을 어떤 순서로 보여 주도록 설계했나
+출처: [개발보고서 Ⅱ-5 UI 제작 노력] [사실 작업자 화면 · 작업자 화면(10/14 개선) 「제약 = 처리 FPS 감소 3% 이내」 · 「우선순위 = 차단 > 순서 경고 > 공구 경고 > 안내」] [통합 §8.2] [코드 D/theme.py:113-114 경고 · 차단 때 뒤 화면 어둡게] — 상태 칸 바탕 = 화면 색(표 칸 안 색 견본은 pptx 에서 빠져 바탕색으로 씀) · 1차 11장의 세 층 색 띠(지각 · 이해 · 예측)를 되살림 · 아래 메모 두 줄 제거 = 사용자 2026-10-20 댓글 반영
+1차: 11
+-->
+<style>
+[data-id="S15"] .two { display: grid; grid-template-columns: 540px 1fr; gap: 18px; }
+[data-id="S15"] .two > .col { gap: 12px; }
+[data-id="S15"] .cband { grid-template-columns: 150px 1fr; flex: 1; }
+[data-id="S15"] .cband > .k { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; font-size: 26px; }
+[data-id="S15"] .cband > .k span { font-size: 18px; font-weight: 600; color: #F1F4FA; line-height: 1.3; }
+[data-id="S15"] .cband > .v { display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+[data-id="S15"] .cband > .v .el { font-size: 18px; color: var(--muted); }
+[data-id="S15"] .tbl td { padding: 25px 12px; vertical-align: middle; }
+[data-id="S15"] .tbl td.k { white-space: nowrap; border-bottom-color: #fff; }
+[data-id="S15"] .two > .col:last-child .tbl { flex: 1; }   /* 메모를 지운 뒤 표가 왼쪽 카드 끝까지 · 사용자 2026-10-20 댓글 */
+</style>
+<p class="ask">작업자가 시스템이 무엇을 보고 어떻게 판단했는지 바로 알아야 경고를 따른다</p>
+<div class="two grow">
+  <div class="col">
+    <div class="sec">정보 세 층</div>
+    <div class="cband"><div class="k" style="background:var(--main)">지각<span>무엇이 보이는가</span></div><div class="v"><p>작업자 시점 영상 위에 버튼, 공구 인식 상자와 손 관절을 그대로 겹쳐 보여 준다.</p><p class="el">화면 요소: 인식 상자, 손 관절</p></div></div>
+    <div class="cband"><div class="k" style="background:var(--orange-ink)">이해<span>지금 옳은가</span></div><div class="v"><p>단계 카드의 표시와 색, 영상 가장자리 테두리 색으로 지금 상태를 알린다.</p><p class="el">화면 요소: 단계 카드, 가장자리 테두리</p></div></div>
+    <div class="cband"><div class="k" style="background:var(--green-ink)">예측<span>다음에 무엇을 하는가</span></div><div class="v"><p>지금 눌러야 할 버튼, 남은 대기 시간, 손에 쥐어야 할 공구를 글로 알린다.</p><p class="el">화면 요소: 단계 목록, 대기·공구 상자</p></div></div>
+  </div>
+  <div class="col">
+    <div class="sec">화면 상태와 색</div>
+    <table class="tbl">
+    <tr><th style="width:24%">상태</th><th style="width:44%">화면</th><th>색·소리</th></tr>
+    <tr><td class="k" style="background:#E6E8EC">대기</td><td>가운데 「작업 시작」 버튼과 연결 상태</td><td>회색 화면, 녹색등</td></tr>
+    <tr><td class="k" style="background:#FFF1C2">작업 진행</td><td>단계 카드, 대기·공구 상자, 인식 상자, 상태 막대</td><td>지금 노랑, 끝 초록, 남은 단계 회색</td></tr>
+    <tr><td class="k" style="background:#FDE4CC">경고</td><td>가운데 경고 상자와 줄어드는 3초 줄, 대기 일시정지</td><td>주황 테두리, 황색등, 음성</td></tr>
+    <tr><td class="k" style="background:#F9D6D3">차단</td><td>가운데 차단 상자와 왼쪽 아래 「차단 해제」 버튼</td><td>빨강 테두리, 적색등, 부저, 음성</td></tr>
+    <tr><td class="k" style="background:#D3EBDC">결과</td><td>판정 띠, 숫자 칸 4개, 누른 순서, 단계별 소요 시간</td><td>완주 초록, 위반 빨강</td></tr>
+    </table>
+  </div>
+</div>

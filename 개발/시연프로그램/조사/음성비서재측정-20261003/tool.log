@@ -1,0 +1,3 @@
+[tool_worker] 준비 완료 — models/tool_v3.pt conf=0.65
+[tool] 워커 준비
+[tool_worker] 부모가 사라져 종료한다

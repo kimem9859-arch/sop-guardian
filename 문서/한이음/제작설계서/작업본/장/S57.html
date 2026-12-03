@@ -1,0 +1,59 @@
+<!--
+제목: 데이터셋 구축
+구분: 본문
+산출물: 참고 — 데이터셋
+질문: 버튼 · 공구 모델을 학습할 데이터는 어떻게 만들었나
+출처: [사실 Ⅱ-5 데이터셋 구축(클래스별 상자 · 나눔 · 기계 점검 4종 · 장소2 채점 묶음 · 옛 데이터)] [개발보고서 Ⅱ-5 데이터셋 구축의 노력]
+1차: 49 · 50
+-->
+<style>
+[data-id="S57"] .flow .box { min-height: 120px; display: flex; flex-direction: column; justify-content: center; padding: 10px 12px; }
+[data-id="S57"] .flow .box p { font-size: 19px; line-height: 1.4; }
+[data-id="S57"] .bars { display: flex; flex-direction: column; gap: 14px; }
+[data-id="S57"] .bars .g { font-size: 19px; color: var(--muted); margin-top: 10px; }
+[data-id="S57"] .bars .r { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 12px; font-size: 20px; }
+[data-id="S57"] .bars .r > span:first-child { font-weight: 700; color: var(--navy); }
+[data-id="S57"] .bars .tr { display: flex; align-items: center; gap: 10px; }
+[data-id="S57"] .bars .b { height: 34px; border-radius: 4px; background: var(--main); flex: none; }
+[data-id="S57"] .bars .b.t { background: #7C8FC4; }
+[data-id="S57"] .bars .v { font-size: 20px; color: var(--ink); }
+</style>
+<p class="ask">직접 찍은 사진에 모델이 먼저 그린 상자를 사람이 하나하나 검토해 정답을 만들었다</p>
+<p class="ask-sub">공개 공구 데이터로 배운 모델이 시연 콘솔에서 공구를 찾지 못해, 직접 촬영으로 바꿨다.</p>
+<div class="flow">
+  <div class="box c"><h4>① 촬영</h4><p>스마트 글라스를 쓰고<br>시연 콘솔에서 찍는다</p></div><div class="arrow">→</div>
+  <div class="box c"><h4>② 초벌</h4><p>우리 모델이 상자를<br>먼저 그린다</p></div><div class="arrow">→</div>
+  <div class="box green c"><h4>③ 사람 검토</h4><p>3~4명이 상자를<br>하나하나 확인한다</p></div><div class="arrow">→</div>
+  <div class="box c"><h4>④ 기계 점검</h4><p>중복, 개수 초과,<br>같은 자리 다른 이름 등 4종</p></div><div class="arrow">→</div>
+  <div class="box c"><h4>⑤ 나누기</h4><p>같은 장면이 학습과 시험에<br>섞이지 않게 촬영 순서대로</p></div>
+</div>
+<div class="row grow" style="gap:36px">
+  <div class="col" style="flex:1.15">
+    <div class="sec">라벨: 사진 2,010장, 상자 7,695개</div>
+    <div class="bars">
+      <div class="g">버튼 5종, 상자 5,944개</div>
+      <div class="r"><span>B1</span><div class="tr"><i class="b" style="width:422px"></i><span class="v">1,189</span></div></div>
+      <div class="r"><span>B2</span><div class="tr"><i class="b" style="width:470px"></i><span class="v">1,323</span></div></div>
+      <div class="r"><span>B3</span><div class="tr"><i class="b" style="width:415px"></i><span class="v">1,169</span></div></div>
+      <div class="r"><span>B4</span><div class="tr"><i class="b" style="width:406px"></i><span class="v">1,143</span></div></div>
+      <div class="r"><span>비상정지</span><div class="tr"><i class="b" style="width:398px"></i><span class="v">1,120</span></div></div>
+      <div class="g">공구 3종, 상자 1,751개</div>
+      <div class="r"><span>드라이버</span><div class="tr"><i class="b t" style="width:150px"></i><span class="v">421</span></div></div>
+      <div class="r"><span>렌치</span><div class="tr"><i class="b t" style="width:320px"></i><span class="v">901</span></div></div>
+      <div class="r"><span>플라이어</span><div class="tr"><i class="b t" style="width:152px"></i><span class="v">429</span></div></div>
+    </div>
+  </div>
+  <div class="col" style="flex:1">
+    <div class="sec">나누기: 사진 수</div>
+    <table class="tbl">
+    <tr><th>모델</th><th>학습</th><th>검증</th><th>시험</th></tr>
+    <tr><td class="k">버튼</td><td>1,022</td><td>157</td><td>292</td></tr>
+    <tr><td class="k">공구</td><td>634</td><td>177</td><td>292</td></tr>
+    </table>
+    <div class="box soft"><p>다른 날 찍은 장소2의 채점 사진 194장은 사진마다 2명이 검토했고, 학습에는 쓰지 않았다.</p></div>
+    <ul class="notes" style="margin-top:4px">
+      <li>검토가 끝난 뒤 기계 점검으로 9장을 더 바로잡았다.</li>
+      <li>초벌 모델을 반복 학습해 사람이 손댈 상자를 줄였다.</li>
+    </ul>
+  </div>
+</div>

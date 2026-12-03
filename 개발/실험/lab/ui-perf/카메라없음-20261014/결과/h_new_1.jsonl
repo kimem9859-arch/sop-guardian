@@ -1,0 +1,7 @@
+{"tag": "대기(작업 전)", "sec": 30.0, "total": 0.03, "top": [["GUI(주 스레드)", 0.03], ["QXcbEventQueue", 0.0], ["QDBusConnection", 0.0], ["python3", 0.0]]}
+{"tag": "작업 진행(게이지 10초)", "sec": 9.0, "total": 3.56, "top": [["GUI(주 스레드)", 3.56], ["QXcbEventQueue", 0.0], ["QDBusConnection", 0.0], ["python3", 0.0], ["Thread (pooled)", 0.0]]}
+{"tag": "작업 중 정지 화면", "sec": 20.0, "total": 1.25, "top": [["GUI(주 스레드)", 1.2], ["QXcbEventQueue", 0.05], ["QDBusConnection", 0.0], ["python3", 0.0], ["Thread (pooled)", 0.0]]}
+{"tag": "경고(첫 3초)", "sec": 3.0, "total": 3.67, "top": [["GUI(주 스레드)", 3.67], ["QXcbEventQueue", 0.0], ["QDBusConnection", 0.0], ["python3", 0.0], ["Thread (pooled)", 0.0]]}
+{"tag": "경고(3초 뒤)", "sec": 10.0, "total": 1.0, "top": [["GUI(주 스레드)", 1.0], ["QXcbEventQueue", 0.0], ["QDBusConnection", 0.0], ["python3", 0.0], ["Thread (pooled)", 0.0]]}
+{"tag": "차단", "sec": 30.0, "total": 25.77, "top": [["GUI(주 스레드)", 22.43], ["Thread (pooled)", 3.23], ["QXcbEventQueue", 0.1], ["QDBusConnection", 0.0], ["python3", 0.0]]}
+{"tag": "메뉴 열림", "sec": 20.0, "total": 30.65, "top": [["GUI(주 스레드)", 26.7], ["Thread (pooled)", 3.85], ["QXcbEventQueue", 0.1], ["QDBusConnection", 0.0], ["python3", 0.0]]}

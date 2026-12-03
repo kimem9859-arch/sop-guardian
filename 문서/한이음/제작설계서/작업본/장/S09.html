@@ -1,0 +1,54 @@
+<!--
+제목: 요구사항 정의서 — 비기능
+구분: 본문
+산출물: 요구사항 정의서(○)
+질문: 기능이 맞게 도는 것 말고, 어떤 품질을 지켜야 하나
+출처: [사실 통신 경로 · 소프트웨어 구성 블록 · ⑤ · ⑦ · ⑨] [통합 §4.1 목표] [개발보고서 Ⅰ-3 특징] · 「약 0.07초에 한 장」 = 초당 15장을 나눈 값 · NFR-02 목표 50ms = 사용자 2026-10-20 댓글(측정 최댓값 16.8ms · S59)
+1차: 6
+-->
+<style>
+[data-id="S09"] .quad { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 0.44fr 0.56fr; gap: 14px; }
+[data-id="S09"] .quad > .box { display: flex; flex-direction: column; gap: 8px; padding: 12px 18px 14px; }
+[data-id="S09"] .hd2 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 2px solid var(--line); padding-bottom: 6px; }
+[data-id="S09"] .hd2 h4 { font-size: 24px; margin: 0; }
+[data-id="S09"] .hd2 .big { font-size: 40px; }
+[data-id="S09"] .hd2 small { font-size: 18px; color: var(--muted); font-weight: 500; margin-left: 6px; }
+[data-id="S09"] .nf { display: flex; flex-direction: column; justify-content: space-evenly; flex: 1; gap: 8px; }
+[data-id="S09"] .nf p { font-size: 19px; line-height: 1.42; }
+[data-id="S09"] .nf b { display: block; font-size: 23px; line-height: 1.3; color: var(--navy); margin-bottom: 2px; }
+[data-id="S09"] .nf b .id { color: var(--main); margin-right: 6px; }
+[data-id="S09"] .nf .goal { font-size: 18px; color: var(--muted); border-top: 1px dashed #C9D0DC; margin-top: 6px; padding-top: 5px; }
+</style>
+<p class="ask">누르기 전에 판정을 끝낼 만큼 빠르고 작업 정보가 밖으로 새지 않아야 하며, 장치 하나가 멈춰도 판정은 계속돼야 한다</p>
+<div class="quad grow">
+  <div class="box">
+    <div class="hd2"><h4>빠르다</h4><span class="big">초당 15장<small>약 0.07초에 한 장</small></span></div>
+    <div class="nf">
+      <div><p><b><span class="id">NFR-01</span>실시간성</b>착용 카메라 영상을 지연 없이 처리해 버튼을 누르기 전에 판정을 마친다.</p><p class="goal">목표: 모든 인식을 켠 상태에서 초당 15장(fps) 이상</p></div>
+      <div><p><b><span class="id">NFR-02</span>응답성</b>판정에서 제어 보드 응답까지 바로 이어진다.</p><p class="goal">목표: 판정부터 응답까지 0.05초(50ms) 이내</p></div>
+    </div>
+  </div>
+  <div class="box">
+    <div class="hd2"><h4>밖으로 새지 않는다</h4><span class="big">폐쇄망</span></div>
+    <div class="nf">
+      <div><p><b><span class="id">NFR-03</span>독립성</b>외부 서버와 인터넷 없이 장치 안에서 인식, 판정, 음성 처리를 끝낸다.</p><p class="goal">목표: 클라우드 호출 없음</p></div>
+      <div><p><b><span class="id">NFR-04</span>보안성</b>작업 영상과 절차 정보를 밖으로 내보내지 않는다.</p><p class="goal">목표: 폐쇄망에서 동작</p></div>
+    </div>
+  </div>
+  <div class="box">
+    <div class="hd2"><h4>멈추지 않는다</h4><span class="big">판정 계속</span></div>
+    <div class="nf">
+      <div><p><b><span class="id">NFR-05</span>차단 확실성</b>차단 명령이 실제로 닿았는지 확인한다.</p><p class="goal">목표: 응답(ACK) 확인, 없으면 두 번까지 다시 보낸 뒤 알람</p></div>
+      <div><p><b><span class="id">NFR-06</span>검출 연속성</b>손 가림이나 흔들림으로 검출이 잠깐 끊겨도 판정을 멈추지 않는다.</p><p class="goal">목표: 짧은 끊김 동안 직전 위치 유지</p></div>
+      <div><p><b><span class="id">NFR-09</span>장애 대응</b>제어 보드나 음성비서가 멈춰도 판정과 화면은 계속 돈다.</p><p class="goal">목표: 미연결 알림 표시, 음성비서 자동 재시작</p></div>
+    </div>
+  </div>
+  <div class="box">
+    <div class="hd2"><h4>믿을 수 있고 바꾸기 쉽다</h4><span class="big">고정 규칙</span></div>
+    <div class="nf">
+      <div><p><b><span class="id">NFR-07</span>재현성</b>같은 상황이면 같은 판정이 나오고 그 근거를 설명할 수 있다.</p><p class="goal">목표: 순서 판정은 확률이 아닌 고정 규칙</p></div>
+      <div><p><b><span class="id">NFR-08</span>안내 신뢰성</b>음성 안내가 시스템 상태와 어긋나지 않는다.</p><p class="goal">목표: 상태 질문에는 생성형 AI 없이 바로 답하고, 생성형 AI 답은 재생 전에 다시 확인</p></div>
+      <div><p><b><span class="id">NFR-10</span>변경 용이성</b>정비 순서가 바뀌어도 코드를 고치지 않는다.</p><p class="goal">목표: 절차서 파일 하나만 수정</p></div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,60 @@
+<!--
+제목: AI 모델 학습 · 변환
+구분: 본문
+산출물: 참고 — 모델 학습
+질문: 모델은 어떻게 학습하고, AI 가속 칩에서 돌게 어떻게 바꿨나
+출처: [사실 ② · ③ 손 추적 · ④ · ⑧ 엣지 가속 · Ⅱ-4 개발 PC · 학습 · 변환(DFC 데스크톱 CPU 약 34분)] [개발보고서 Ⅱ-3 엣지 가속 · Ⅱ-5 직접 측정과 반복 시험] [발표 33]
+1차: 51
+-->
+<style>
+[data-id="S58"] .pipe { display: flex; align-items: stretch; flex: 1; min-height: 0; }
+[data-id="S58"] .stg { border: 2px solid var(--main); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; background: #fff; }
+[data-id="S58"] .stg .sh { display: flex; align-items: center; gap: 10px; background: var(--main); color: #fff; padding: 12px 16px; }
+[data-id="S58"] .stg .sh b { font-size: 26px; font-weight: 800; }
+[data-id="S58"] .stg .sh small { font-size: 19px; opacity: 0.95; margin-left: auto; }
+[data-id="S58"] .stg .sh .num { background: #fff; color: var(--main); margin: 0; }
+[data-id="S58"] .stg.end { border-color: var(--navy); }
+[data-id="S58"] .stg.end .sh { background: var(--navy); }
+[data-id="S58"] .stg .bd { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 30px; padding: 26px 22px; }
+[data-id="S58"] .it b { display: block; font-size: 25px; color: var(--navy); margin-bottom: 2px; }
+[data-id="S58"] .it p { font-size: 20px; line-height: 1.5; }
+[data-id="S58"] .chain { display: flex; align-items: center; gap: 0; }
+[data-id="S58"] .chain .box { flex: 1; text-align: center; padding: 12px 4px; font-size: 20px; display: flex; align-items: center; justify-content: center; }
+[data-id="S58"] .chain .arrow { width: 26px; font-size: 22px; }
+[data-id="S58"] .chip { font-size: 56px; font-weight: 800; color: var(--navy); text-align: center; margin-top: 6px; }
+[data-id="S58"] .mods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+[data-id="S58"] .mods span { border: 1px solid var(--line); background: var(--soft); border-radius: 8px; padding: 16px 6px; text-align: center; font-size: 21px; }
+[data-id="S58"] .pipe > .arrow { width: 40px; font-size: 32px; }
+[data-id="S58"] .cband > .v code { font-family: var(--mono); font-size: 19px; color: var(--navy); }
+</style>
+<p class="ask">학습 조건을 바꿔 가며 25번 비교한 뒤, 고른 모델을 8비트 정수 연산용으로 변환했다</p>
+<div class="pipe">
+  <div class="stg" style="flex:1.1">
+    <div class="sh"><span class="num">1</span><b>학습</b><small>개발 PC</small></div>
+    <div class="bd">
+      <div class="it"><b>바탕 모델</b><p>공개 사전 학습 모델 YOLOv8n을 우리 사진으로 미세 학습한다.</p></div>
+      <div class="it"><b>모델 둘</b><p>버튼 5종과 공구 3종을 따로 학습한다.</p></div>
+      <div class="it"><b>학습 반복(에포크)</b><p>같은 사진 묶음을 120번 되풀이해 학습한다.</p></div>
+    </div>
+  </div>
+  <div class="arrow">→</div>
+  <div class="stg" style="flex:1.2">
+    <div class="sh"><span class="num">2</span><b>변환</b><small>개발 PC</small></div>
+    <div class="bd">
+      <div class="chain"><div class="box">PyTorch</div><div class="arrow">→</div><div class="box">ONNX</div><div class="arrow">→</div><div class="box green">.hef</div></div>
+      <div class="it"><b>양자화</b><p>숫자 표현을 8비트 정수로 줄여 칩에서 빠르게 계산한다. 보정에는 학습 사진을 쓴다.</p></div>
+      <div class="it"><b>손실 줄이기</b><p>양자화로 생기는 정확도 손실을 줄이는 추가 학습을 함께 한다.</p></div>
+    </div>
+  </div>
+  <div class="arrow">→</div>
+  <div class="stg end" style="flex:0.75">
+    <div class="sh"><span class="num">3</span><b>실행</b><small>파이 1</small></div>
+    <div class="bd">
+      <div class="it"><b>AI 가속 칩</b></div>
+      <div class="chip">Hailo-8</div>
+      <div class="it"><b>칩 하나에서 도는 모델</b></div>
+      <div class="mods"><span>버튼</span><span>공구</span><span>손바닥</span><span>손 관절</span></div>
+    </div>
+  </div>
+</div>
+<div class="cband"><div class="k" style="background:var(--main)">손 모델</div><div class="v">직접 학습하거나 변환하지 않는다. 실행 환경에 맞는 MediaPipe 패키지가 없어, 공개된 AI 가속 칩용 변환본을 그대로 쓴다.</div></div>

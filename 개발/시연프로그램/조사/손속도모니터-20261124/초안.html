@@ -1,0 +1,204 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>손 속도 관제판 초안</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;600;700&display=swap">
+<style>
+/* 배치 = 위 띠 / 왼쪽 시간축(넓게) · 오른쪽 지금 + 카메라 — TV 가로 한 화면(사용자 11-25)
+   색 = 시연 프로그램 Demo/theme.py(다크 기본 · 화이트) · 글꼴 = Pretendard(없으면 Noto Sans KR) */
+:root{
+  --bg:#14171a; --panel:rgba(10,12,14,.94); --line:rgba(255,255,255,.14); --text:#e6e8ea; --label:#c3c9cf; --ink3:rgba(195,201,207,.62);
+  --todo:#d5dade; --done:#7dffa8; --current:#ffd75c; --curtext:#ffd75c; --warn:#ff9d45; --warntext:#ff9d45; --danger:#ff6b6b; --info:#9ccaff;
+  --accent:rgba(56,150,255,.92); --track:rgba(0,0,0,.65); --onbright:#101214; --camfill:rgba(0,0,0,.25);
+  --sans:"Pretendard","Noto Sans KR",system-ui,sans-serif; color-scheme:dark;
+}
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){
+  --bg:#d9d5cc; --panel:rgba(242,239,232,.95); --line:rgba(0,0,0,.30); --text:#0b0f12; --label:#39424a; --ink3:rgba(57,66,74,.62);
+  --todo:#49525a; --done:#009a42; --current:#cc6f00; --curtext:#8f4a00; --warn:#b34700; --warntext:#9a3c00; --danger:#a80000; --info:#084a8c;
+  --accent:rgba(11,92,173,.92); --track:rgba(255,255,255,.80); --onbright:#ffffff; --camfill:rgba(0,0,0,.06); color-scheme:light } }
+:root[data-theme="light"]{
+  --bg:#d9d5cc; --panel:rgba(242,239,232,.95); --line:rgba(0,0,0,.30); --text:#0b0f12; --label:#39424a; --ink3:rgba(57,66,74,.62);
+  --todo:#49525a; --done:#009a42; --current:#cc6f00; --curtext:#8f4a00; --warn:#b34700; --warntext:#9a3c00; --danger:#a80000; --info:#084a8c;
+  --accent:rgba(11,92,173,.92); --track:rgba(255,255,255,.80); --onbright:#ffffff; --camfill:rgba(0,0,0,.06); color-scheme:light }
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.5;font-weight:600}
+.wrap{max-width:1920px;margin:0 auto;padding-block:16px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:12px}
+.note{font-size:12.5px;color:var(--label);border:1px dashed var(--line);border-radius:6px;padding:8px 12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+h1{font-size:22px;font-weight:700;margin:0;letter-spacing:-.01em}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--panel)}
+.seg button{font:inherit;border:0;background:transparent;color:var(--label);padding:6px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:700}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tag{font-weight:700}
+.tag.live{color:var(--danger)} .tag.past{color:var(--info)}
+.grow{flex:1 1 0}
+.meta{color:var(--label);font-variant-numeric:tabular-nums}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,29%);gap:12px;height:max(560px,calc(100vh - 150px))}
+.main>.panel,.right>.panel{display:flex;flex-direction:column;overflow:hidden}
+.right{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0}
+.right>.panel:last-child{flex:1;min-height:0}
+@media (max-width:800px){.main{grid-template-columns:minmax(0,1fr);height:auto}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px 12px;min-width:0}
+.panel h2{font-size:13px;font-weight:700;color:var(--label);margin:0 0 6px}
+canvas{display:block;width:100%}
+#tl,#cam{flex:1;min-height:0;height:100%}
+@media (max-width:800px){#tl{flex:none;height:420px}#cam{flex:none;height:440px}}
+.now{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kv span{display:block;font-size:12px;color:var(--ink3)}
+.kv b{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25}
+.kv b.need{color:var(--curtext)}
+.legend{display:flex;flex-direction:column;gap:5px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px;color:var(--label)}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.lg b{width:64px;color:var(--ink3);font-weight:700}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.lg em{font-style:normal;font-weight:700;font-size:14px;width:14px;text-align:center}
+.ln{display:inline-block;width:18px;height:4px;border-radius:2px}
+.sq{display:inline-block;width:13px;height:11px;border-radius:2px}
+.dash{display:inline-block;width:18px;border-top:2px dashed var(--warn)}
+.cap{font-size:12px;color:var(--label);margin-top:4px}
+</style>
+<div class="wrap">
+  <div class="note"><b>초안</b> — TV 모니터링 프로그램과 같은 화면입니다. 자료는 10월 학교 측정 다섯 세션에서 누름 · 경고가 많은 1분씩입니다. 「실시간」은 가장 최근 기록을 흘려 모양을 흉내 낸 것이고, 「지난 기록」은 최근 것부터 차례로 이어서 재생합니다.</div>
+  <div class="bar">
+    <h1>손 움직임 · 시스템 동작</h1>
+    <div class="seg" role="group" aria-label="보기 방식"><button id="mLive" aria-pressed="true">실시간</button><button id="mPast" aria-pressed="false">지난 기록</button></div>
+    <span class="tag" id="tag">불러오는 중…</span>
+    <span class="grow"></span>
+    <span class="meta" id="meta"></span>
+  </div>
+  <div class="main">
+    <div class="panel"><h2>시간축 — 손끝 속도 · 판정 상태 · 사건</h2><canvas id="tl" aria-label="손끝 속도와 사건 시간축"></canvas>
+    <div class="legend" aria-label="시간축 범례">
+      <div class="lg"><b>손끝 속도</b><span><i class="ln" style="background:var(--info)"></i>감속</span><span><i class="ln" style="background:var(--label)"></i>등속</span><span><i class="ln" style="background:var(--current)"></i>가속</span><span><i class="dash"></i>느린 진입 기준</span><span><i class="sq" style="background:rgba(127,127,127,.18)"></i>손끝 안 보임</span></div>
+    </div></div>
+    <div class="right">
+      <div class="panel"><h2>지금</h2>
+        <div class="now">
+          <div class="kv"><span>손끝 속도 (px/초)</span><b id="nV">–</b></div>
+          <div class="kv"><span>눌러야 할 버튼</span><b class="need" id="nE">–</b></div>
+        </div>
+      </div>
+      <div class="panel"><h2>카메라 — 누름 다시 보기</h2><canvas id="cam" aria-label="카메라가 본 버튼 상자와 손끝"></canvas><div class="cap" id="camcap"></div></div>
+    </div>
+  </div>
+</div>
+<script>
+const LAG=.15,WIN=10,VMAX=2600,ACC=1200,GAP=0.25,APP=1.5;
+const SN={IDLE:"대기",READY:"준비",PROCESS_RUN:"진행",MONITOR:"버튼 근처",WARNING:"경고",BLOCK:"차단"};
+const MN={decel:"감속",steady:"등속",accel:"가속"}, MK={decel:"info",steady:"label",accel:"current"};
+let C={};function readColors(){const s=getComputedStyle(document.documentElement);for(const k of ["bg","panel","line","text","label","ink3","todo","done","current","curtext","warn","warntext","danger","info","accent","track","onbright","camfill"])C[k]=s.getPropertyValue("--"+k).trim()}
+readColors();matchMedia("(prefers-color-scheme: dark)").addEventListener("change",readColors);new MutationObserver(readColors).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+const alpha=(c,a)=>{const m=c.match(/rgba?\(([^)]+)\)/);if(m){const p=m[1].split(",").map(Number);return `rgba(${p[0]},${p[1]},${p[2]},${a})`}const h=c.replace("#","");return `rgba(${parseInt(h.slice(0,2),16)},${parseInt(h.slice(2,4),16)},${parseInt(h.slice(4,6),16)},${a})`};
+// ── 창고(실제 프로그램의 Store 와 같은 계산) ──
+function Store(rec){this.rec=rec;this.scale=rec.scale;this.slow=rec.slow;this.pts=[];this.frames=[];this.events=[];this.states=[[0,rec.init.new,rec.init.expected]];this.boxes={};this.boxT=null;this.presses=[];this.last=null;this.prev=null;this.ema=null;this.fi=0;this.bi=0;this.ei=0;this.bh=[];this.np=0}
+Store.prototype.feed=function(now){const r=this.rec;
+  while(this.bi<r.b.length&&r.b[this.bi][0]<=now){const [t,list]=r.b[this.bi++];this.boxes={};for(const [n,...v] of list)this.boxes[n]=v;this.boxT=t;this.bh.push([t,this.boxes]);if(this.bh.length>400)this.bh.shift()}
+  while(this.fi<r.f.length&&r.f[this.fi][0]<=now){const [t,x0,y0,lv]=r.f[this.fi++];this.frames.push(t);
+    if(x0==null){this.pts.push([t,null,null,null,null,0]);this.prev=this.ema=null;continue}
+    const x=x0*this.scale,y=y0*this.scale;let v=null,c=null;
+    if(this.prev&&t-this.prev[0]>0&&t-this.prev[0]<=GAP){const raw=Math.hypot(x-this.prev[1],y-this.prev[2])/(t-this.prev[0]);v=this.ema==null?raw:this.ema*.5+raw*.5;
+      if(this.ema!=null){const a=(v-this.ema)/(t-this.prev[0]);c=a>ACC?"accel":a<-ACC?"decel":"steady"}this.ema=v}else this.ema=null;
+    this.prev=[t,x,y];this.pts.push([t,x,y,v,c,lv||0])}
+  while(this.ei<r.e.length&&r.e[this.ei][0]<=now){const [t,k,d]=r.e[this.ei++];this.event(t,k,d)}};
+Store.prototype.event=function(t,k,d){let ev=null;
+  if(k=="state"){const exp=d.expected||this.states[this.states.length-1][2];this.states.push([t,d.new,exp]);
+    if(d.new=="WARNING")ev=[t,1,"warn","▲",`경고 — ${d.dwell_roi||""} ${d.reason=="slow"?"느린 진입":"머무름"}`];else if(d.new=="BLOCK")ev=[t,1,"danger","■","차단"]}
+  else if(k=="press"){const ok=d.button==d.expected;ev=[t,0,ok?"done":"danger","▼",`${d.button} 누름`+(ok?"":` (차례는 ${d.expected})`)];
+    this.presses.push([t,ok,this.pts.filter(p=>p[3]!=null&&p[0]>=t-APP&&p[0]<=t).map(p=>[p[0]-t,p[3]])]);if(this.presses.length>10)this.presses.shift();
+    this.last=[t,ok,d.button,this.pts.filter(p=>p[1]!=null&&p[0]>=t-APP&&p[0]<=t).map(p=>[p[1],p[2]]),this.boxes[d.button]||null]}
+  else if(k=="btn_up")ev=[t,0,"label","△",`${d.button} 뗌`];
+  else if(k=="release"){const w=d.what=="block"?"차단":"경고";ev=[t,1,d.ok?"done":"warn","◇",`${w} 해제`+(d.ok?"":" 실패")]}
+  else if(k=="sub"){const w={start:"시작",finish:"끝",pause:"멈춤",resume:"이어감",cancel:"취소"}[d.what]||d.what;ev=[t,2,"info",d.what=="start"?"▷":"▣",`서브 작업 ${w}`+(d.label?` — ${d.label}`:"")]}
+  else if(k=="step_done")ev=[t,2,"done","●",`${d.order}단계 완료 (${d.button})`];
+  else if(k=="wrong_tool")ev=[t,2,"warn","✕",`틀린 공구 — ${d.got}(필요 ${d.want})`];
+  else if(k=="run_start")ev=[t,2,"info","▷","작업 시작"];
+  else if(k=="run_end")ev=[t,2,d.ok?"done":"warn","■","작업 끝"];
+  if(ev)this.events.push(ev)};
+Store.prototype.stateAt=function(t){let c=this.states[0];for(const s of this.states){if(s[0]<=t)c=s;else break}return c};
+// ── 캔버스 ──
+function cv(id){const el=document.getElementById(id),g=el.getContext("2d");return{el,g,w:0,h:0,fit(){const r=el.getBoundingClientRect(),d=devicePixelRatio||1;if(el.width!=Math.round(r.width*d)||el.height!=Math.round(r.height*d)){el.width=Math.round(r.width*d);el.height=Math.round(r.height*d)}g.setTransform(d,0,0,d,0,0);this.w=r.width;this.h=r.height;g.clearRect(0,0,this.w,this.h)}}}
+const TL=cv("tl"),CAM=cv("cam");
+const FAM=getComputedStyle(document.body).fontFamily,font=(px,w=600)=>`${w} ${px}px ${FAM}`;
+function line(g,x1,y1,x2,y2,c,w,dash){g.beginPath();g.setLineDash(dash||[]);g.strokeStyle=c;g.lineWidth=w;g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([])}
+function drawTimeline(S,now){TL.fit();const g=TL.g,W=TL.w,H=TL.h,x0=58,x1=W-14,yT=28,lanes=3*30,yB=H-26-lanes-48;
+  const a=now-WIN,sx=t=>x0+(t-a)/WIN*(x1-x0),sy=v=>yB-Math.min(v,VMAX)/VMAX*(yB-yT);
+  g.font=font(11);g.textBaseline="middle";
+  for(let v=0;v<=2500;v+=500){line(g,x0,sy(v),x1,sy(v),C.line,1);g.fillStyle=C.ink3;g.textAlign="right";g.fillText(v.toLocaleString(),x0-6,sy(v))}
+  g.textAlign="left";g.fillText("속도 (px/초)",x0,yT-12);
+  if(S.slow>0){const v=S.slow*S.scale;line(g,x0,sy(v),x1,sy(v),C.warn,1.5,[6,4]);g.fillStyle=C.warntext;g.textAlign="right";g.fillText(`느린 진입 기준 ${Math.round(v)}`,x1,sy(v)-9)}
+  const pts=S.pts.filter(p=>p[0]>=a-GAP);
+  let gs=null;for(const p of pts.filter(p=>p[0]<=now).concat([[now,0]])){if(p[0]<a)continue;if(p[1]==null&&gs==null)gs=p[0];else if(p[1]!=null&&gs!=null){if(p[0]-gs>=.3){g.fillStyle=alpha(C.text,.05);g.fillRect(sx(Math.max(gs,a)),yT,sx(p[0])-sx(Math.max(gs,a)),yB-yT)}gs=null}}
+  g.lineCap="round";g.lineJoin="round";
+  for(const k of ["steady","decel","accel"]){g.beginPath();let lastT=null;for(let i=1;i<pts.length;i++){const p=pts[i],q=pts[i-1];if(q[0]>now)break;if(p[3]==null||q[3]==null||p[0]-q[0]>GAP||p[0]<a)continue;const c=(p[4]=="accel"||p[4]=="decel")?p[4]:"steady";if(c!=k)continue;
+      if(lastT!==q[0])g.moveTo(sx(Math.max(q[0],a)),sy(q[3]));
+      if(p[0]>now){const f=(now-q[0])/(p[0]-q[0]);g.lineTo(sx(now),sy(q[3]+(p[3]-q[3])*f));break}
+      g.lineTo(sx(p[0]),sy(p[3]));lastT=p[0]}g.strokeStyle=C[MK[k]];g.lineWidth=k=="steady"?2.2:3.2;g.stroke()}
+  const by=yB+12,bh=26;g.fillStyle=C.ink3;g.textAlign="right";g.font=font(11,700);g.fillText("상태",x0-6,by+bh/2);
+  const fill={IDLE:C.track,READY:alpha(C.label,.25),PROCESS_RUN:alpha(C.label,.25),MONITOR:alpha(C.todo,.85),WARNING:C.warn,BLOCK:C.danger};
+  for(let i=0;i<S.states.length;i++){const [t0,n]=S.states[i],t1=i+1<S.states.length?S.states[i+1][0]:now;if(t1<a||t0>now)continue;const xa=sx(Math.max(t0,a)),xb=sx(Math.min(t1,now));if(xb-xa<1)continue;
+    if(n=="MONITOR"){   // 🔑 버튼 구역 두 단계로 나눠 칠한다 — 링(버튼 둘레) 옅게 · 안쪽(버튼 상자 안) 진하게(사용자 11-25)
+      const runs=[];for(const p of S.pts){if(p[0]<Math.max(t0,a)||p[0]>Math.min(t1,now))continue;const z=p[5]||0,l=runs[runs.length-1];if(l&&l[2]==z)l[1]=p[0];else runs.push([p[0],p[0],z])}
+      g.fillStyle=alpha(C.todo,.25);g.beginPath();g.roundRect(xa,by,Math.max(xb-xa-1.5,1),bh,2);g.fill();
+      runs.forEach((r,i)=>{if(!r[2])return;const ra=sx(Math.max(r[0],t0,a)),rb=i+1<runs.length?sx(runs[i+1][0]):xb;if(rb-ra<1)return;
+        g.fillStyle=r[2]==2?C.todo:alpha(C.todo,.32);g.fillRect(ra,by,Math.max(rb-ra-.5,1),bh);
+        if(r[2]==1){g.strokeStyle=C.todo;g.lineWidth=1.2;g.setLineDash([3,2]);g.strokeRect(ra+.6,by+.6,Math.max(rb-ra-1.7,1),bh-1.2);g.setLineDash([])}
+        if(rb-ra>46){g.fillStyle=r[2]==2?C.onbright:C.text;g.textAlign="left";g.fillText(r[2]==2?"버튼 안":"버튼 근처",ra+5,by+bh/2)}});
+      continue}
+    g.fillStyle=fill[n]||alpha(C.label,.25);g.beginPath();g.roundRect(xa,by,Math.max(xb-xa-1.5,1),bh,2);g.fill();
+    if(xb-xa>50){g.fillStyle=["WARNING","BLOCK"].includes(n)?C.onbright:C.text;g.textAlign="left";g.fillText(SN[n]||n,xa+6,by+bh/2)}}
+  const ly0=by+bh+24;["버튼","판정","작업"].forEach((n,i)=>{const y=ly0+i*30;g.fillStyle=C.ink3;g.textAlign="right";g.fillText(n,x0-6,y);line(g,x0,y,x1,y,C.line,1)});
+  // 🔑 같은 줄에서 가까운(18px 안) 사건은 한 묶음 — 좌우로 나란히 그린다(경고 ▲ 와 차단 ■ 이 0.2초 안에 겹쳤다 · 사용자 11-25)
+  const vis=S.events.filter(e=>e[0]>=a&&e[0]<=now),groups=[];
+  for(const e of vis){const x=sx(e[0]),gl=groups.filter(g=>g.lane==e[1]).pop();if(gl&&x-gl.x1<18){gl.items.push(e);gl.x1=x}else groups.push({lane:e[1],x0:x,x1:x,items:[e]})}
+  const lastX={};for(const gr of groups){const n=gr.items.length,y0=ly0+gr.lane*30;
+    const cx=(gr.x0+gr.x1)/2;let xr=cx;
+    gr.items.forEach(([t,lane,tone,sym,txt],k)=>{const x=cx+(k-(n-1)/2)*17;xr=x;
+      if(lane<2&&k==0)line(g,sx(t),yT,sx(t),y0-9,alpha(C[tone],.45),1);g.fillStyle=C[tone];g.font=font(15,700);g.textAlign="center";g.fillText(sym,x,y0)});
+    const t=gr.items.map(e=>e[4].split(" — ")[0].split(" (")[0]).join(" → ");
+    if(cx-(lastX[gr.lane]??-1e9)>120&&cx<x1-40&&cx>x0+30){g.fillStyle=C.text;g.font=font(11);g.textAlign="center";g.fillText(t,cx,y0+15);lastX[gr.lane]=cx}}   // 글자는 아이콘 아래(옆 아이콘과 겹쳤다 · 사용자 11-25)
+  g.font=font(10.5);g.fillStyle=C.ink3;g.textAlign="center";for(let s=0;s<=WIN;s+=1)g.fillText(s==0?"지금":`−${s}초`,x1-s/WIN*(x1-x0),H-10);
+  line(g,x1,yT-6,x1,ly0+2*30+10,C.accent,2)}
+// 🔑 카메라 칸 — 1초 10번 · 상자는 부드럽게 따라감 · 평소에는 비워 두고 버튼을 누르면 「누르기 1.5초 전 ~ 0.5초 뒤」를 0.3배로 다시 보기(사용자 11-25 「산만하다 · 천천히」)
+const RP_BEFORE=1.5,RP_AFTER=.5,RP_SPEED=.3;let RP=null,SB={};
+function boxesAt(S,t){let b=null;for(let i=S.bh.length-1;i>=0;i--)if(S.bh[i][0]<=t){b=S.bh[i];break}return b&&t-b[0]<.6?b[1]:null}
+function drawCam(S,now,wall){
+  if(S.presses.length&&S.np!==S.presses.length){S.np=S.presses.length;const lp=S.last;RP={tp:lp[0],ok:lp[1],btn:lp[2],w0:wall}}
+  let tau=now,replay=false;
+  if(RP){const el=(wall-RP.w0)/1000*RP_SPEED;tau=RP.tp-RP_BEFORE+el;replay=true;if(tau>RP.tp+RP_AFTER){RP=null;tau=now;replay=false}}
+  if(!replay){CAM.fit();const g=CAM.g;g.fillStyle=C.ink3;g.font=font(14);g.textAlign="center";g.textBaseline="middle";g.fillText("버튼을 누르면 그 순간을 느리게 다시 보여 줍니다",CAM.w/2,CAM.h/2);
+    document.getElementById("camcap").textContent="";return}
+  CAM.fit();const g=CAM.g,W=CAM.w,H=CAM.h,fw=480*S.scale,fh=640*S.scale,s=Math.min((W-8)/fw,(H-8)/fh),ox=(W-fw*s)/2,oy=(H-fh*s)/2,mx=x=>ox+x*s,my=y=>oy+y*s;
+  g.fillStyle=C.camfill;g.fillRect(ox,oy,fw*s,fh*s);g.strokeStyle=replay?(RP.ok?C.done:C.danger):C.line;g.lineWidth=replay?2:1;g.strokeRect(ox,oy,fw*s,fh*s);
+  g.save();g.beginPath();g.rect(ox,oy,fw*s,fh*s);g.clip();
+  const st=S.stateAt(tau),need=st&&st[2],bx=boxesAt(S,tau);
+  if(bx){for(const n in bx){const t=bx[n],o=SB[n];SB[n]=o&&!replay?o.map((v,i)=>v+(t[i]-v)*.35):t.slice()}for(const n in SB)if(!(n in bx))delete SB[n]}else SB={};
+  for(const n in SB){const b=SB[n],hot=n==need,pressed=replay&&n==RP.btn&&tau>=RP.tp;
+    g.strokeStyle=pressed?(RP.ok?C.done:C.danger):hot?C.current:n=="EMO"?C.danger:alpha(C.todo,.8);g.lineWidth=pressed?3:hot?2.5:1.2;
+    if(hot||pressed){g.fillStyle=alpha(pressed?(RP.ok?C.done:C.danger):C.current,.22);g.fillRect(mx(b[0]),my(b[1]),(b[2]-b[0])*s,(b[3]-b[1])*s)}g.strokeRect(mx(b[0]),my(b[1]),(b[2]-b[0])*s,(b[3]-b[1])*s);
+    g.fillStyle=C.text;g.font=font(11,700);g.textAlign="left";g.textBaseline="bottom";g.fillText(n,mx(b[0]),my(b[1])-2)}
+  const span=replay?RP_BEFORE:2,tr=S.pts.filter(p=>p[1]!=null&&p[0]>tau-span&&p[0]<=tau);g.lineCap="round";
+  for(let i=1;i<tr.length;i++){if(tr[i][0]-tr[i-1][0]>GAP)continue;g.globalAlpha=.3+.7*i/tr.length;line(g,mx(tr[i-1][1]),my(tr[i-1][2]),mx(tr[i][1]),my(tr[i][2]),C[MK[tr[i][4]]||"label"],replay?4:3.2)}g.globalAlpha=1;
+  if(tr.length&&tau-tr[tr.length-1][0]<.4){const p=tr[tr.length-1];g.fillStyle=C.accent;g.strokeStyle=C.bg;g.lineWidth=2;g.beginPath();g.arc(mx(p[1]),my(p[2]),replay?9:7,0,7);g.fill();g.stroke()}
+  if(!bx){g.fillStyle=C.ink3;g.font=font(13);g.textAlign="center";g.textBaseline="middle";g.fillText("버튼이 보이지 않습니다",W/2,H/2)}
+  g.restore();
+  if(replay){g.fillStyle=RP.ok?C.done:C.danger;g.font=font(13,700);g.textAlign="left";g.textBaseline="top";g.fillText(`다시 보기 ${RP_SPEED}배 — ${RP.btn} 누름${RP.ok?"":" (틀린 버튼)"}  ${tau<RP.tp?"누르기 "+(RP.tp-tau).toFixed(1)+"초 전":"누름"}`,ox+8,oy+8)}
+  document.getElementById("camcap").textContent="카메라가 본 자리 그대로 · 다시 보기가 끝나면 비워 둡니다"}
+function drawSide(S,now){let cur=null;for(let i=S.pts.length-1;i>=0;i--)if(S.pts[i][0]<=now){cur=S.pts[i];break}const seen=cur&&cur[1]!=null&&now-cur[0]<.4;
+  document.getElementById("nV").textContent=seen&&cur[3]!=null?Math.round(cur[3]).toLocaleString():"–";
+  const st=S.stateAt(now);document.getElementById("nE").textContent=st[2]||"–"}
+// ── 재생 ──
+let RECS=[],mode="live",pi=0,S=null,T0=0,lastSide=0,lastCam=0;
+const recName=r=>{const m=r.name.match(/^(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})\d{2}_(.*)$/);return m?`${+m[2]}/${+m[3]} ${m[4]}:${m[5]} ${m[6].replaceAll("_"," ")}`:r.name};
+function start(i){pi=i;S=new Store(RECS[i]);T0=performance.now();RP=null;SB={}}
+function header(now){const r=RECS[pi],tag=document.getElementById("tag");
+  if(mode=="live"){tag.className="tag live";tag.textContent="● 실시간 (흉내)"}else{tag.className="tag past";tag.textContent=`▶ 지난 기록 ${recName(r)}  (${pi+1} / ${RECS.length})`}
+  const fps=S.frames.filter(t=>t>now-1&&t<=now).length;document.getElementById("meta").textContent=`영상 ${fps}장/초 · ${mode=="live"?recName(r)+" 를 흘림":"1분 구간 "+Math.floor(now)+"초"}`}
+function setMode(m){mode=m;document.getElementById("mLive").setAttribute("aria-pressed",m=="live");document.getElementById("mPast").setAttribute("aria-pressed",m=="past");if(RECS.length)start(0)}
+document.getElementById("mLive").onclick=()=>setMode("live");document.getElementById("mPast").onclick=()=>setMode("past");
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;let lastDraw=0;
+function frame(ts){requestAnimationFrame(frame);
+  let now=still?30:(ts-T0)/1000;const end=RECS[pi].f[RECS[pi].f.length-1][0];
+  if(now>end+3){start(mode=="past"?(pi+1)%RECS.length:0);now=0}
+  S.feed(now);drawTimeline(S,Math.max(0,now-LAG));if(ts-lastCam>95){lastCam=ts;drawCam(S,now,ts)}
+  if(ts-lastSide>190){lastSide=ts;drawSide(S,now);header(now)}}
+(async()=>{try{const idx=await (await fetch("index.json")).json();RECS=await Promise.all(idx.map(async x=>(await fetch(x.file)).json()));start(0);requestAnimationFrame(frame)}
+  catch(e){document.getElementById("tag").textContent="자료를 불러오지 못했습니다 — "+e.message}})();
+</script>

@@ -1,0 +1,28 @@
+<!--
+제목: 데이터 흐름 · 통신 정의
+구분: 본문
+산출물: 서비스 흐름도(데이터 흐름도)(△)
+질문: 장치 사이에 무엇이 어떤 방식으로 오가나
+출처: [사실 통신 경로 · 특징 「안경 ESP32 보드 하나가 카메라 · 마이크 · 스피커를 함께 맡음」] [코드 D/config.py · D/interlock.py · A/console_interlock.ino · A/glass_voice.ino] — 번호 = S13 그림의 선 번호(표 칸 안 동그라미는 pptx 에서 빠져 글자 번호로 씀) · 차단 명령 재전송 횟수는 S30 주인
+1차: 9
+-->
+<style>
+[data-id="S14"] .tbl td.no { text-align: center; padding-left: 4px; padding-right: 4px; color: var(--main); font-weight: 800; font-size: 24px; }
+[data-id="S14"] .tbl td.no.dash { color: var(--muted); }
+[data-id="S14"] .tbl td:nth-child(4) { color: var(--muted); }
+[data-id="S14"] .tbl tr td.to { background: #EAF0FB; }
+[data-id="S14"] .tbl td { padding: 11px 12px; }
+[data-id="S14"] .tbl { flex: 1; }   /* 표가 아래 빈 띠 없이 장 끝까지(재검토 V1 · 2026-10-20) */
+</style>
+<p class="ask">착용하는 스마트 글라스만 무선으로 잇고, 버튼과 제어 보드, 파이 2는 선으로 잇는다</p>
+<div class="terms"><span><b>TCP</b>보낸 순서대로 빠짐없이 전하는 통신 방식</span><span><b>ACK</b>명령을 받았다는 응답</span><span><b>NC</b>평소 붙어 있다가 누르면 끊기는 접점</span><span><b>릴레이</b>작은 신호로 큰 전원을 여닫는 스위치</span></div>
+<table class="tbl">
+<tr><th style="width:5%"></th><th style="width:19%">구간</th><th style="width:24%">오가는 것</th><th style="width:19%">방식</th><th class="to">왜 이렇게</th></tr>
+<tr><td class="no">1</td><td class="k">스마트 글라스 → 파이 1</td><td>영상 한 장씩(JPEG)</td><td>Wi-Fi TCP, 공유기 경유</td><td class="to">밀린 장은 버리고 최신 한 장만 처리해 지연이 쌓이지 않는다</td></tr>
+<tr><td class="no">1</td><td class="k">스마트 글라스 ↔ 파이 1</td><td>마이크 소리 / 안내 음성과 명령</td><td>Wi-Fi TCP, 공유기 경유</td><td class="to">글라스 보드 하나가 영상과 소리를 함께 맡는다</td></tr>
+<tr><td class="no">2</td><td class="k">버튼 → 파이 1</td><td>버튼 4개와 비상정지 눌림</td><td>GPIO 직결</td><td class="to">비상정지는 NC 접점이라 선이 빠져도 눌림으로 본다</td></tr>
+<tr><td class="no">3</td><td class="k">파이 1 ↔ 제어 보드</td><td>RUN·WARN·BLOCK(정상·경고·차단) 한 줄 명령 / 응답(ACK)</td><td>USB 시리얼</td><td class="to">차단 명령이 닿았는지 응답으로 확인한다</td></tr>
+<tr><td class="no">4</td><td class="k">제어 보드 → 램프</td><td>적색·황색·녹색등과 부저 켜기·끄기</td><td>릴레이</td><td class="to">12V 램프 전원은 릴레이가 여닫는다</td></tr>
+<tr><td class="no">5</td><td class="k">파이 1 ↔ 파이 2</td><td>질문과 사실 카드(지금 상태를 적은 글) / 답 문장</td><td>유선 LAN, HTTP</td><td class="to">생성형 AI만 파이 2에서 돈다</td></tr>
+<tr><td class="no dash">—</td><td class="k">파이 1 안</td><td>화면 프로그램의 지금 단계, 상태, 필요 공구</td><td>상태 파일 공유</td><td class="to">음성비서가 상태 질문에 바로 답하는 근거가 된다</td></tr>
+</table>

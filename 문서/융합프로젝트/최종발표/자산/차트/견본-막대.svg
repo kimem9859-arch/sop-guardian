@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="570pt" height="285pt" viewBox="0 0 570 285" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-09-30T15:51:56.111565</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 285 
+L 570 285 
+L 570 0 
+L 0 0 
+L 0 285 
+z
+" style="fill: none; opacity: 0"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 10.8 248.306934 
+L 559.2 248.306934 
+L 559.2 10.8 
+L 10.8 10.8 
+L 10.8 248.306934 
+z
+" style="fill: none"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 35.727273 248.306934 
+L 190.448276 248.306934 
+L 190.448276 92.308948 
+L 35.727273 92.308948 
+z
+" clip-path="url(#pf39f24da0b)" style="fill: #e85d2f"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 379.551724 248.306934 
+L 534.272727 248.306934 
+L 534.272727 22.109854 
+L 379.551724 22.109854 
+z
+" clip-path="url(#pf39f24da0b)" style="fill: #d63027"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <!-- 견본 A -->
+      <g style="fill: #2b2b2b" transform="translate(93.276056 270.581836) scale(0.15 -0.15)">
+       <defs>
+        <path id="Pretendard-Medium-6ac" d="M 4875 5063 
+L 4281 5063 
+L 4281 3931 
+L 3094 3931 
+C 3150 4153 3181 4388 3181 4631 
+L 581 4631 
+L 581 4156 
+L 2538 4156 
+C 2413 3203 1569 2444 294 2031 
+L 550 1563 
+C 1688 1922 2528 2578 2931 3450 
+L 4281 3450 
+L 4281 2681 
+L 2850 2681 
+L 2850 2194 
+L 4281 2194 
+L 4281 906 
+L 4875 906 
+L 4875 5063 
+z
+M 5019 69 
+L 1869 69 
+L 1869 1319 
+L 1269 1319 
+L 1269 -413 
+L 5019 -413 
+L 5019 69 
+z
+" transform="scale(0.015625)"/>
+        <path id="Pretendard-Medium-16f8" d="M 1463 4856 
+L 875 4856 
+L 875 2594 
+L 2463 2594 
+L 2463 2044 
+L 206 2044 
+L 206 1556 
+L 5313 1556 
+L 5313 2044 
+L 3050 2044 
+L 3050 2594 
+L 4650 2594 
+L 4650 4856 
+L 4056 4856 
+L 4056 4194 
+L 1463 4194 
+L 1463 4856 
+z
+M 1463 3075 
+L 1463 3731 
+L 4056 3731 
+L 4056 3075 
+L 1463 3075 
+z
+M 4738 69 
+L 1450 69 
+L 1450 1156 
+L 850 1156 
+L 850 -413 
+L 4738 -413 
+L 4738 69 
+z
+" transform="scale(0.015625)"/>
+        <path id="Pretendard-Medium-2" transform="scale(0.015625)"/>
+        <path id="Pretendard-Medium-3" d="M 850 0 
+L 1263 1194 
+L 3025 1194 
+L 3438 0 
+L 4169 0 
+L 2538 4525 
+L 1744 4525 
+L 119 0 
+L 850 0 
+z
+M 1463 1769 
+L 2125 3700 
+L 2156 3700 
+L 2825 1769 
+L 1463 1769 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Pretendard-Medium-6ac"/>
+       <use xlink:href="#Pretendard-Medium-16f8" transform="translate(86.421875 0)"/>
+       <use xlink:href="#Pretendard-Medium-2" transform="translate(172.84375 0)"/>
+       <use xlink:href="#Pretendard-Medium-3" transform="translate(197.265625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <!-- 견본 B -->
+      <g style="fill: #2b2b2b" transform="translate(437.429804 270.581836) scale(0.15 -0.15)">
+       <defs>
+        <path id="Pretendard-Medium-23" d="M 463 0 
+L 2194 0 
+C 3250 0 3725 525 3725 1219 
+C 3725 1919 3238 2313 2788 2338 
+L 2788 2381 
+C 3206 2488 3550 2775 3550 3338 
+C 3550 4006 3081 4525 2119 4525 
+L 463 4525 
+L 463 0 
+z
+M 2131 588 
+L 1150 588 
+L 1150 2031 
+L 2156 2031 
+C 2700 2031 3044 1681 3044 1250 
+C 3044 875 2781 588 2131 588 
+z
+M 2063 2569 
+L 1150 2569 
+L 1150 3938 
+L 2075 3938 
+C 2619 3938 2875 3656 2875 3281 
+C 2875 2850 2519 2569 2063 2569 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Pretendard-Medium-6ac"/>
+       <use xlink:href="#Pretendard-Medium-16f8" transform="translate(86.421875 0)"/>
+       <use xlink:href="#Pretendard-Medium-2" transform="translate(172.84375 0)"/>
+       <use xlink:href="#Pretendard-Medium-23" transform="translate(197.265625 0)"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2"/>
+   <g id="patch_5">
+    <path d="M 10.8 248.306934 
+L 559.2 248.306934 
+" style="fill: none; stroke: #d8d2cc; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf39f24da0b">
+   <rect x="10.8" y="10.8" width="548.4" height="237.506934"/>
+  </clipPath>
+ </defs>
+</svg>

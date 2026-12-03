@@ -1,0 +1,58 @@
+<!--
+제목: 알고리즘 명세서 ⑧ 음성 파이프라인
+구분: 본문
+산출물: 알고리즘 명세서(○)
+질문: 말을 알아듣고 답을 고르고 소리로 내기까지 무엇을 거치나
+출처: [사실 ⑨ 음성 안내 — 호출어 · STT · LLM 설정(40토큰 · think 끔 · 제한 17초 · 3번 실패면 60초 고정 답) · 사실 카드 · 합성 뒤 전송 전 검산 · TTS Supertonic 2 D/voice_lib.py:27-65 · D/config.py:550-617 · D/voice_llm.py:81-91 · D/voice_assistant.py:966-990, 1055-1083] [코드 D/voice_card.py:318-408 build_card — 카드 줄은 2단계 진행 중 · 렌치를 아직 쥐지 않은 상태로 채운 예시 · 줄 일부 생략 · 「다음 버튼만 적으면 지금 누르라고 권했다」 주석 D/voice_card.py:360-362 · verify_answer 단계 · 버튼 · 공구 · 상태 대조] [사실 Ⅱ-1 안경 마이크 16kHz]
+1차: 28
+-->
+<style>
+[data-id="S32"] .stage-row .st { font-size: 19px; padding: 8px 6px; }
+[data-id="S32"] .stage-row .st b { font-size: 23px; margin: 2px 0; }
+[data-id="S32"] .stage-row .st .n { width: 26px; height: 26px; font-size: 17px; color: #fff; }
+[data-id="S32"] .card { position: relative; background: #fff; border: 1px solid #C9D0DC; border-top: 8px solid var(--orange); border-radius: 4px 4px 10px 10px; box-shadow: 4px 6px 0 #E6E9EF; padding: 14px 20px 12px; display: flex; flex-direction: column; gap: 6px; }
+[data-id="S32"] .card .hd3 { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px dashed var(--line); padding-bottom: 6px; margin-bottom: 2px; }
+[data-id="S32"] .card .hd3 b { font-family: var(--mono); font-size: 22px; color: var(--navy); }
+[data-id="S32"] .card .hd3 span { font-size: 18px; color: var(--muted); }
+[data-id="S32"] .ln { font-size: 18px; line-height: 1.4; color: #2a2f3a; padding-left: 10px; border-left: 4px solid transparent; display: flex; gap: 8px; align-items: flex-start; }
+[data-id="S32"] .ln.k { border-left-color: var(--main); background: #F2F5FC; }
+[data-id="S32"] .ln.u { border-left-color: var(--orange); background: #FEF5EC; }
+[data-id="S32"] .ln .cn { flex: none; margin-top: 1px; width: 28px; height: 28px; font-size: 18px; }
+[data-id="S32"] .why { display: flex; gap: 10px; font-size: 19px; line-height: 1.45; }
+[data-id="S32"] .why .cn { flex: none; width: 28px; height: 28px; font-size: 18px; margin-top: 1px; }
+[data-id="S32"] .kv { font-size: 19px; gap: 4px 14px; }
+</style>
+<p class="ask">판단은 코드가 하고 말은 생성형 AI가 만들며, AI가 만든 문장도 재생 직전에 사실과 다시 맞춰 본다</p>
+<div class="stage-row note">
+  <div class="st"><span class="n">1</span><b>듣기</b>스마트 글라스 마이크 16kHz</div>
+  <div class="st"><span class="n">2</span><b>받아쓰기</b>sherpa-onnx 한국어</div>
+  <div class="st"><span class="n">3</span><b>호출어</b>받아쓴 글자에서 「가디언」</div>
+  <div class="st"><span class="n">4</span><b>질문 받기</b>띠링 뒤, 말이 끝나면 끊는다</div>
+  <div class="st"><span class="n">5</span><b>답 고르기</b>코드가 답할 길을 고른다</div>
+  <div class="st llm"><span class="n">6</span><b>문장 만들기</b>파이 2 생성형 AI, 아래 카드를 받는다</div>
+  <div class="st"><span class="n">7</span><b>합성·다시 확인</b>Supertonic 2로 합성한 뒤 맞춰 보고 보낸다</div>
+</div>
+<div class="row grow" style="gap:24px">
+  <div class="col" style="width:820px;flex:none;gap:14px">
+    <div class="card" style="flex:1;justify-content:space-between">
+      <div class="hd3"><b>[사실]</b><span>⑥에 질문과 함께 주는 사실 카드 · 실제 줄 형식</span></div>
+      <div class="ln k"><span class="cn">1</span><span>지금 할 일: 렌치를 찾아 쥔다 — 쥐고 약 3초가 지나면 자동으로 3단계로 넘어간다</span></div>
+      <div class="ln"><span>현재 진행 중인 단계: 2단계 「냉각」 — 아직 끝나지 않음 · 이 단계의 버튼: B2</span></div>
+      <div class="ln"><span>순서 판정: 정상 (경고·차단 없음)</span></div>
+      <div class="ln k"><span class="cn">2</span><span>그 다음에 올 단계: 3단계 「가스 퍼지」 · 버튼 B3 (현재 단계가 끝난 뒤에만 누른다 — 지금 누르면 순서 위반이다)</span></div>
+      <div class="ln"><span>2단계의 서브작업: 전극 온도 하강 5초 · 2단계에 필요한 공구 = 렌치</span></div>
+      <div class="ln"><span>공구 상황: 렌치를 찾아야 한다</span></div>
+      <div class="ln"><span>카메라에 지금 보이는 공구: 없음 (보고 있지만 아무 공구도 안 보인다)</span></div>
+      <div class="ln u"><span class="cn" style="background:var(--orange-ink)">3</span><span>이 시스템이 모르는 것: 가스·압력·온도 같은 장비 센서 값 · 다른 작업자</span></div>
+      <p class="cap" style="text-align:left;margin-top:2px">예: 2단계 진행 중, 렌치를 아직 쥐지 않았을 때 · 줄 일부 생략</p>
+    </div>
+    <div class="box soft"><dl class="kv"><dt>모델</dt><dd>gemma4:e2b-it-qat(Ollama, 파이 2)</dd></dl></div>
+  </div>
+  <div class="col" style="flex:1;gap:14px">
+    <div class="sec">카드를 이렇게 쓰는 이유</div>
+    <div class="why"><span class="cn">1</span><span>맨 위 줄은 코드가 정한 「지금 할 일」이다. 누르라는 말은 이 줄에만 둔다.</span></div>
+    <div class="why"><span class="cn">2</span><span>다음 버튼에는 「끝난 뒤에만」 조건을 같은 줄에 붙인다. 다음 버튼만 적었을 때 생성형 AI가 그 버튼을 지금 누르라고 권했다.</span></div>
+    <div class="why"><span class="cn" style="background:var(--orange-ink)">3</span><span>모르는 것도 적어 생성형 AI가 지어내지 않게 한다.</span></div>
+    <div class="box green" style="margin-top:auto"><h4>⑦ 다시 확인</h4><p>합성한 뒤 보내기 전에 문장에 나온 단계, 버튼, 공구, 상태를 지금 상태와 다시 맞춰 본다. 어긋나면 그 문장을 버리고 미리 만든 안내로 답한다.</p><p style="margin-top:6px;color:var(--muted)">답을 만드는 사이 작업자가 다음 단계로 넘어가면, 만든 문장은 틀린 말이 되기 때문이다.</p></div>
+  </div>
+</div>

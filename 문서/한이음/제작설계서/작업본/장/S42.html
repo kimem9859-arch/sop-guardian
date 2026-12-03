@@ -1,0 +1,61 @@
+<!--
+제목: 프로그램 목록 ③ 표시 · 음성 · 운용
+구분: 본문
+산출물: 프로그램 목록(○)
+질문: 화면 · 음성비서 · 실행을 맡는 프로그램은 무엇인가
+출처: [초안재료 프로그램-소스 §0 · §1 ③ — 기준 Rpi5 83c6fe2]
+1차: 37
+-->
+<style>
+[data-id="S42"] .dg .n { flex-direction: column; gap: 2px; }
+[data-id="S42"] .dg .n b { font-size: 23px; color: var(--navy); }
+[data-id="S42"] .dg .n span { font-size: 19px; color: var(--ink); }
+[data-id="S42"] .dg .n.navy b, [data-id="S42"] .dg .n.navy span { color: #fff; }
+[data-id="S42"] .tbl th { font-size: 21px; }
+[data-id="S42"] .tbl td.k { width: 226px; white-space: normal; font-size: 20px; }
+[data-id="S42"] .tbl td { font-size: 20px; }
+[data-id="S42"] .row.grow > .col > .tbl { flex: 1; }   /* 재검토 V3: 표가 아래 설명 줄까지 채움 */
+</style>
+<p class="ask">화면 프로그램이 지금 상태를 공유 파일로 내보내면, 음성비서와 시연 안내가 그 파일을 읽는다</p>
+<div class="dg" style="width:1312px;height:124px">
+  <div class="n navy" style="left:0;top:12px;width:380px;height:100px"><b>화면 프로그램</b><span>main.py·safety_console.py</span></div>
+  <div class="h" style="left:380px;top:61px;width:66px"></div>
+  <div class="ar" style="left:446px;top:53px"></div>
+  <div class="n soft" style="left:460px;top:12px;width:392px;height:100px"><b>공유 상태 파일</b><span>state_publisher.py가 쓴다</span></div>
+  <div class="h" style="left:852px;top:61px;width:34px"></div>
+  <div class="v" style="left:885px;top:30px;height:64px"></div>
+  <div class="h" style="left:886px;top:30px;width:32px"></div>
+  <div class="h" style="left:886px;top:93px;width:32px"></div>
+  <div class="ar" style="left:918px;top:22px"></div>
+  <div class="ar" style="left:918px;top:85px"></div>
+  <div class="n" style="left:932px;top:2px;width:380px;height:56px"><span><b>음성비서</b>&nbsp; voice_assistant.py</span></div>
+  <div class="n" style="left:932px;top:66px;width:380px;height:56px"><span><b>시연 안내</b>&nbsp; demo_guide.py</span></div>
+</div>
+<div class="row grow" style="gap:18px">
+  <div class="col" style="flex:1">
+    <table class="tbl tight">
+    <tr><th colspan="2">실행·화면</th></tr>
+    <tr><td class="k">run_demo.sh</td><td>화면, 음성비서, 시연 안내를 띄운다<br>꺼지면 원인을 남긴다</td></tr>
+    <tr><td class="k">main.py</td><td>화면 프로그램을 전체 화면으로 띄운다</td></tr>
+    <tr><td class="k">safety_console.py</td><td>메인 화면이자 배선반<br>카메라, 판정기, 제어 보드를 잇는다</td></tr>
+    <tr><td class="k">overlay.py</td><td>영상 위 단계 카드, 대기·공구 상자<br>경고·차단 상자, 상태 막대</td></tr>
+    <tr><td class="k">overlay_menu.py</td><td>메뉴(점검·로그·설정·작업 초기화)와 알림</td></tr>
+    <tr><td class="k">overlay_result.py<br>session_stats.py</td><td>한 번의 작업에서 일어난 일을 모아<br>결과창에 보여 준다</td></tr>
+    <tr><td class="k">config.py</td><td>모든 설정값을 한곳에 모은다</td></tr>
+    </table>
+  </div>
+  <div class="col" style="flex:1">
+    <table class="tbl tight">
+    <tr><th colspan="2">음성·공유</th></tr>
+    <tr><td class="k">state_publisher.py</td><td>화면 상태를 공유 상태 파일로 내보낸다</td></tr>
+    <tr><td class="k">voice_assistant.py</td><td>음성비서 「가디언」. 호출에 답하고<br>경고와 차단 때 알림 소리를 낸다</td></tr>
+    <tr><td class="k">voice_card.py</td><td>사실 카드와 답할 문장을 만들고<br>재생 전에 다시 확인한다</td></tr>
+    <tr><td class="k">voice_llm.py</td><td>파이 2의 생성형 AI를 부르고<br>실패하면 정해 둔 답을 쓴다</td></tr>
+    <tr><td class="k">voice_mic.py</td><td>스마트 글라스 마이크 소리를 받는다</td></tr>
+    <tr><td class="k">voice_lib.py</td><td>호출어를 찾고 질문인지 가른다</td></tr>
+    <tr><td class="k">voice_tts.py</td><td>답 문장을 음성으로 합성한다</td></tr>
+    <tr><td class="k">demo_guide.py</td><td>설정에서 켜면 시연 참여자에게<br>스마트 글라스 음성으로 단계를 안내한다</td></tr>
+    </table>
+  </div>
+</div>
+<p class="cite" style="margin-top:auto">보조 파일 7개는 이름을 생략했고, 시험·측정·촬영 도구는 시연 프로그램이 쓰지 않아 뺐다.</p>

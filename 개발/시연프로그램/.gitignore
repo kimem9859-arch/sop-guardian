@@ -1,0 +1,92 @@
+# 민감한 정보
+.env
+.env.*
+.camera_ip
+.camera_ip.prev
+.camera_ip.tmp
+.audio_ip
+secrets.py
+config_secret.py
+*_key.py
+*token*
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+venv311/
+.venv/
+
+# 로그 파일
+*.log
+nohup.out
+**/stream_log.txt
+**/latency_log/
+**/latency_log_hotspot.txt
+**/latency_log_router.txt
+**/tcp_log.txt
+**/logs/
+**/recordings/
+*.avi
+*.wav
+
+# Claude Code
+.claude/
+
+# 대용량 데이터셋 / 영상
+cleanroom_dataset/
+영상 데이터/
+
+# 벤치마크 테스트 산출물 (test-artifacts 브랜치에서 관리)
+Demo/test/videos/
+Demo/test/logs/
+Demo/test/exposure_samples/
+Demo/test/raw/
+Demo/test/palm_cache/
+*.db
+*.sqlite*
+Demo/test/bench_report.html
+Demo/test/link_probe.json
+Demo/test/thermal_probe.json
+Demo/test/thermal_probe_*.json
+
+# GStreamer 샤크 캡처
+Demo/gstshark_*/
+
+# 빌드
+build/
+*.o
+*.elf
+*.hex
+# 🔴 경로를 나열하지 않는다 — 새 스케치 폴더가 생기면 그 파일이 안 막힌다
+#    (2026-09-19: glass_voice·glass_audio·cam_audio_batt_test 3개가 이 구멍으로 커밋됐다)
+**/wifi_credentials.h
+Demo/dataset/
+.rfvenv/
+!.env.example
+
+# 공구 검출 모델 가중치 — repo 밖에서 관리한다(Colab → Google Drive → 파이).
+# 학습이 Colab 에서 돌고 산출물이 Drive 에 남는 흐름이라 repo 가 정본이 아니다
+# (통합문서 §10.36-(6)). 아직 시연에 쓸 수 있는 모델이 없어(§10.38) 버전이 계속
+# 갈릴 예정이라, 6MB 짜리를 매번 커밋하면 이력만 무거워진다.
+# ⚠️ 확정 모델이 나오면 이 줄을 지우고 커밋할 것 — console_v1/v2.hef · B-full-base-s0_ours-L2.hef · T-full-base-albu-s0_ours-L2.hef 는 추적 중이다.
+Demo/models/tool_*.pt
+
+# 음성비서 시연 촬영 산출물 — 영상은 저장소에 올리지 않는다
+Demo/voice/촬영본/
+
+# 비밀정보 — 값은 정해진 파일에만 두고 올리지 않는다(2026-10-03 · 커밋 검사 = .githooks/pre-commit)
+**/wifi_credentials.h
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# 측정 기록(측정 도구 정합 — Demo/measure/README.md)
+Demo/measure/*
+!Demo/measure/README.md
+!Demo/measure/시나리오/

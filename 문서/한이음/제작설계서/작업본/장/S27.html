@@ -1,0 +1,38 @@
+<!--
+제목: 알고리즘 명세서 ③ 손 추적
+구분: 본문
+산출물: 알고리즘 명세서(○)
+질문: 손의 어느 점을 보고 「버튼에 다가갔다」고 판단하나
+출처: [사실 ③ 손 추적 — D/hand_tracker.py:1-8, 28, 31-47, 192-193, 255-258] [사실 ⑤ 갭메우기 D/config.py:196-199] [사실 소프트웨어 구성 블록 — 손 모델은 직접 학습하지 않음] [개발보고서 Ⅱ-3 손 추적 · 그림 s02(위 글씨 줄을 잘라 냄)]
+1차: 23
+-->
+<style>
+[data-id="S27"] .fl3 { display: flex; align-items: stretch; }
+[data-id="S27"] .fl3 .box { flex: 1; display: flex; align-items: center; gap: 14px; padding: 14px 18px; }
+[data-id="S27"] .fl3 .box h4 { margin: 0; }
+[data-id="S27"] .fl3 .box p { color: var(--muted); font-size: 19px; }
+[data-id="S27"] .pic { width: 880px; height: 560px; flex: none; }
+[data-id="S27"] .num { color: #fff; }
+[data-id="S27"] .tbl td { padding: 26px 12px; }
+</style>
+<p class="ask">손 관절 21점을 찾은 뒤 버튼을 누르는 검지 끝 한 점만 판정에 쓴다</p>
+<div class="fl3">
+  <div class="box"><span class="num">1</span><div><h4>손바닥 찾기</h4><p>BlazePalm 모델</p></div></div>
+  <div class="arrow">→</div>
+  <div class="box"><span class="num">2</span><div><h4>관절 21점 찾기</h4><p>BlazeHandLandmark 모델</p></div></div>
+  <div class="arrow">→</div>
+  <div class="box green"><span class="num green">3</span><div><h4>검지 끝 한 점</h4><p>21점 중 8번 점</p></div></div>
+</div>
+<div class="row grow" style="gap:24px;align-items:flex-start">
+  <div class="col" style="width:880px;flex:none">
+    <div class="photo frame pic"><img src="../그림/화면/s02_손21점_자름.jpg" alt="손 21점 검출 화면" style="object-fit:cover;object-position:35% 50%"></div>
+    <p class="cap">손 21점 검출 화면: 점 색은 손가락마다 다르고, 큰 원이 검지 끝(8번)이다</p>
+  </div>
+  <table class="tbl" style="flex:1">
+  <tr><th style="width:30%">규칙</th><th>내용</th></tr>
+  <tr><td class="k">판정점</td><td>검지 끝(8번), 버튼을 실제로 누르는 손가락 끝</td></tr>
+  <tr><td class="k">손이 여럿</td><td>신뢰도가 가장 높은 손 하나만 판정한다</td></tr>
+  <tr><td class="k">잠깐 놓침</td><td>0.3초까지는 직전 위치를 이어 써서 판정이 끊기지 않는다</td></tr>
+  <tr><td class="k">모델</td><td>공개 MediaPipe 손 모델 두 개를 직접 학습하거나 변환하지 않고, 공개된 AI 가속 칩용 변환본을 그대로 실행한다</td></tr>
+  </table>
+</div>

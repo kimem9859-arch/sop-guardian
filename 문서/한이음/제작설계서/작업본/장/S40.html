@@ -1,0 +1,30 @@
+<!--
+제목: 프로그램 목록 ① 인식
+구분: 본문
+산출물: 프로그램 목록(○)
+질문: 영상 한 장은 어느 프로그램을 차례로 거치나
+출처: [초안재료 프로그램-소스 §1 ① — 기준 Rpi5 83c6fe2 · 파이썬 파일은 파이 1에서 돌고 모델 계산만 AI 가속 칩(NPU)] [사실 소프트웨어 구성 블록 · ⑧ 엣지 가속 — 네 모델이 칩 하나를 나눠 씀 · InferModel] (영상 처리 차례 그림은 S22)
+1차: 35
+-->
+<style>
+[data-id="S40"] .tbl { font-size: 21px; }
+[data-id="S40"] .tbl td { padding-top: 17px; padding-bottom: 17px; vertical-align: middle; }   /* 표 아래 빈 띠 메움 · 재검토 2026-10-20 */
+[data-id="S40"] .tbl td.st { background: #EAF0FB; color: var(--navy); font-weight: 800; text-align: center; border-right: 1px solid var(--line); }
+[data-id="S40"] .tbl td.st span { display: block; font-size: 18px; font-weight: 600; color: var(--muted); }
+[data-id="S40"] .tbl td.k { font-family: var(--mono); font-size: 20px; }
+[data-id="S40"] .tbl td.wg { background: #FEF5EC; } [data-id="S40"] .tbl td.wp { background: #F3F5F9; } [data-id="S40"] .tbl td.wn { background: #EFF7F2; }
+[data-id="S40"] .tbl tr.gs td { border-top: 2px solid var(--main); }
+</style>
+<p class="ask">인식은 파일 여덟 개가 단계별로 나눠 맡는다</p>
+<p class="ask-sub">파이썬 파일은 모두 파이 1에서 돌고, 모델 계산만 AI 가속 칩이 맡는다.</p>
+<table class="tbl">
+<tr><th style="width:15%">단계</th><th style="width:21%">파일</th><th>하는 일</th><th style="width:17%">실행 위치</th></tr>
+<tr><td class="st" rowspan="2">① 받기</td><td class="k">glass_voice.ino</td><td>스마트 글라스 카메라 영상과 마이크 소리를 무선으로 보내고, 받은 안내 소리를 스피커로 낸다</td><td class="wg">스마트 글라스</td></tr>
+<tr><td class="k">camera_thread.py</td><td>영상 처리의 줄기로, 한 장마다 받기, 보정, 버튼 검출과 추적, 손과 공구 검출, 구역 판정을 차례로 부른다</td><td class="wp">파이 1</td></tr>
+<tr class="gs"><td class="st">② 바로 세우기</td><td class="k">frame_orient.py</td><td>옆으로 달린 카메라 영상을 상하 반전, 왜곡 보정, 회전으로 한 번에 바로 세운다</td><td class="wp">파이 1</td></tr>
+<tr class="gs"><td class="st" rowspan="2">③ 칩 나눠 쓰기<span>AI 가속 칩</span></td><td class="k">hailo_device.py</td><td>AI 가속 칩 하나를 네 모델(버튼, 공구, 손바닥, 손 관절)이 번갈아 쓰게 나눈다</td><td class="wp">파이 1</td></tr>
+<tr><td class="k">hailo_infer.py</td><td>칩이 계산하는 동안 화면과 영상 받기가 멈추지 않게 하는 실행 방식</td><td class="wp">파이 1</td></tr>
+<tr class="gs"><td class="st" rowspan="3">④ 검출</td><td class="k">detector.py</td><td>버튼 5종(B1~B4, 비상정지)을 찾는다</td><td class="wn">파이 1, AI 가속 칩 사용</td></tr>
+<tr><td class="k">hand_tracker.py</td><td>손 21점을 찾고 판정에 쓸 검지 끝 좌표를 낸다</td><td class="wn">파이 1, AI 가속 칩 사용</td></tr>
+<tr><td class="k">tool_gate.py</td><td>공구 3종을 공구가 필요한 구간에서만 1초에 한 번 찾는다</td><td class="wn">파이 1, AI 가속 칩 사용</td></tr>
+</table>

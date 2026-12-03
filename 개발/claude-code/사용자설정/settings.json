@@ -1,0 +1,125 @@
+{
+  "cleanupPeriodDays": 50,
+  "permissions": {
+    "allow": [
+      "Read",
+      "Bash(ls *)",
+      "Bash(cat *)",
+      "Bash(grep *)",
+      "Bash(find *)",
+      "Bash(head *)",
+      "Bash(tail *)",
+      "Bash(wc *)",
+      "Bash(diff *)",
+      "Bash(file *)",
+      "Bash(stat *)",
+      "Bash(git status)",
+      "Bash(git log *)",
+      "Bash(git diff *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(python3 *)",
+      "Bash(python *)",
+      "Bash(pip *)",
+      "Bash(pip3 *)",
+      "Bash(which *)",
+      "Bash(gcc *)",
+      "Bash(g++ *)",
+      "Bash(make *)",
+      "Bash(cmake *)",
+      "Bash(arduino-cli *)",
+      "Bash(uname *)",
+      "Bash(df *)",
+      "Bash(free *)",
+      "Bash(lsusb)",
+      "Bash(lsmod)",
+      "Bash(top -b *)",
+      "Bash(ping *)",
+      "Bash(ifconfig)",
+      "Bash(ip *)",
+      "Bash(gpio *)",
+      "Bash(i2cdetect *)",
+      "Bash(i2cget *)",
+      "Bash(raspi-config --get *)",
+      "Bash(vcgencmd *)",
+      "Bash(pinout)",
+      "Bash(systemctl status *)",
+      "Bash(apt list *)",
+      "Bash(dpkg -l *)",
+      "Bash(apt-cache *)",
+      "WebFetch"
+    ],
+    "defaultMode": "auto"
+  },
+  "model": "fable",
+  "worktree": {
+    "baseRef": "fresh"
+  },
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": true,
+    "code-review@claude-plugins-official": false,
+    "skill-creator@claude-plugins-official": false,
+    "claude-md-management@claude-plugins-official": true,
+    "code-simplifier@claude-plugins-official": false,
+    "ralph-loop@claude-plugins-official": true,
+    "claude-code-setup@claude-plugins-official": false,
+    "context7@claude-plugins-official": true,
+    "hookify@claude-plugins-official": false,
+    "pyright-lsp@claude-plugins-official": true,
+    "session-report@claude-plugins-official": true,
+    "data@synced": false,
+    "design@synced": false,
+    "engineering@synced": false,
+    "cowork-plugin-management@synced": false,
+    "korean-skills@korean-skills": true
+  },
+  "extraKnownMarketplaces": {
+    "korean-skills": {
+      "source": {
+        "source": "github",
+        "repo": "daleseo/korean-skills"
+      }
+    },
+    "frontend-slides": {
+      "source": {
+        "source": "github",
+        "repo": "zarazhangrui/frontend-slides"
+      }
+    },
+    "impeccable": {
+      "source": {
+        "source": "github",
+        "repo": "pbakaus/impeccable"
+      }
+    }
+  },
+  "language": "korea",
+  "effortLevel": "medium",
+  "modelSettings": {
+    "claude-opus-5": {
+      "effortLevel": "medium"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "xhigh"
+    }
+  },
+  "awaySummaryEnabled": false,
+  "tui": "default",
+  "voice": {
+    "enabled": false,
+    "mode": "hold"
+  },
+  "theme": "dark",
+  "editorMode": "normal",
+  "verbose": false,
+  "preferredNotifChannel": "terminal_bell",
+  "autoCompactEnabled": true,
+  "autoContinueAtUsageLimit": true,
+  "autoScrollEnabled": false,
+  "showMessageTimestamps": true,
+  "remoteControlAtStartup": false,
+  "inputNeededNotifEnabled": true,
+  "agentPushNotifEnabled": true,
+  "useAutoModeDuringPlan": true,
+  "voiceEnabled": false
+}

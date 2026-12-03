@@ -1,0 +1,12 @@
+t_ms,kind,data
+264531791.865,uplink,"{""bytes"": 0, ""connected"": false}"
+264535712.089,stt,"{""text"": """", ""stt_ms"": 55, ""utter_sec"": 0.39}"
+264538781.79,stt,"{""text"": ""아"", ""stt_ms"": 185, ""utter_sec"": 1.67}"
+264541811.297,uplink,"{""bytes"": 320512, ""connected"": true}"
+264551817.881,uplink,"{""bytes"": 640000, ""connected"": true}"
+264553665.234,stt,"{""text"": ""아"", ""stt_ms"": 117, ""utter_sec"": 0.73}"
+264559793.14,stt,"{""text"": """", ""stt_ms"": 397, ""utter_sec"": 3.73}"
+264561828.474,uplink,"{""bytes"": 960512, ""connected"": true}"
+264571721.063,stt,"{""text"": ""귀여워."", ""stt_ms"": 557, ""utter_sec"": 6.01}"
+264572279.89,uplink,"{""bytes"": 1294336, ""connected"": true}"
+264573934.548,measure_end,"{""dropped"": 0, ""failed"": false}"

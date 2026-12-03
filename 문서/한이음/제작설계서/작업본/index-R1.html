@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제작설계서</title>
+<link rel="stylesheet" href="../틀/제작설계서.css">
+<style>.slide-title::before{content:"| "}</style>
+</head><body>
+<div class="stage">
+<section class="slide" data-id="S38" data-kind="본문">
+<div class="hd-arc deco"></div>
+<div class="hd"><div class="band"><span class="band-line"></span><h2 class="slide-title">하드웨어 설계도 ③ 회로도</h2></div><span class="hd-rule"></span><img class="hd-end" src="../틀/자산/선끝장식.png" alt=""></div>
+<img class="logo" src="../틀/자산/한이음로고.png" alt="">
+<div class="slide-body">
+<style>
+[data-id="S38"] .sch { flex: none; display: block; }
+[data-id="S38"] .sch text { font-family: inherit; fill: var(--ink); }
+[data-id="S38"] .sch .t18 { font-size: 18px; }
+[data-id="S38"] .sch .t20 { font-size: 20px; font-weight: 700; fill: var(--navy); }
+[data-id="S38"] .sch .t21 { font-size: 21px; font-weight: 700; fill: var(--navy); }
+[data-id="S38"] .sch .t22 { font-size: 22px; font-weight: 700; fill: var(--navy); }
+[data-id="S38"] .sch .t23 { font-size: 23px; font-weight: 700; fill: var(--navy); }
+[data-id="S38"] .sch .b { font-weight: 700; fill: var(--navy); }
+[data-id="S38"] .sch .mu { fill: var(--muted); }
+[data-id="S38"] .sch .rd { fill: var(--red-ink); }
+[data-id="S38"] .sch .t21.rd { fill: var(--red-ink); }
+[data-id="S38"] .sch .mono { font-family: var(--mono); font-weight: 700; }
+</style>
+<p class="ask">버튼은 풀업 입력이라 누르면 LOW가 되고, 램프는 릴레이 접점이 12V 전원을 여닫아 켜고 끈다</p>
+<svg class="sch" viewBox="0 0 1312 700" width="1312" height="700" role="img" aria-label="입력 회로와 출력 회로">
+  <rect x="0" y="2" width="5" height="26" style="fill:var(--main)"/><text class="t23" x="14" y="24">입력 회로: 버튼 · 비상정지 → 파이 1</text>
+  <text class="t18 mu" x="0" y="118">평소엔 열려 있고, 누르면 LOW</text>
+  <rect x="400" y="56" width="200" height="634" rx="12" style="fill:#F2F5FC;stroke:var(--navy);stroke-width:3"/>
+  <text class="t22" x="500" y="90" text-anchor="middle">파이 1</text><text class="t18 mu" x="500" y="114" text-anchor="middle">GPIO 40핀</text>
+  <text class="t18 mu" x="474" y="142" text-anchor="middle">내부 풀업</text><text class="t18 b" x="572" y="142" text-anchor="middle">3.3V</text>
+  <line x1="570" y1="150" x2="570" y2="500" style="stroke:var(--navy);stroke-width:3"/>
+  <circle cx="400" cy="190" r="5" style="fill:var(--navy)"/>
+  <line x1="400" y1="190" x2="455" y2="190" style="stroke:var(--navy);stroke-width:3"/>
+  <rect x="455" y="181" width="50" height="18" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/>
+  <line x1="505" y1="190" x2="570" y2="190" style="stroke:var(--navy);stroke-width:3"/><circle cx="570" cy="190" r="4" style="fill:var(--navy)"/>
+  <text class="t18 " x="410" y="174">GPIO 5 · 29번</text>
+  <circle cx="40" cy="190" r="4" style="fill:var(--navy)"/><line x1="40" y1="190" x2="164" y2="190" style="stroke:var(--navy);stroke-width:3"/>
+  <circle cx="170" cy="190" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/><circle cx="230" cy="190" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/>
+  <line x1="236" y1="190" x2="400" y2="190" style="stroke:var(--navy);stroke-width:3"/>
+  <line x1="162" y1="172" x2="238" y2="172" style="stroke:var(--navy);stroke-width:3.5"/><line x1="200" y1="172" x2="200" y2="156" style="stroke:var(--navy);stroke-width:2.5"/><line x1="190" y1="156" x2="210" y2="156" style="stroke:var(--navy);stroke-width:2.5"/>
+  <circle cx="262" cy="168" r="9" style="fill:#F5C518;stroke:#5b616b;stroke-width:1.5"/><text class="t21" x="278" y="175">B1</text><text class="t18 mu" x="308" y="175">공정 정지</text>
+  <circle cx="400" cy="260" r="5" style="fill:var(--navy)"/>
+  <line x1="400" y1="260" x2="455" y2="260" style="stroke:var(--navy);stroke-width:3"/>
+  <rect x="455" y="251" width="50" height="18" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/>
+  <line x1="505" y1="260" x2="570" y2="260" style="stroke:var(--navy);stroke-width:3"/><circle cx="570" cy="260" r="4" style="fill:var(--navy)"/>
+  <text class="t18 " x="410" y="244">GPIO 6 · 31번</text>
+  <circle cx="40" cy="260" r="4" style="fill:var(--navy)"/><line x1="40" y1="260" x2="164" y2="260" style="stroke:var(--navy);stroke-width:3"/>
+  <circle cx="170" cy="260" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/><circle cx="230" cy="260" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/>
+  <line x1="236" y1="260" x2="400" y2="260" style="stroke:var(--navy);stroke-width:3"/>
+  <line x1="162" y1="242" x2="238" y2="242" style="stroke:var(--navy);stroke-width:3.5"/><line x1="200" y1="242" x2="200" y2="226" style="stroke:var(--navy);stroke-width:2.5"/><line x1="190" y1="226" x2="210" y2="226" style="stroke:var(--navy);stroke-width:2.5"/>
+  <circle cx="262" cy="238" r="9" style="fill:#FFFFFF;stroke:#5b616b;stroke-width:1.5"/><text class="t21" x="278" y="245">B2</text><text class="t18 mu" x="308" y="245">냉각</text>
+  <circle cx="400" cy="330" r="5" style="fill:var(--navy)"/>
+  <line x1="400" y1="330" x2="455" y2="330" style="stroke:var(--navy);stroke-width:3"/>
+  <rect x="455" y="321" width="50" height="18" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/>
+  <line x1="505" y1="330" x2="570" y2="330" style="stroke:var(--navy);stroke-width:3"/><circle cx="570" cy="330" r="4" style="fill:var(--navy)"/>
+  <text class="t18 " x="410" y="314">GPIO 13 · 33번</text>
+  <circle cx="40" cy="330" r="4" style="fill:var(--navy)"/><line x1="40" y1="330" x2="164" y2="330" style="stroke:var(--navy);stroke-width:3"/>
+  <circle cx="170" cy="330" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/><circle cx="230" cy="330" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/>
+  <line x1="236" y1="330" x2="400" y2="330" style="stroke:var(--navy);stroke-width:3"/>
+  <line x1="162" y1="312" x2="238" y2="312" style="stroke:var(--navy);stroke-width:3.5"/><line x1="200" y1="312" x2="200" y2="296" style="stroke:var(--navy);stroke-width:2.5"/><line x1="190" y1="296" x2="210" y2="296" style="stroke:var(--navy);stroke-width:2.5"/>
+  <circle cx="262" cy="308" r="9" style="fill:#F4A6C0;stroke:#5b616b;stroke-width:1.5"/><text class="t21" x="278" y="315">B3</text><text class="t18 mu" x="308" y="315">가스 퍼지</text>
+  <circle cx="400" cy="400" r="5" style="fill:var(--navy)"/>
+  <line x1="400" y1="400" x2="455" y2="400" style="stroke:var(--navy);stroke-width:3"/>
+  <rect x="455" y="391" width="50" height="18" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/>
+  <line x1="505" y1="400" x2="570" y2="400" style="stroke:var(--navy);stroke-width:3"/><circle cx="570" cy="400" r="4" style="fill:var(--navy)"/>
+  <text class="t18 " x="410" y="384">GPIO 19 · 35번</text>
+  <circle cx="40" cy="400" r="4" style="fill:var(--navy)"/><line x1="40" y1="400" x2="164" y2="400" style="stroke:var(--navy);stroke-width:3"/>
+  <circle cx="170" cy="400" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/><circle cx="230" cy="400" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/>
+  <line x1="236" y1="400" x2="400" y2="400" style="stroke:var(--navy);stroke-width:3"/>
+  <line x1="162" y1="382" x2="238" y2="382" style="stroke:var(--navy);stroke-width:3.5"/><line x1="200" y1="382" x2="200" y2="366" style="stroke:var(--navy);stroke-width:2.5"/><line x1="190" y1="366" x2="210" y2="366" style="stroke:var(--navy);stroke-width:2.5"/>
+  <circle cx="262" cy="378" r="9" style="fill:#3E7BE6;stroke:#5b616b;stroke-width:1.5"/><text class="t21" x="278" y="385">B4</text><text class="t18 mu" x="308" y="385">챔버 벤트</text>
+  <line x1="40" y1="190" x2="40" y2="620" style="stroke:var(--navy);stroke-width:3"/><line x1="40" y1="620" x2="400" y2="620" style="stroke:var(--navy);stroke-width:3"/>
+  <text class="t18 mu" x="56" y="648">버튼 공통 GND</text>
+  <circle cx="400" cy="500" r="5" style="fill:var(--red-ink)"/>
+  <line x1="400" y1="500" x2="455" y2="500" style="stroke:var(--red-ink);stroke-width:3"/>
+  <rect x="455" y="491" width="50" height="18" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/>
+  <line x1="505" y1="500" x2="570" y2="500" style="stroke:var(--navy);stroke-width:3"/><circle cx="570" cy="500" r="4" style="fill:var(--navy)"/>
+  <text class="t18 rd" x="410" y="484">GPIO 26 · 37번</text>
+  <line x1="236" y1="500" x2="400" y2="500" style="stroke:var(--red-ink);stroke-width:3"/>
+  <circle cx="170" cy="500" r="6" style="fill:#fff;stroke:var(--red-ink);stroke-width:2.5"/><circle cx="230" cy="500" r="6" style="fill:#fff;stroke:var(--red-ink);stroke-width:2.5"/>
+  <line x1="162" y1="494" x2="238" y2="494" style="stroke:var(--red-ink);stroke-width:3.5"/><line x1="200" y1="494" x2="200" y2="474" style="stroke:var(--red-ink);stroke-width:2.5"/><line x1="190" y1="474" x2="210" y2="474" style="stroke:var(--red-ink);stroke-width:2.5"/>
+  <line x1="164" y1="500" x2="110" y2="500" style="stroke:var(--red-ink);stroke-width:3"/><line x1="110" y1="500" x2="110" y2="530" style="stroke:var(--red-ink);stroke-width:3"/>
+  <line x1="94" y1="530" x2="126" y2="530" style="stroke:var(--navy);stroke-width:3"/><line x1="100" y1="537" x2="120" y2="537" style="stroke:var(--navy);stroke-width:3"/><line x1="106" y1="544" x2="114" y2="544" style="stroke:var(--navy);stroke-width:3"/>
+  <text class="t21 rd" x="262" y="478">비상정지</text>
+  <text class="t18 rd" x="150" y="556">평소엔 붙어 있어 LOW</text><text class="t18 rd" x="150" y="580">누르거나 끊기면 HIGH</text><text class="t18 rd" x="150" y="604">둘 다 비상으로 본다</text>
+  <circle cx="400" cy="620" r="5" style="fill:var(--navy)"/><line x1="400" y1="620" x2="440" y2="620" style="stroke:var(--navy);stroke-width:3"/><line x1="440" y1="620" x2="440" y2="640" style="stroke:var(--navy);stroke-width:3"/>
+  <line x1="424" y1="640" x2="456" y2="640" style="stroke:var(--navy);stroke-width:3"/><line x1="430" y1="647" x2="450" y2="647" style="stroke:var(--navy);stroke-width:3"/><line x1="436" y1="654" x2="444" y2="654" style="stroke:var(--navy);stroke-width:3"/>
+  <text class="t18" x="410" y="604">GND · 25번</text>
+  <line x1="600" y1="640" x2="660" y2="640" style="stroke:var(--navy);stroke-width:3"/><text class="t18 b" x="630" y="630" text-anchor="middle">USB</text>
+  <rect x="660" y="2" width="5" height="26" style="fill:var(--main)"/><text class="t23" x="674" y="24">출력 회로: 제어 보드 → 릴레이 → 타워램프</text>
+  <rect x="660" y="56" width="140" height="100" rx="10" style="fill:#fff;stroke:#77787B;stroke-width:2.5"/><text class="t22" x="730" y="112" text-anchor="middle">12V 어댑터</text>
+  <text class="t18 b" x="788" y="74" text-anchor="end">+</text><text class="t18 b" x="788" y="148" text-anchor="end">−</text>
+  <line x1="800" y1="80" x2="1205" y2="80" style="stroke:var(--navy);stroke-width:3"/><text class="t18 mu" x="830" y="66">＋ 쪽: 램프 공통선(흑)</text>
+  <line x1="800" y1="136" x2="820" y2="136" style="stroke:var(--navy);stroke-width:3"/><line x1="820" y1="136" x2="820" y2="380" style="stroke:var(--navy);stroke-width:3"/><line x1="820" y1="380" x2="1205" y2="380" style="stroke:var(--navy);stroke-width:3"/>
+  <text class="t18 mu" x="660" y="398">− 쪽: 각 릴레이 COM</text>
+  <text class="t20" x="660" y="296">릴레이 접점</text><text class="t18 mu" x="660" y="320">평소 열림 NO</text>
+  <text class="t20" x="660" y="466">릴레이 코일</text>
+  <circle cx="860" cy="80" r="4" style="fill:var(--navy)"/><line x1="860" y1="80" x2="860" y2="118" style="stroke:var(--navy);stroke-width:3"/>
+  <circle cx="860" cy="140" r="22" style="fill:#D7261E;stroke:#2b2f36;stroke-width:2"/>
+  <line x1="846" y1="126" x2="874" y2="154" style="stroke:#fff;stroke-width:2.5"/><line x1="874" y1="126" x2="846" y2="154" style="stroke:#fff;stroke-width:2.5"/>
+  <text class="t22" x="890" y="140">적색</text><text class="t18 mono mu" x="890" y="162">BLOCK</text>
+  <line x1="860" y1="162" x2="860" y2="262" style="stroke:#D7261E;stroke-width:3.5"/>
+  <circle cx="860" cy="268" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/><circle cx="860" cy="318" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/>
+  <line x1="860" y1="312" x2="878" y2="278" style="stroke:var(--navy);stroke-width:3.5"/>
+  <line x1="860" y1="324" x2="860" y2="380" style="stroke:var(--navy);stroke-width:3"/><circle cx="860" cy="380" r="4" style="fill:var(--navy)"/>
+  <line x1="882" y1="440" x2="882" y2="300" style="stroke:#77787B;stroke-width:2;stroke-dasharray:5 4"/><line x1="882" y1="300" x2="870" y2="300" style="stroke:#77787B;stroke-width:2;stroke-dasharray:5 4"/>
+  <rect x="835" y="440" width="50" height="40" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/><text class="t18" x="860" y="466" text-anchor="middle">IN1</text>
+  <line x1="860" y1="480" x2="860" y2="610" style="stroke:var(--navy);stroke-width:3"/><circle cx="860" cy="610" r="4" style="fill:var(--navy)"/>
+  <circle cx="975" cy="80" r="4" style="fill:var(--navy)"/><line x1="975" y1="80" x2="975" y2="118" style="stroke:var(--navy);stroke-width:3"/>
+  <circle cx="975" cy="140" r="22" style="fill:#F5C518;stroke:#2b2f36;stroke-width:2"/>
+  <line x1="961" y1="126" x2="989" y2="154" style="stroke:#fff;stroke-width:2.5"/><line x1="989" y1="126" x2="961" y2="154" style="stroke:#fff;stroke-width:2.5"/>
+  <text class="t22" x="1005" y="140">황색</text><text class="t18 mono mu" x="1005" y="162">WARN</text>
+  <line x1="975" y1="162" x2="975" y2="262" style="stroke:#D4A300;stroke-width:3.5"/>
+  <circle cx="975" cy="268" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/><circle cx="975" cy="318" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/>
+  <line x1="975" y1="312" x2="993" y2="278" style="stroke:var(--navy);stroke-width:3.5"/>
+  <line x1="975" y1="324" x2="975" y2="380" style="stroke:var(--navy);stroke-width:3"/><circle cx="975" cy="380" r="4" style="fill:var(--navy)"/>
+  <line x1="997" y1="440" x2="997" y2="300" style="stroke:#77787B;stroke-width:2;stroke-dasharray:5 4"/><line x1="997" y1="300" x2="985" y2="300" style="stroke:#77787B;stroke-width:2;stroke-dasharray:5 4"/>
+  <rect x="950" y="440" width="50" height="40" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/><text class="t18" x="975" y="466" text-anchor="middle">IN2</text>
+  <line x1="975" y1="480" x2="975" y2="610" style="stroke:var(--navy);stroke-width:3"/><circle cx="975" cy="610" r="4" style="fill:var(--navy)"/>
+  <circle cx="1090" cy="80" r="4" style="fill:var(--navy)"/><line x1="1090" y1="80" x2="1090" y2="118" style="stroke:var(--navy);stroke-width:3"/>
+  <circle cx="1090" cy="140" r="22" style="fill:#2E8B57;stroke:#2b2f36;stroke-width:2"/>
+  <line x1="1076" y1="126" x2="1104" y2="154" style="stroke:#fff;stroke-width:2.5"/><line x1="1104" y1="126" x2="1076" y2="154" style="stroke:#fff;stroke-width:2.5"/>
+  <text class="t22" x="1120" y="140">녹색</text><text class="t18 mono mu" x="1120" y="162">RUN</text>
+  <line x1="1090" y1="162" x2="1090" y2="262" style="stroke:#2E8B57;stroke-width:3.5"/>
+  <circle cx="1090" cy="268" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/><circle cx="1090" cy="318" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/>
+  <line x1="1090" y1="312" x2="1108" y2="278" style="stroke:var(--navy);stroke-width:3.5"/>
+  <line x1="1090" y1="324" x2="1090" y2="380" style="stroke:var(--navy);stroke-width:3"/><circle cx="1090" cy="380" r="4" style="fill:var(--navy)"/>
+  <line x1="1112" y1="440" x2="1112" y2="300" style="stroke:#77787B;stroke-width:2;stroke-dasharray:5 4"/><line x1="1112" y1="300" x2="1100" y2="300" style="stroke:#77787B;stroke-width:2;stroke-dasharray:5 4"/>
+  <rect x="1065" y="440" width="50" height="40" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/><text class="t18" x="1090" y="466" text-anchor="middle">IN3</text>
+  <line x1="1090" y1="480" x2="1090" y2="610" style="stroke:var(--navy);stroke-width:3"/><circle cx="1090" cy="610" r="4" style="fill:var(--navy)"/>
+  <circle cx="1205" cy="80" r="4" style="fill:var(--navy)"/><line x1="1205" y1="80" x2="1205" y2="118" style="stroke:var(--navy);stroke-width:3"/>
+  <circle cx="1205" cy="140" r="22" style="fill:#3A3F48;stroke:#2b2f36;stroke-width:2"/>
+  <text class="t22" x="1235" y="140">부저</text><text class="t18 mono mu" x="1235" y="162">BLOCK</text>
+  <line x1="1205" y1="162" x2="1205" y2="262" style="stroke:#7B4A2A;stroke-width:3.5"/>
+  <circle cx="1205" cy="268" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/><circle cx="1205" cy="318" r="6" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/>
+  <line x1="1205" y1="312" x2="1223" y2="278" style="stroke:var(--navy);stroke-width:3.5"/>
+  <line x1="1205" y1="324" x2="1205" y2="380" style="stroke:var(--navy);stroke-width:3"/><circle cx="1205" cy="380" r="4" style="fill:var(--navy)"/>
+  <line x1="1227" y1="440" x2="1227" y2="300" style="stroke:#77787B;stroke-width:2;stroke-dasharray:5 4"/><line x1="1227" y1="300" x2="1215" y2="300" style="stroke:#77787B;stroke-width:2;stroke-dasharray:5 4"/>
+  <rect x="1180" y="440" width="50" height="40" style="fill:#fff;stroke:var(--navy);stroke-width:2.5"/><text class="t18" x="1205" y="466" text-anchor="middle">IN4</text>
+  <line x1="1205" y1="480" x2="1205" y2="610" style="stroke:var(--navy);stroke-width:3"/><circle cx="1205" cy="610" r="4" style="fill:var(--navy)"/>
+  <text class="t18" x="890" y="274">NO</text><text class="t18" x="890" y="324">COM</text>
+  <rect x="660" y="560" width="170" height="130" rx="10" style="fill:#fff;stroke:#77787B;stroke-width:2.5"/>
+  <text class="t22" x="745" y="598" text-anchor="middle">제어 보드</text><text class="t18 mu" x="745" y="624" text-anchor="middle">UNO R4 Minima</text><text class="t18 mu" x="745" y="650" text-anchor="middle">USB 전원 · 시리얼</text>
+  <line x1="830" y1="610" x2="1205" y2="610" style="stroke:var(--navy);stroke-width:3"/>
+  <text class="t18" x="845" y="640">D7 · D6 · D5 · D4 → IN1~IN4, LOW에서 붙는다</text><text class="t18 mu" x="845" y="664">코일 전원 5V도 제어 보드가 준다</text>
+</svg>
+<ul class="notes">
+  <li>램프의 12V 쪽은 제어 보드 쪽과 접지를 나눴다.</li>
+</ul>
+</div>
+<span class="page-num cite"></span>
+</section>
+</div>
+<script src="../../도구/발표덱/틀/동작.js"></script>
+</body></html>

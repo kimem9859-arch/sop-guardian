@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부품 견본 — 융합프로젝트 최종 발표</title>
+<link rel="stylesheet" href="포맷.css"></head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="nav-hint" id="navHint">Space / → 다음 · ← 이전 · F 전체 화면 · Home/End 처음/끝</div>
+<div class="stage">
+
+  <!-- S00 인트로 — 5월 인트로 그대로 · 로딩 문구·지표는 읽히라고 둔 글이 아니라 deco -->
+  <section class="slide intro active" data-id="S00" data-kind="인트로" data-nonum>
+    <div class="intro-canvas-bg"></div>
+    <canvas id="introCanvas"></canvas>
+    <div class="intro-center deco">
+      <div class="intro-flipper">
+        <div class="intro-card intro-card-front">
+          <div class="intro-badge"><span class="intro-badge-dot"></span><span>NOW LOADING</span></div>
+          <h1 class="intro-title"><span class="intro-title-line1">발표</span><span class="intro-title-line2">준비 중 입니다</span></h1>
+          <div class="intro-subtitle"><span class="intro-dots"><span></span><span></span><span></span></span><span>잠시만 기다려 주세요</span></div>
+          <div class="intro-progress"><div class="intro-progress-bar"></div></div>
+        </div>
+        <div class="intro-card intro-card-back">
+          <h2 class="intro-back-title"><em><span class="back-word back-word-1">Vision AI</span><span class="back-sep">·</span><span class="back-word back-word-2">Wearable</span><span class="back-sep">·</span><span class="back-word back-word-3">Safety</span></em></h2>
+          <div class="intro-back-team">
+            <div class="intro-back-team-num">4조</div>
+            <div class="intro-back-team-info">
+              <div class="intro-back-team-line1">반도체시스템과 · 2학년 B반</div>
+              <div class="intro-back-team-line2">2026학년도 융합프로젝트실습</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="intro-hint deco">→ KEY OR CLICK TO ENTER</div>
+  </section>
+
+  <!-- S01 표지 — 5월 표지 그대로 · 글은 견본 -->
+  <section class="slide cover" data-id="S01" data-kind="표지">
+    <div class="left">
+      <div class="course">2026학년도 융합프로젝트실습</div>
+      <div class="team-circle">4조</div>
+      <div class="dept">반도체시스템과</div>
+      <div class="prof">지도교수 &nbsp; 허주회</div>
+      <div class="class">2학년 B반</div>
+      <div class="members">
+        <span>김응민</span><span>김동현</span><span>김선원</span><span>이재모</span>
+        <span>신희재</span><span>김태현</span><span>천희동</span><span>박송빈</span>
+      </div>
+      <div class="date note">2026. 10. 14</div>
+    </div>
+    <div class="right" data-allow-overflow>
+      <div class="tags"><span># Vision AI</span><span># Edge AI</span><span># Wearable</span></div>
+      <h1 class="cover-title">표지 견본<br>제목 두 줄 자리</h1>
+      <div class="divider"></div>
+      <div class="subtitle">부제 견본 한 줄</div>
+      <div class="footer-text note">한국폴리텍대학 청주캠퍼스 &nbsp;|&nbsp; Cheongju Campus of Korea Polytechnic University</div>
+    </div>
+  </section>
+
+  <!-- S02 목차 — 5월 목차 모양 · 항목 4개 -->
+  <section class="slide" data-id="S02" data-kind="목차">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">C</div>
+        <div class="title-group"><h2 class="slide-title">목차</h2><div class="eng note">CONTENTS</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="toc-grid">
+          <div class="toc-item"><div class="toc-head"><div class="toc-num">Ⅰ</div><div class="toc-text">목차 견본 하나</div></div>
+            <ul class="toc-sublist note"><li><span class="toc-sub-num">1.</span><span>하위 항목</span></li><li><span class="toc-sub-num">2.</span><span>하위 항목</span></li></ul></div>
+          <div class="toc-item"><div class="toc-head"><div class="toc-num">Ⅱ</div><div class="toc-text">목차 견본 둘</div></div>
+            <ul class="toc-sublist note"><li><span class="toc-sub-num">1.</span><span>하위 항목</span></li></ul></div>
+          <div class="toc-item"><div class="toc-head"><div class="toc-num">Ⅲ</div><div class="toc-text">목차 견본 셋</div></div>
+            <ul class="toc-sublist note"><li><span class="toc-sub-num">1.</span><span>하위 항목</span></li></ul></div>
+          <div class="toc-item"><div class="toc-head"><div class="toc-num">Ⅳ</div><div class="toc-text">목차 견본 넷</div></div>
+            <ul class="toc-sublist note"><li><span class="toc-sub-num">1.</span><span>하위 항목</span></li></ul></div>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+
+  <!-- S03 간지 — 큰 번호 + 절 제목 -->
+  <section class="slide" data-id="S03" data-kind="간지">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="divider-slide">
+      <div class="divider-num">Ⅰ</div>
+      <h2 class="divider-title slide-title">간지 견본</h2>
+      <div class="divider-line"></div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+
+  <!-- S04 본문 — 제목 머리 + 본문 + 카드 3개 -->
+  <section class="slide" data-id="S04" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">1</div>
+        <div class="title-group"><h2 class="slide-title">본문 견본 — 한 장에 메시지 하나</h2><div class="eng note">BODY SAMPLE</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <p class="lead">본문 구절은 28px 이 가장 작은 크기다. 넘치면 글자를 줄이지 않고 장을 나눈다.</p>
+        <div class="card-row">
+          <div class="card"><h3>카드 제목</h3><p>짧은 구절 한두 줄</p></div>
+          <div class="card"><h3>카드 제목</h3><p>짧은 구절 한두 줄</p></div>
+          <div class="card"><h3>카드 제목</h3><p>짧은 구절 한두 줄</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+
+  <!-- S05 표 — 칸 글자 20px 이상 -->
+  <section class="slide" data-id="S05" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">2</div>
+        <div class="title-group"><h2 class="slide-title">표 견본</h2><div class="eng note">TABLE SAMPLE</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <table class="tbl">
+          <thead><tr><th>항목</th><th>내용</th><th>조건</th></tr></thead>
+          <tbody>
+            <tr><td>견본 행 1</td><td>표 칸 글자는 20px 이상</td><td>짧은 조건</td></tr>
+            <tr><td>견본 행 2</td><td>머리줄은 빨강 바탕 흰 글자</td><td>짧은 조건</td></tr>
+            <tr><td>견본 행 3</td><td>칸 사이는 가는 선</td><td>짧은 조건</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+
+  <!-- S06 사진 — 누르면 확대 -->
+  <section class="slide" data-id="S06" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">3</div>
+        <div class="title-group"><h2 class="slide-title">사진 견본 — 눌러서 확대</h2><div class="eng note">PHOTO SAMPLE</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="photo-row">
+          <div class="photo-card" data-zoom><div class="photo-img-wrap"><img src="../자산/사진/견본-실콘솔.jpg" alt="실콘솔"></div><div class="photo-caption">실콘솔</div></div>
+          <div class="photo-card" data-zoom><div class="photo-img-wrap"><img src="../자산/사진/견본-스마트글라스.jpg" alt="스마트 글라스 결선"></div><div class="photo-caption">스마트 글라스 결선</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+
+  <!-- S06B 큰 사진 한 장 — 확대 없음 -->
+  <section class="slide" data-id="S06B" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">3</div>
+        <div class="title-group"><h2 class="slide-title">큰 사진 견본 — 확대 없음</h2><div class="eng note">HERO PHOTO SAMPLE</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="photo-card fill"><div class="photo-img-wrap"><img src="../자산/사진/견본-실콘솔.jpg" alt="실콘솔"></div><div class="photo-caption">실콘솔</div></div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+
+  <!-- S06C 섞인 장 — 큰 사진은 확대 없음 · 작은 사진 둘은 data-zoom -->
+  <section class="slide" data-id="S06C" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">3</div>
+        <div class="title-group"><h2 class="slide-title">섞인 사진 견본</h2><div class="eng note">MIXED PHOTO SAMPLE</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="cols" style="grid-template-columns: 3fr 2fr">
+          <div class="photo-card fill"><div class="photo-img-wrap"><img src="../자산/사진/견본-실콘솔.jpg" alt="실콘솔"></div><div class="photo-caption">실콘솔</div></div>
+          <div class="stack">
+            <div class="photo-card" data-zoom style="flex: 1; min-height: 0"><div class="photo-img-wrap"><img src="../자산/사진/견본-스마트글라스.jpg" alt="스마트 글라스"></div><div class="photo-caption">스마트 글라스</div></div>
+            <div class="photo-card" data-zoom style="flex: 1; min-height: 0"><div class="photo-img-wrap"><img src="../자산/사진/견본-실콘솔.jpg" alt="실콘솔 두 번째"></div><div class="photo-caption">실콘솔 두 번째</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+
+  <!-- 배치 부품 견본(개정 2026-10-01) — 사진 한 장 · 사진 격자 · 큰 숫자 · 인용 · 화살표 -->
+  <section class="slide" data-id="P1" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">4</div>
+        <div class="title-group"><h2 class="slide-title">배치 견본 — 사진 한 장</h2><div class="eng note">HERO PHOTO</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="hero">
+          <div><p class="claim">주장 한 줄 — 사진이 말하게 둔다</p><ul class="say"><li>짧은 구절 하나</li><li class="risk">위험·위반을 말하는 구절은 빨간 가는 줄</li></ul></div>
+          <figure class="shot"><img src="../자산/사진/견본-실콘솔.jpg" alt="실콘솔"><span class="ai-mark note">생성형 AI로 제작</span></figure>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+
+  <section class="slide" data-id="P2" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">4</div>
+        <div class="title-group"><h2 class="slide-title">배치 견본 — 사진 격자</h2><div class="eng note">PHOTO GRID</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="split">
+          <div class="grid4">
+            <div class="photo-card" data-zoom><div class="photo-img-wrap"><img src="../자산/사진/견본-실콘솔.jpg" alt="하나"></div><div class="photo-caption note">하나</div></div>
+            <div class="photo-card" data-zoom><div class="photo-img-wrap"><img src="../자산/사진/견본-스마트글라스.jpg" alt="둘"></div><div class="photo-caption note">둘</div></div>
+            <div class="photo-card" data-zoom><div class="photo-img-wrap"><img src="../자산/사진/견본-실콘솔.jpg" alt="셋"></div><div class="photo-caption note">셋</div></div>
+            <div class="photo-card photo-placeholder note"><span>사진 대기 — 넷</span></div>
+          </div>
+          <div><p class="claim">격자 옆 주장</p><ul class="say"><li>짧은 구절</li></ul></div>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+
+  <section class="slide" data-id="P3" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">4</div>
+        <div class="title-group"><h2 class="slide-title">배치 견본 — 큰 숫자</h2><div class="eng note">BIG NUMBER</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="num-stage">
+          <div><div class="n-from">10.15 fps</div><div class="n">2.4<span class="u">배</span></div></div>
+          <div><p class="n-claim">숫자가 말하는 문장 한 줄</p><p class="n-cond note">측정 조건은 작은 회색 글씨로</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+
+  <section class="slide" data-id="P4" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">4</div>
+        <div class="title-group"><h2 class="slide-title">배치 견본 — 인용</h2><div class="eng note">QUOTES</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="quotes">
+          <figure><div class="when">2023.01</div><div class="who"><b>이름</b><span class="note muted">직함</span></div><blockquote>「우리말 한마디」</blockquote><div class="en note">"English original"</div></figure>
+          <figure><div class="when">2025.03</div><div class="who"><b>이름</b><span class="note muted">직함</span></div><blockquote>「우리말 한마디」</blockquote><div class="en note">"English original"</div></figure>
+          <figure><div class="when">2025.11</div><div class="who"><b>이름</b><span class="note muted">직함</span></div><blockquote>「우리말 한마디」</blockquote><div class="en note">"English original"</div></figure>
+          <figure><div class="when">2026.02</div><div class="who"><b>이름</b><span class="note muted">직함</span></div><blockquote>「우리말 한마디」</blockquote><div class="en note">"English original"</div></figure>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+
+  <section class="slide" data-id="P5" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">4</div>
+        <div class="title-group"><h2 class="slide-title">배치 견본 — 화살표 도식</h2><div class="eng note">DIAGRAM</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="stack" style="height: 100%; justify-content: center; gap: 48px">
+          <div class="chain"><div class="node"><h3>입력</h3><p>설명</p></div><div class="to-wrap"><span class="to-lab note">이름표</span><span class="to"></span></div><div class="node key"><h3>처리</h3><p>설명</p></div><div class="to-wrap"><span class="to risk"></span></div><div class="node risk"><h3>차단</h3><p>설명</p></div></div>
+          <div class="chain" style="justify-content: center"><div class="to-wrap"><span class="to up both"></span><span class="to-lab note">양쪽</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+
+  <!-- S07 차트 칸 — 관문 ① 비교: 왼쪽 = HTML 안에서 직접 그린 SVG · 오른쪽 = 파이썬으로 따로 만든 이미지(자산/차트/견본-막대.svg) -->
+  <section class="slide" data-id="S07" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">4</div>
+        <div class="title-group"><h2 class="slide-title">차트 견본 — 두 가지 방식 비교</h2><div class="eng note">CHART SAMPLE</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="chart-row">
+          <div class="chart-box">
+            <h3>① HTML 안에서 직접 그림</h3>
+            <svg width="760" height="380" viewBox="0 0 760 380" role="img" aria-label="막대 차트 견본(HTML)">
+              <line x1="40" y1="330" x2="720" y2="330" style="stroke: var(--gray-light); stroke-width: 2"/>
+              <rect x="150" y="150" width="160" height="180" rx="8" style="fill: var(--orange)"/>
+              <rect x="450" y="70" width="160" height="260" rx="8" style="fill: var(--red)"/>
+              <text x="230" y="364" text-anchor="middle" style="font: 500 20px Pretendard, sans-serif; fill: var(--ink)">견본 A</text>
+              <text x="530" y="364" text-anchor="middle" style="font: 500 20px Pretendard, sans-serif; fill: var(--ink)">견본 B</text>
+            </svg>
+          </div>
+          <div class="chart-box">
+            <h3>② 파이썬으로 따로 만든 이미지</h3>
+            <img src="../자산/차트/견본-막대.svg" width="760" height="380" alt="막대 차트 견본(따로 만든 이미지)">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+
+  <!-- S08 글자 단계 -->
+  <section class="slide" data-id="S08" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">5</div>
+        <div class="title-group"><h2 class="slide-title">글자 단계 견본</h2><div class="eng note">TYPE SCALE</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="type-scale">
+          <div><span class="px note">display 72px</span><span style="font-size: var(--fs-display); font-weight: 800">안전 순서 123</span></div>
+          <div><span class="px note">title 52px</span><span style="font-size: var(--fs-title); font-weight: 800">장 제목 = 주장</span></div>
+          <div><span class="px note">h3 36px</span><span style="font-size: var(--fs-h3); font-weight: 700">카드 제목</span></div>
+          <div><span class="px note">h4 30px</span><span style="font-size: var(--fs-h4); font-weight: 700">둘째 제목</span></div>
+          <div><span class="px note">body 28px</span><span style="font-size: var(--fs-body)">본문 구절 — 가장 작은 본문</span></div>
+          <div><span class="px note">note 20px</span><span class="note">주석 · 표 칸 · 차트 글자 · 쪽 번호</span></div>
+          <div><span class="px note">cite 16px</span><span class="cite">부록 출처 목록만</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+
+  <!-- S09 부록 출처 -->
+  <section class="slide" data-id="S09" data-kind="부록">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">＋</div>
+        <div class="title-group"><h2 class="slide-title">부록 출처 견본</h2><div class="eng note">REFERENCES</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <ul class="cite-list">
+          <li class="cite">[1] 출처 견본 한 줄 — 기관 · 문서 이름 · 연도</li>
+          <li class="cite">[2] 출처 견본 한 줄 — 기관 · 문서 이름 · 연도</li>
+          <li class="cite">[3] 사진 출처 견본 — 팀 촬영</li>
+        </ul>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+
+  <!-- S10 Q&A — 5월 Q&A 그대로 -->
+  <section class="slide" data-id="S10" data-kind="감사">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="qa-slide">
+        <div class="qa-content">
+          <div class="qa-mark">Q<span class="amp">&amp;</span>A</div>
+          <div class="qa-tags"><span># Vision AI</span><span># Edge AI</span><span># Wearable</span><span># Fail-Safe</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+
+</div>
+<script src="동작.js"></script>
+<script src="인트로.js"></script>
+</body></html>

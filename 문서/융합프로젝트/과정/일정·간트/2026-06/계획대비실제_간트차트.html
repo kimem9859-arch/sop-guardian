@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --plan:#C9C8C2;      /* 계획 막대 (연한 회색-베이지) */
+    --done:#70AD47;      /* 완료 */
+    --ongoing:#5B9BD5;   /* 진행 중 */
+    --delay:#ED7D31;     /* 지연 */
+    --new:#1D9E75;       /* 신규 */
+    --hold:#9A9A93;      /* 보류(§13) - 회색 */
+    --ink:#2b2b2b;
+    --gray:#666;
+    --red:#C00000;
+  }
+  body{
+    font-family:"Noto Sans CJK KR","Noto Sans KR",sans-serif;
+    background:#fff; color:var(--ink);
+    width:1600px;
+  }
+  .canvas{
+    width:1600px; padding:34px 40px 28px;
+    background:#fff; position:relative;
+  }
+  /* 헤더 */
+  .head{ display:flex; align-items:flex-end; gap:16px; margin-bottom:18px; }
+  .head .num{
+    width:46px;height:46px;border-radius:10px;background:#F36F21;color:#fff;
+    font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center;
+  }
+  .head h1{ font-size:27px; font-weight:800; letter-spacing:-0.01em; }
+  .head .sub{ font-size:13px; color:var(--gray); font-weight:600; margin-top:3px; letter-spacing:0.08em; }
+  .head .accent{ flex:1; height:3px; background:linear-gradient(90deg,#F36F21,transparent); border-radius:2px; margin-bottom:8px; }
+
+  /* 간트 테이블 */
+  .gantt{ border:1px solid #e2e2e2; border-radius:10px; overflow:hidden; }
+
+  /* 좌측 라벨폭 + 17주 그리드 */
+  .grid17{
+    display:grid;
+    grid-template-columns: 52px 360px repeat(17, 1fr);
+  }
+
+  /* 헤더 2행 */
+  .h-merge{
+    background:#5a5a5a;color:#fff;font-size:13px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    grid-row:span 2; border-right:1px solid rgba(255,255,255,.25);
+  }
+  .h-month{
+    color:#fff;font-size:13px;font-weight:700;text-align:center;
+    padding:6px 0; display:flex;align-items:center;justify-content:center;
+    border-right:1px solid rgba(255,255,255,.3); border-bottom:1px solid rgba(255,255,255,.3);
+  }
+  .m2{ grid-column:3/span 4; background:#7AA9D6; }
+  .m3{ grid-column:7/span 4; background:#7AA9D6; }
+  .m4{ grid-column:11/span 4; background:#6F9BCB; }
+  .m5{ grid-column:15/span 4; background:#6F9BCB; }
+  .m6{ grid-column:19/span 1; background:var(--red); }
+  .h-week{
+    background:#F8B570;color:#fff;font-size:11px;text-align:center;
+    padding:4px 0; display:flex;align-items:center;justify-content:center;
+    border-right:1px solid rgba(255,255,255,.3);
+  }
+  .h-week.now{ background:var(--red); font-weight:700; }
+
+  /* 구분 라벨 (세로) */
+  .stage{
+    display:grid;
+    grid-template-columns: 52px 1fr;
+    border-top:1px solid #e8e8e8;
+  }
+  .stage:first-of-type{ border-top:none; }
+  .stage-label{
+    color:#fff;font-size:14px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+    writing-mode:vertical-rl; transform:rotate(180deg); letter-spacing:0.12em;
+  }
+  .st-plan{ background:#6C757D; }
+  .st-analyze{ background:#5B9BD5; }
+  .st-design{ background:#8E7CC3; }
+  .st-dev{ background:#F36F21; }
+  .st-new{ background:#1D9E75; }
+
+  .rows{ display:flex; flex-direction:column; }
+  .row{
+    display:grid;
+    grid-template-columns: 360px repeat(17, 1fr);
+    min-height:30px; align-items:center;
+    border-top:1px solid #eee;
+  }
+  .rows .row:first-child{ border-top:none; }
+  .row:nth-child(even){ background:#fafafa; }
+  .task{
+    font-size:12.5px; color:#333; padding:0 12px; line-height:1.2;
+    border-right:1px solid #ececec;
+  }
+  .cell{ position:relative; height:30px; border-right:1px solid #f1f1f1; }
+  .cell.nowcol{ background:rgba(243,111,33,.07); }
+
+  /* 막대: 계획(위 얇게) + 실제(아래 두껍게) 오버레이 */
+  .bar{
+    position:absolute; left:1px; right:1px; border-radius:999px;
+  }
+  .bar.plan{ top:5px; height:6px; background:var(--plan); }
+  .bar.act { bottom:5px; height:8px; }
+  .bar.full{ top:9px; height:12px; }   /* 단독 막대 */
+
+  .b-done   { background:var(--done); }
+  .b-ongoing{ background:var(--ongoing); }
+  .b-delay  { background:var(--delay);
+    background-image:repeating-linear-gradient(45deg,transparent,transparent 3px,rgba(0,0,0,.14) 3px,rgba(0,0,0,.14) 6px); }
+  .b-new    { background:var(--new); }
+  .b-hold   { background:var(--hold);
+    background-image:repeating-linear-gradient(45deg,transparent,transparent 3px,rgba(255,255,255,.45) 3px,rgba(255,255,255,.45) 6px); }
+
+  /* 인접 막대 끝 맞닿게 */
+  .bar.j-l{ border-top-left-radius:0; border-bottom-left-radius:0; left:0; }
+  .bar.j-r{ border-top-right-radius:0; border-bottom-right-radius:0; right:0; }
+
+  /* NOW 세로선 */
+  .nowline{
+    position:absolute; top:62px; bottom:46px;
+    border-left:2px dashed var(--red); z-index:6; pointer-events:none;
+  }
+
+  /* 범례 */
+  .legend{
+    display:flex; align-items:center; gap:22px; flex-wrap:wrap;
+    margin-top:14px; padding:10px 4px 0; font-size:12.5px; color:#444;
+  }
+  .legend .lg{ display:flex; align-items:center; gap:7px; }
+  .sw{ width:22px; height:9px; border-radius:999px; display:inline-block; }
+  .sw-sm{ width:22px; height:6px; }
+  .legend .now{ color:var(--red); font-weight:800; margin-left:auto; }
+  .legend-note{ font-size:11.5px; color:#888; margin-top:6px; padding-left:4px; }
+</style>
+</head>
+<body>
+<div class="canvas" id="cap">
+
+  <div class="head">
+    <div class="num">3</div>
+    <div>
+      <h1>상반기 간트차트 · 계획 대비 실제 진행 (2026.02 ~ 06)</h1>
+      <div class="sub">H1 PLAN vs ACTUAL — OVERLAY</div>
+    </div>
+    <div class="accent"></div>
+  </div>
+
+  <div class="gantt" id="gantt">
+    <!-- 헤더 -->
+    <div class="grid17">
+      <div class="h-merge">구분</div>
+      <div class="h-merge">활동명 <span style="font-weight:400;opacity:.8">(위=계획 / 아래=실제)</span></div>
+      <div class="h-month m2">2월</div>
+      <div class="h-month m3">3월</div>
+      <div class="h-month m4">4월</div>
+      <div class="h-month m5">5월</div>
+      <div class="h-month m6">6월 ▼</div>
+      <!-- 주차 -->
+      <div class="h-week">Z1</div><div class="h-week">Z2</div><div class="h-week">Z3</div><div class="h-week">Z4</div>
+      <div class="h-week">W1</div><div class="h-week">W2</div><div class="h-week">W3</div><div class="h-week">W4</div>
+      <div class="h-week">W5</div><div class="h-week">W6</div><div class="h-week">W7</div><div class="h-week">W8</div>
+      <div class="h-week">W9</div><div class="h-week">W10</div><div class="h-week">W11</div><div class="h-week">W12</div>
+      <div class="h-week now">W13</div>
+    </div>
+
+    <!-- 1. 계획 -->
+    <div class="stage">
+      <div class="stage-label st-plan">계획</div>
+      <div class="rows" id="g-plan"></div>
+    </div>
+    <!-- 2. 분석 -->
+    <div class="stage">
+      <div class="stage-label st-analyze">분석</div>
+      <div class="rows" id="g-analyze"></div>
+    </div>
+    <!-- 3. 설계 -->
+    <div class="stage">
+      <div class="stage-label st-design">설계</div>
+      <div class="rows" id="g-design"></div>
+    </div>
+    <!-- 4. 개발 -->
+    <div class="stage">
+      <div class="stage-label st-dev">개발</div>
+      <div class="rows" id="g-dev"></div>
+    </div>
+    <!-- 5. 신규 -->
+    <div class="stage">
+      <div class="stage-label st-new">신규</div>
+      <div class="rows" id="g-new"></div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="lg"><span class="sw sw-sm" style="background:var(--plan)"></span>계획 (위)</div>
+    <div class="lg"><span class="sw" style="background:var(--done)"></span>완료</div>
+    <div class="lg"><span class="sw" style="background:var(--ongoing)"></span>진행 중</div>
+    <div class="lg"><span class="sw b-delay" style="background:var(--delay)"></span>지연</div>
+    <div class="lg"><span class="sw b-hold" style="background:var(--hold)"></span>보류 · 범위변경(§13)</div>
+    <div class="lg"><span class="sw" style="background:var(--new)"></span>신규(계획 외)</div>
+    <div class="now">▼ NOW · 2026.06</div>
+  </div>
+  <div class="legend-note">막대 위=계획 / 아래=실제. 보류 항목은 회색 빗금으로 대비. ※ 5월 말까지가 원 계획 NOW(W13), 6월은 실제 진행분 확장 표기.</div>
+
+</div>
+
+<script>
+/* 17주 그리드: 컬럼 1~17 (Z1..Z4=2월, W1..W4=3월, W5..W8=4월, W9..W12=5월, W13=6월) */
+function bar(startCol, span, cls, kind, join){
+  /* kind: 'plan' | 'act' | 'full' ; join: 'l'/'r'/'lr'/'' */
+  let j = '';
+  if(join && join.includes('l')) j += ' j-l';
+  if(join && join.includes('r')) j += ' j-r';
+  return `<div class="bar ${kind} ${cls}${j}" data-c="${startCol}" data-s="${span}"></div>`;
+}
+function row(task, bars){
+  /* bars: array of {start, span, cls, kind, join} (col 1..17) */
+  let cells = '';
+  for(let c=1;c<=17;c++){
+    const now = (c===17) ? ' nowcol' : '';
+    cells += `<div class="cell${now}" data-col="${c}"></div>`;
+  }
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = `<div class="task">${task}</div>` + cells;
+  const cellEls = wrap.querySelectorAll('.cell');
+  bars.forEach(b=>{
+    const host = cellEls[b.start-1];
+    let j='';
+    if(b.join&&b.join.includes('l')) j+=' j-l';
+    if(b.join&&b.join.includes('r')) j+=' j-r';
+    const el = document.createElement('div');
+    el.className = `bar ${b.kind} ${b.cls}${j}`;
+    el.style.gridColumn = '';
+    /* span across cells: use width via absolute over multiple cells -> set right based on span */
+    el.style.left = (b.join&&b.join.includes('l'))?'0':'1px';
+    el.style.right = 'auto';
+    el.style.width = `calc(${b.span*100}% + ${(b.span-1)}px)`;
+    host.appendChild(el);
+  });
+  return wrap;
+}
+
+/* 데이터 정의: start/span 은 17주 컬럼(1=Z1 ... 17=W13/6월) */
+const DATA = {
+  'g-plan':[
+    { task:'프로젝트 아이디어 수집 · 기획서 작성', bars:[
+      {start:1,span:4,cls:'',kind:'plan'},
+      {start:1,span:4,cls:'b-done',kind:'act'},
+    ]},
+    { task:'프로젝트 범위 및 세부 일정 계획', bars:[
+      {start:1,span:4,cls:'',kind:'plan'},
+      {start:1,span:4,cls:'b-done',kind:'act'},
+      {start:15,span:3,cls:'b-new',kind:'act'},
+    ]},
+    { task:'타겟 공정 맞춤형 시나리오 기획', bars:[
+      {start:5,span:6,cls:'',kind:'plan'},
+      {start:5,span:6,cls:'b-done',kind:'act'},
+    ]},
+  ],
+  'g-analyze':[
+    { task:'프로젝트 물품 리스트 선정', bars:[
+      {start:5,span:6,cls:'',kind:'plan'},
+      {start:5,span:5,cls:'b-done',kind:'act',join:'r'},
+      {start:10,span:6,cls:'b-delay',kind:'act',join:'l'},
+    ]},
+    { task:'현장 안전 문제점 파악 · FSM 단계 정의', bars:[
+      {start:5,span:6,cls:'',kind:'plan'},
+      {start:5,span:6,cls:'b-done',kind:'act'},
+    ]},
+    { task:'프로세스 정의 · Product Backlog 도출', bars:[
+      {start:5,span:6,cls:'',kind:'plan'},
+      {start:5,span:6,cls:'b-done',kind:'act'},
+      {start:15,span:3,cls:'b-new',kind:'act'},
+    ]},
+    { task:'커스텀 객체 데이터셋 확보 요건 분석', bars:[
+      {start:9,span:4,cls:'',kind:'plan'},
+      {start:9,span:4,cls:'b-done',kind:'act'},
+    ]},
+    { task:'FPV 영상 분석 · HOI 경량 AI 검토', bars:[
+      {start:9,span:4,cls:'',kind:'plan'},
+      {start:9,span:4,cls:'b-hold',kind:'act'},
+    ]},
+  ],
+  'g-design':[
+    { task:'웨어러블-고정형 하이브리드 비전 아키텍처 설계', bars:[
+      {start:9,span:6,cls:'',kind:'plan'},
+      {start:9,span:4,cls:'b-done',kind:'act',join:'r'},
+      {start:13,span:2,cls:'b-hold',kind:'act',join:'l'},
+    ]},
+    { task:'FSM 기반 공정 통제 · 사전 예측 경고 알고리즘 설계', bars:[
+      {start:9,span:6,cls:'',kind:'plan'},
+      {start:9,span:6,cls:'b-done',kind:'act'},
+    ]},
+    { task:'상황 인지형(Context-Aware) 작업 흐름 제어 설계', bars:[
+      {start:9,span:6,cls:'',kind:'plan'},
+      {start:9,span:6,cls:'b-hold',kind:'act'},
+    ]},
+    { task:'물리적 인터록(Interlock) 제어 회로 설계', bars:[
+      {start:13,span:4,cls:'',kind:'plan'},
+      {start:15,span:3,cls:'b-delay',kind:'act'},
+    ]},
+    { task:'이기종 통신(Serial / BLE / WiFi) 설계', bars:[
+      {start:13,span:4,cls:'',kind:'plan'},
+      {start:15,span:3,cls:'b-ongoing',kind:'act'},
+    ]},
+    { task:'안전 콘솔 하드웨어 모델링 설계', bars:[
+      {start:9,span:6,cls:'',kind:'plan'},
+      {start:15,span:3,cls:'b-delay',kind:'act'},
+    ]},
+    { task:'터치 디스플레이 UI/UX 설계', bars:[
+      {start:13,span:4,cls:'',kind:'plan'},
+      {start:15,span:3,cls:'b-ongoing',kind:'act'},
+    ]},
+    { task:'스마트 글라스 · 진동 팔찌 3D 외형 설계', bars:[
+      {start:9,span:6,cls:'',kind:'plan'},
+      {start:9,span:6,cls:'b-hold',kind:'act'},
+    ]},
+  ],
+  'g-dev':[
+    { task:'Roboflow 데이터셋 라벨링 · AI 모델 학습', bars:[
+      {start:9,span:8,cls:'',kind:'plan'},
+      {start:9,span:8,cls:'b-done',kind:'act'},
+    ]},
+    { task:'MediaPipe / YOLO 손-객체 상호작용 인식 구현', bars:[
+      {start:9,span:8,cls:'',kind:'plan'},
+      {start:9,span:5,cls:'b-hold',kind:'act',join:'r'},
+      {start:14,span:3,cls:'b-ongoing',kind:'act',join:'l'},
+    ]},
+    { task:'듀얼 비전 · FSM 공정 추적 알고리즘 구현', bars:[
+      {start:9,span:8,cls:'',kind:'plan'},
+      {start:9,span:8,cls:'b-done',kind:'act'},
+    ]},
+    { task:'3D 프린터 활용 웨어러블(안경 · 팔찌) 제작', bars:[
+      {start:9,span:8,cls:'',kind:'plan'},
+      {start:9,span:8,cls:'b-hold',kind:'act'},
+    ]},
+    { task:'안전 콘솔 하드웨어 제작', bars:[
+      {start:9,span:8,cls:'',kind:'plan'},
+      {start:15,span:3,cls:'b-delay',kind:'act'},
+    ]},
+    { task:'스마트 글라스 WiFi 영상 · 팔찌 BLE 햅틱 연동', bars:[
+      {start:13,span:4,cls:'',kind:'plan'},
+      {start:15,span:3,cls:'b-hold',kind:'act'},
+    ]},
+    { task:'RPi-아두이노 직렬 통신 인터록 · 시청각 연동', bars:[
+      {start:13,span:4,cls:'',kind:'plan'},
+      {start:16,span:2,cls:'b-done',kind:'act'},
+    ]},
+    { task:'Hailo DFC AI 모델 변환 · Edge 최적화', bars:[
+      {start:13,span:4,cls:'',kind:'plan'},
+      {start:15,span:3,cls:'b-ongoing',kind:'act'},
+    ]},
+    { task:'발생 유형별 오류 데이터 로깅 개발', bars:[
+      {start:13,span:4,cls:'',kind:'plan'},
+      {start:15,span:3,cls:'b-hold',kind:'act'},
+    ]},
+  ],
+  'g-new':[
+    { task:'console_v1.hef 빌드 · 파이 실추론 벤치마크', bars:[
+      {start:16,span:2,cls:'b-new',kind:'full'},
+    ]},
+    { task:'B4 버튼 미탐지 발견 → console_v2 재학습 확정', bars:[
+      {start:16,span:2,cls:'b-new',kind:'full'},
+    ]},
+    { task:'FPS 목표 30→15 하향 · Hailo 드라이버 재빌드', bars:[
+      {start:16,span:2,cls:'b-new',kind:'full'},
+    ]},
+    { task:'프로젝트 리빌딩 (기준문서 v8.4 · 백로그 재구성)', bars:[
+      {start:15,span:3,cls:'b-new',kind:'full'},
+    ]},
+  ],
+};
+
+Object.entries(DATA).forEach(([id,rows])=>{
+  const container = document.getElementById(id);
+  rows.forEach(r=> container.appendChild(row(r.task, r.bars)) );
+});
+
+/* NOW 세로선: W13 컬럼 왼쪽 경계 = 좌측(52+360=412px) + 16/17 of 막대영역 */
+window.addEventListener('load',()=>{
+  const g = document.getElementById('gantt');
+  const gr = g.getBoundingClientRect();
+  const cap = document.getElementById('cap').getBoundingClientRect();
+  const leftFixed = 52+360;
+  const trackW = gr.width - leftFixed;
+  const x = gr.left - cap.left + leftFixed + trackW*(16/17);
+  const line = document.createElement('div');
+  line.className='nowline';
+  line.style.left = x+'px';
+  document.getElementById('cap').appendChild(line);
+});
+</script>
+</body>
+</html>

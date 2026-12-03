@@ -1,0 +1,340 @@
+{
+ "targets": {
+  "1": {
+   "op": "≥",
+   "value": 80.0,
+   "unit": "%",
+   "stat": null,
+   "min_n": 60,
+   "text": "≥ 80%(위반 눌림 60회 이상)",
+   "name": "위반 사전 차단율"
+  },
+  "4": {
+   "op": "≥",
+   "value": 0.25,
+   "unit": "초",
+   "stat": "median",
+   "min_n": null,
+   "text": "중앙값 ≥ 0.25초",
+   "name": "경고 선행시간"
+  },
+  "16": {
+   "op": "≥",
+   "value": 90.0,
+   "unit": "%",
+   "stat": null,
+   "min_n": 10,
+   "text": "≥ 90%(10판 중 9판 이상)",
+   "name": "정상 작업 완주율"
+  },
+  "9": {
+   "op": "≥",
+   "value": 0.95,
+   "unit": "",
+   "stat": null,
+   "min_n": null,
+   "text": "≥ 0.95",
+   "name": "버튼 검출 mAP50"
+  },
+  "17ⓐ": {
+   "op": "≤",
+   "value": 0.0,
+   "unit": "건",
+   "stat": null,
+   "min_n": 20,
+   "text": "0건(시도 20회 이상)",
+   "name": "틀린 공구 통과"
+  },
+  "12": {
+   "op": "≥",
+   "value": 15.0,
+   "unit": "fps",
+   "stat": "median",
+   "min_n": null,
+   "text": "중앙값 ≥ 15 fps",
+   "name": "실시간 처리"
+  },
+  "14": {
+   "op": "≤",
+   "value": 100.0,
+   "unit": "ms",
+   "stat": "max",
+   "min_n": null,
+   "text": "모든 건 ≤ 100 ms",
+   "name": "응답시간"
+  },
+  "V1": {
+   "op": "≤",
+   "value": 0.3,
+   "unit": "초",
+   "stat": "median",
+   "min_n": null,
+   "text": "중앙값 ≤ 0.3초",
+   "name": "음성 알림 지연"
+  }
+ },
+ "merged": {
+  "1": {
+   "n": 0,
+   "k": 0,
+   "late": 0,
+   "short": 0
+  },
+  "4": {
+   "leads": []
+  },
+  "16": {
+   "n": 0,
+   "k": 0,
+   "alarms": [],
+   "f_alarm": 0,
+   "f_reset": 0,
+   "f_viol": 0,
+   "open": 0
+  },
+  "3": {
+   "script": 1,
+   "n": 0,
+   "k": 0
+  },
+  "25": {
+   "n": 0,
+   "k": 0,
+   "none": 0
+  },
+  "5": {
+   "n": 0,
+   "noframe": 0,
+   "k5": 0,
+   "k7": 0,
+   "kwin": 0,
+   "leads": []
+  },
+  "23": {
+   "pass_n": 0,
+   "pass_k": 0,
+   "press_dwell": [],
+   "pass_dur": [],
+   "stay_n": 0,
+   "stay_warned": 0
+  },
+  "28": {
+   "gaps": [],
+   "long": 0,
+   "le_fill": 0
+  },
+  "21": {
+   "n": 0,
+   "k": 0,
+   "before": [],
+   "why": {},
+   "fake": 0
+  },
+  "12": {
+   "iv": [],
+   "roll_min": [],
+   "low_longest": [],
+   "low_n": 0,
+   "stalls": [],
+   "fps_ev": []
+  },
+  "26": {
+   "decode_ms": [],
+   "orient_ms": [],
+   "detect_ms": [],
+   "track_ms": [],
+   "hand_ms": [],
+   "tool_ms": [],
+   "zone_ms": [],
+   "total_ms": [],
+   "recv_iv": [],
+   "done_iv": [],
+   "recv_n": 0,
+   "proc_n": 0
+  },
+  "14": {
+   "n": 0,
+   "noreq": 0,
+   "unsent": 0,
+   "timeout": 0,
+   "total": [],
+   "send": [],
+   "ack": []
+  },
+  "30": {
+   "cpu_avg": [],
+   "cpu_max": [],
+   "temp": []
+  },
+  "17a": {
+   "script": 1,
+   "n": 0,
+   "k": 0,
+   "det": 0,
+   "skip": 0
+  },
+  "17b": {
+   "times": []
+  },
+  "18": {
+   "runs": 0,
+   "expect": 0,
+   "got": 0
+  },
+  "V1": {
+   "delays": [],
+   "missing": 0
+  },
+  "V2": {
+   "trans": 0,
+   "one": 0,
+   "zero": 0,
+   "multi": 0,
+   "normal": 0
+  },
+  "V3": {
+   "delays": [],
+   "missing": 0
+  },
+  "V4": {
+   "lens": [],
+   "cut": 0
+  },
+  "V9": {
+   "ratios": []
+  }
+ },
+ "sessions": {
+  "20261010_174808_장소1_정상": {
+   "1": {
+    "n": 0,
+    "k": 0,
+    "late": 0,
+    "short": 0
+   },
+   "4": {
+    "leads": []
+   },
+   "16": {
+    "n": 0,
+    "k": 0,
+    "alarms": [],
+    "f_alarm": 0,
+    "f_reset": 0,
+    "f_viol": 0,
+    "open": 0
+   },
+   "3": {
+    "script": 1,
+    "n": 0,
+    "k": 0
+   },
+   "25": {
+    "n": 0,
+    "k": 0,
+    "none": 0
+   },
+   "5": {
+    "n": 0,
+    "noframe": 0,
+    "k5": 0,
+    "k7": 0,
+    "kwin": 0,
+    "leads": []
+   },
+   "23": {
+    "pass_n": 0,
+    "pass_k": 0,
+    "press_dwell": [],
+    "pass_dur": [],
+    "stay_n": 0,
+    "stay_warned": 0
+   },
+   "28": {
+    "gaps": [],
+    "long": 0,
+    "le_fill": 0
+   },
+   "21": {
+    "n": 0,
+    "k": 0,
+    "before": [],
+    "why": {},
+    "fake": 0
+   },
+   "12": {
+    "iv": [],
+    "roll_min": [],
+    "low_longest": [],
+    "low_n": 0,
+    "stalls": [],
+    "fps_ev": []
+   },
+   "26": {
+    "decode_ms": [],
+    "orient_ms": [],
+    "detect_ms": [],
+    "track_ms": [],
+    "hand_ms": [],
+    "tool_ms": [],
+    "zone_ms": [],
+    "total_ms": [],
+    "recv_iv": [],
+    "done_iv": [],
+    "recv_n": 0,
+    "proc_n": 0
+   },
+   "14": {
+    "n": 0,
+    "noreq": 0,
+    "unsent": 0,
+    "timeout": 0,
+    "total": [],
+    "send": [],
+    "ack": []
+   },
+   "30": {
+    "cpu_avg": [],
+    "cpu_max": [],
+    "temp": []
+   },
+   "17a": {
+    "script": 1,
+    "n": 0,
+    "k": 0,
+    "det": 0,
+    "skip": 0
+   },
+   "17b": {
+    "times": []
+   },
+   "18": {
+    "runs": 0,
+    "expect": 0,
+    "got": 0
+   },
+   "V1": {
+    "delays": [],
+    "missing": 0
+   },
+   "V2": {
+    "trans": 0,
+    "one": 0,
+    "zero": 0,
+    "multi": 0,
+    "normal": 0
+   },
+   "V3": {
+    "delays": [],
+    "missing": 0
+   },
+   "V4": {
+    "lens": [],
+    "cut": 0
+   },
+   "V9": {
+    "ratios": []
+   }
+  }
+ }
+}

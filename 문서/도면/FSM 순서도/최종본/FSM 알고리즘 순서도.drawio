@@ -1,0 +1,130 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.3.6 Chrome/140.0.7339.249 Electron/38.8.0 Safari/537.36" version="29.3.6">
+  <diagram name="페이지-1" id="LHkPXR6KJQXCT_ZOEpsS">
+    <mxGraphModel dx="3901" dy="1727" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="950" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontStyle=1;" value="FSM 알고리즘 — 핵심 정본 (v3)" vertex="1">
+          <mxGeometry height="30" width="420" x="-199" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="n_idle" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=12;" value="IDLE&#xa;(대기)" vertex="1">
+          <mxGeometry height="60" width="140" x="-64" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="n_ready" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="READY&#xa;(준비)" vertex="1">
+          <mxGeometry height="60" width="140" x="-64" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="n_process" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="PROCESS RUN&#xa;(작업 진행)" vertex="1">
+          <mxGeometry height="60" width="140" x="-64" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="n_monitor" parent="1" style="rhombus;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;verticalAlign=middle;" value="MONITOR&#xa;(감시)&#xa;손-ROI 판정" vertex="1">
+          <mxGeometry height="120" width="200" x="-94" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="n_filter" parent="1" style="rhombus;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;verticalAlign=middle;" value="필터링&lt;br&gt;임계시간 내&lt;br&gt;이탈" vertex="1">
+          <mxGeometry height="100" width="160" x="-74" y="890" as="geometry" />
+        </mxCell>
+        <mxCell id="PmX7bYWXj35cP3Fa-q_r-1" edge="1" parent="1" source="n_timer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="n_filter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="MUVk-EnEJnA2bR7ciqin-1" edge="1" parent="1" source="n_timer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fillColor=#f8cecc;strokeColor=#b85450;" target="n_block">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="81" y="830" />
+              <mxPoint x="150" y="830" />
+              <mxPoint x="150" y="1173" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="MUVk-EnEJnA2bR7ciqin-2" connectable="0" parent="MUVk-EnEJnA2bR7ciqin-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="오답 버튼 입력" vertex="1">
+          <mxGeometry relative="1" x="-0.06" y="-1" as="geometry">
+            <mxPoint y="-20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n_timer" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" value="타이머 작동&#xa;(체류시간 측정)" vertex="1">
+          <mxGeometry height="55" width="150" x="-69" y="804" as="geometry" />
+        </mxCell>
+        <mxCell id="MUVk-EnEJnA2bR7ciqin-6" edge="1" parent="1" source="n_warning" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fillColor=#f8cecc;strokeColor=#b85450;" target="MUVk-EnEJnA2bR7ciqin-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="NKGZsUFfNUhQ-AkZaa4e-1" edge="1" parent="1" source="n_warning" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;fillColor=#f8cecc;strokeColor=#b85450;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="6.142857142857338" y="1140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NKGZsUFfNUhQ-AkZaa4e-2" connectable="0" parent="NKGZsUFfNUhQ-AkZaa4e-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="오답 버튼 입력" vertex="1">
+          <mxGeometry relative="1" x="-0.3291" y="-3" as="geometry">
+            <mxPoint x="3" y="9" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n_warning" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fixedSize=1;" value="WARNING&#xa;(경고)" vertex="1">
+          <mxGeometry height="55" width="150" x="-69" y="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="n_block" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=12;fixedSize=1;" value="BLOCK&#xa;(차단)&#xa;[인터록]" vertex="1">
+          <mxGeometry height="65" width="150" x="-69" y="1140" as="geometry" />
+        </mxCell>
+        <mxCell id="n_release" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" value="해제 버튼 입력&#xa;(디스플레이)" vertex="1">
+          <mxGeometry height="60" width="160" x="-410" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="n_idle" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;" target="n_ready" value="전원 ON / 레시피 로드">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="n_ready" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;" target="n_process" value="레시피 로드 완료">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="n_process" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;" target="n_monitor" value="손 진입 / 감시 시작">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="n_monitor" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;strokeColor=#82b366;" target="n_complete" value="정답 / 작업 완료">
+          <mxGeometry relative="1" x="-0.6916" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="n_complete" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;strokeColor=#82b366;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="n_ready" value="다음 단계 버튼 (복귀)">
+          <mxGeometry relative="1" x="0.0219" y="3" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="130" y="447" />
+              <mxPoint x="130" y="450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="n_monitor" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;strokeColor=#d6b656;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="n_timer" value="오답 ROI 진입">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ef1" edge="1" parent="1" source="n_filter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;strokeColor=#82b366;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="n_process" value="예 (단순 통과 → 오인식 방지)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="940" />
+              <mxPoint x="220" y="560" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ef2" edge="1" parent="1" source="n_filter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;strokeColor=#b85450;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="n_warning" value="아니오 (체류 지속, 임계 시간 초과)">
+          <mxGeometry relative="1" x="0.0028" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="-222" y="880" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="n_block" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;strokeColor=#9673a6;" target="n_release" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="n_release" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;strokeColor=#9673a6;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="n_ready" value="경고/차단 해제 → READY 복귀">
+          <mxGeometry relative="1" x="-0.4643" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="-330" y="450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="MUVk-EnEJnA2bR7ciqin-7" edge="1" parent="1" source="MUVk-EnEJnA2bR7ciqin-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fillColor=#e1d5e7;strokeColor=#9673a6;" target="n_monitor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="MUVk-EnEJnA2bR7ciqin-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" value="해제 버튼 입력&#xa;(디스플레이)" vertex="1">
+          <mxGeometry height="60" width="160" x="-240" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="n_complete" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" value="작업 완료&#xa;(Step Complete)" vertex="1">
+          <mxGeometry height="60" width="160" x="221" y="420" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

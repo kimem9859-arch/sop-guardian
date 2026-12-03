@@ -1,0 +1,52 @@
+2026-03-27(금) 라즈베리파이 초기세팅 확인 및 OS 재설치
+
+1. 수동 세팅 (Ver 1.0) 확인 및 원인 분석
+
+- 노트북 연결을 위한 SSH 기능 활성화 및 비활성화 여부 확인.
+- USB 리더기를 활용하여 SD카드 내 SSH 파일 수동 추가 진행.
+- 초기 사용자 아이디 및 비밀번호 미설정으로 인한 접속 거부 방지 목적의 userconf 파일 추가 진행.
+- SD카드 라즈베리파이 연결 및 전원 인가 시 초록색 전원불 점등 확인.
+- 전원불이 일정한 패턴으로 깜빡이는 증상 발생하여 파일 인식 불가 상태로 판단.
+- SD카드 노트북 재연결 결과 SSH 파일 소멸, userconf 파일 유지 상태 확인.
+- userconf 파일 삭제 후 재생성, 라즈베리파이 재작동하여 노트북 PowerShell을 통해 ssh <이메일> 접속 시도했으나 호스트 검색 에러 발생.
+- arp -a | findstr b8-27-eb 명령어로 라즈베리파이 IP 주소 확인 시도했으나 무반응 확인.
+- 라즈베리파이의 자동 네트워크 비활성화로 인해 핫스팟 정보(SSID 및 비밀번호) 미인식 상태로 예상.
+- wpa_supplicant.conf 파일 생성 후 핫스팟 정보 입력하여 네트워크 연결 시도했으나 지속적인 오프라인 상태 확인.
+- 수동 파일 생성 방식의 한계로 인한 초기 세팅 불가 판단하여 Raspberry Pi Imager 활용 방식으로 전환.
+
+2. Raspberry Pi Imager 기반 자동 세팅 (Ver 2.0)
+
+- 기존 초기 세팅(1.0) 내역 전체 초기화 및 OS를 위한 새로운 공간 생성 진행(재설치).
+- Raspberry Pi Imager 세팅 진행 (기기: 라즈베리파이 5 / OS: 64-bit / 호스트명: raspberrypi / 사용자 및 암호: pi, 1234 / 무선 LAN: 핸드폰 핫스팟 / SSH 및 암호 인증 사용).
+- 세팅 쓰기 및 검증 완료 후 라즈베리파이 작동 및 OS 정상 인식 확인.
+- 모바일 핫스팟 네트워크에서 라즈베리파이 활성화 및 할당 IP 주소 확인.
+- 노트북 PowerShell 내 ssh pi(사용자 ID)@할당 IP 주소 명령어 입력하여 SSH 접속 완료.
+- 설정 비밀번호(1234) 입력하여 CLI 접속 완료.
+
+3. OS 업데이트 및 패키지 오류 복구
+
+- sudo apt update && sudo apt upgrade -y 명령어로 OS 업데이트 진행.
+- 크로미움 브라우저 설정 파일 업데이트 중 프로세스 중단 경고(Warning: Operation was interrupted before it could finish) 발생.
+- sudo dpkg --configure -a 및 sudo apt install -f, sudo apt update && sudo apt upgrade -y 명령어 순차 입력하여 패키지 정돈, 의존성 복구 및 업데이트 재확인 완료.
+- 미진행 업데이트 18개(Not Upgrading: 18) 확인 후 sudo apt full-upgrade -y 명령어로 잔여 업데이트 전체 완료.
+
+4. 원격 접속 환경(Raspberry Pi Connect) 구축
+
+- sudo apt install rpi-connect -y 및 rpi-connect setup 명령어로 연결 시도했으나 버전 차이로 실행 불가.
+- rpi-connect on 및 rpi-connect signin 명령어로 로그인 페이지 접속 링크 수신 완료.
+- 노트북 크롬 브라우저를 통해 링크 접속, 회원가입 및 로그인 완료.
+- rpi-connect vnc on 명령어로 화면 공유 시도했으나 기기 내 미인증 에러(You must be signed in...) 발생.
+- CLI 창에서 rpi-connect signin 명령어로 새로운 인증 링크 생성 및 접속하여 재로그인 진행 (명령어 창 내 Signed in 확인).
+- rpi-connect vnc on 명령어 재입력 후 Screen sharing allowed 상태 확인.
+- 웹페이지 장치 목록 새로고침 후 Online 확인 및 Screen sharing을 통해 라즈베리파이 바탕화면 원격 접속 완료.
+
+5. 브라우저 점검 및 한글 환경 설정
+
+- 바탕화면 메뉴(Internet 항목) 진입 후 기본 브라우저(chromium, firefox) 설치 상태 확인.
+- sudo apt update 및 sudo apt install fonts-nanum -y 명령어로 한글 폰트 설치 완료.
+- sudo apt install fcitx-hangul -y 명령어로 한글 입력기 설치 완료.
+- sudo im-config -n fcitx 명령어로 입력기 고정 시도했으나 무반응 확인.
+- im-config 명령어 단독 입력 후 GUI 팝업창 내 fcitx 항목 미선택 상태 확인.
+- 명령어 재입력 후 fcitx 수동 선택 및 OK 클릭으로 설정 완료.
+- sudo reboot 명령어로 시스템 재부팅 진행.
+- 재부팅 후 바탕화면 우측 상단(시계 옆) 키보드 아이콘 정상 생성 확인 완료.

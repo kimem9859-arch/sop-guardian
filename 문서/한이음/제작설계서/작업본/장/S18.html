@@ -1,0 +1,54 @@
+<!--
+제목: 화면 설계서 ① 대기 · 연결 상태
+구분: 본문
+산출물: 화면 설계서(△)
+질문: 작업을 시작하기 전 화면은 무엇을 확인시키나
+출처: [코드 D/overlay.py:144-151 · 210-300 단계 카드(대기 중 · 「공정 단계 · 4단계 중 1단계」 · 단계 4줄) · 1068-1105 상태 막대 · D/overlay_menu.py:175-230 작업 시작 · D/safety_console.py:780-795 시트가 열리면 작업 시작 숨김 · 1768-1792 「화면에서만 차단 중」 · 「EMO 신호 없음」 · D/precheck.py:51-119] [사실 Ⅱ-2 점검 · 켤 때 EMO] — 점검 5항목은 S17 주인이라 「점검 결과」로만 부름
+⏳ 실물 대기 화면 캡처(파이)를 받으면 화면 구성도를 캡처로 바꿀 수 있음 — 화면에는 쓰지 않음
+1차: 14
+-->
+<style>
+[data-id="S18"] .wire .pane { font-size: 16px; }
+[data-id="S18"] .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #7dffa8; margin-right: 6px; vertical-align: 0; }
+[data-id="S18"] .wire .rowl { color: #e8ecf1; line-height: 1.6; }
+[data-id="S18"] .cta { display: flex; align-items: center; gap: 14px; }
+[data-id="S18"] .tile { width: 56px; height: 56px; border-radius: 8px; background: #ffd75c; display: flex; align-items: center; justify-content: center; flex: none; }
+[data-id="S18"] .tri { width: 0; height: 0; border-top: 13px solid transparent; border-bottom: 13px solid transparent; border-left: 20px solid #14171c; margin-left: 4px; }
+[data-id="S18"] .hb { display: flex; flex-direction: column; gap: 4px; }
+[data-id="S18"] .hb i { display: block; width: 20px; height: 3px; border-radius: 2px; background: #e8ecf1; }
+[data-id="S18"] .bar span + span { border-left: 1px solid rgba(255,255,255,0.3); margin-left: 8px; padding-left: 8px; }
+[data-id="S18"] .lst { flex: 1; align-self: flex-start; display: flex; flex-direction: column; }
+[data-id="S18"] .lst .lh, [data-id="S18"] .lst .it { display: grid; grid-template-columns: 44% 1fr; align-items: center; font-size: 22px; line-height: 1.38; }
+[data-id="S18"] .lst .lh { background: var(--main); color: #fff; font-weight: 700; padding: 10px 12px; }
+[data-id="S18"] .lst .it { padding: 24px 10px; border-bottom: 1px solid var(--line); }
+[data-id="S18"] .lst .it:nth-child(odd) { background: #FAFBFD; }
+[data-id="S18"] .lst .nm { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--navy); font-size: 25px; }
+[data-id="S18"] .lst .it > span:last-child { font-size: 20px; }
+[data-id="S18"] .lst .pin { position: static; width: 30px; height: 30px; font-size: 18px; flex: none; }
+</style>
+<p class="ask">작업 전에 장치 연결 상태를 점 색으로 보여 주고, 「작업 시작」 버튼 하나로 감시에 들어간다</p>
+<div class="row">
+  <figure class="wire" style="width:900px;height:600px">
+    <div class="vid"></div>
+    <div class="pane" style="left:62px;top:18px;width:236px"><b class="g"><span class="dot"></span>대기 중</b><br><span class="s">공정 단계 · 4단계 중 1단계</span><div class="rowl">1단계 공정 정지<br>2단계 냉각<br>3단계 가스 퍼지<br>4단계 챔버 벤트</div></div>
+    <div class="pane cta" style="left:312px;top:255px;width:276px;padding:14px 16px;border-color:#ffd75c"><span class="tile"><span class="tri"></span></span><span><span class="y">START</span><br><b style="font-size:26px">작업 시작</b></span></div>
+    <div class="pane" style="left:794px;top:18px;width:44px;height:40px;padding:0;display:flex;align-items:center;justify-content:center"><span class="hb"><i></i><i></i><i></i></span></div>
+    <div class="pane bar" style="right:62px;bottom:16px;padding:5px 12px"><span>카메라 <span class="dot"></span></span><span>인터락 <span class="dot"></span></span><span>버튼 <span class="dot"></span></span></div>
+    <span class="pin" style="left:302px;top:14px">1</span>
+    <span class="pin" style="left:594px;top:243px">2</span>
+    <span class="pin" style="left:560px;top:547px">3</span>
+    <span class="pin" style="left:752px;top:21px">4</span>
+  </figure>
+  <div class="lst">
+    <div class="lh"><span>요소</span><span>내용</span></div>
+    <div class="it"><span class="nm"><span class="pin">1</span>단계 카드</span><span>「대기 중」과 함께 할 일 4단계를 미리 보인다</span></div>
+    <div class="it"><span class="nm"><span class="pin">2</span>작업 시작</span><span>누르면 대기에서 1단계 감시로 넘어간다</span></div>
+    <div class="it"><span class="nm"><span class="pin">3</span>상태 막대</span><span>카메라, 제어 보드, 버튼 연결을 점 색으로 보인다</span></div>
+    <div class="it"><span class="nm"><span class="pin">4</span>메뉴</span><span>점검 결과에서 항목마다 이상과 그 사유를 확인한다</span></div>
+  </div>
+</div>
+<ul class="notes">
+  <li>제어 보드가 연결되지 않아도 프로그램은 멈추지 않고, 차단 때 「화면에서만 차단 중」을 함께 띄운다.</li>
+  <li>켤 때 비상정지가 이미 눌려 있으면 바로 차단하고 「EMO 신호 없음」을 띄운다.</li>
+</ul>
+<p class="cite">화면 구성(시연 프로그램 화면 글자 기준)</p>

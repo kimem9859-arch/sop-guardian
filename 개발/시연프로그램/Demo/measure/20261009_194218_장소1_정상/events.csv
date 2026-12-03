@@ -1,0 +1,14 @@
+t_ms,kind,data
+264531596.874,interlock,"{""cmd"": ""RUN"", ""t_send_ms"": 264531596.874, ""t_ack_ms"": 264531601.548, ""ack"": true, ""tries"": 0}"
+264531715.439,camera,"{""what"": ""connected""}"
+264531716.668,stream_reset,{}
+264531740.553,res,"{""cpu_avg"": 0.0, ""cpu_max"": 0.0, ""temp"": 48.5}"
+264531857.894,camera,"{""what"": ""size"", ""w"": 1024, ""h"": 768}"
+264532681.324,fps,"{""fps"": 12.93, ""show_n"": 7, ""show_med_ms"": 19.381, ""show_max_ms"": 21.199}"
+264542542.538,res,"{""cpu_avg"": 42.2, ""cpu_max"": 44.8, ""temp"": 50.7}"
+264543540.517,fps,"{""fps"": 11.95, ""show_n"": 126, ""show_med_ms"": 22.23, ""show_max_ms"": 31.816}"
+264553501.938,res,"{""cpu_avg"": 44.3, ""cpu_max"": 45.1, ""temp"": 50.7}"
+264554509.463,fps,"{""fps"": 12.18, ""show_n"": 129, ""show_med_ms"": 22.325, ""show_max_ms"": 40.908}"
+264563520.612,res,"{""cpu_avg"": 43.1, ""cpu_max"": 44.2, ""temp"": 51.2}"
+264564526.79,fps,"{""fps"": 12.28, ""show_n"": 113, ""show_med_ms"": 22.117, ""show_max_ms"": 53.636}"
+264573663.329,measure_end,"{""dropped"": 0, ""failed"": false}"

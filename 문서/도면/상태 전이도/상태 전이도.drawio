@@ -1,0 +1,139 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.3.6 Chrome/140.0.7339.249 Electron/38.8.0 Safari/537.36" version="29.3.6">
+  <diagram name="페이지-1" id="T4i_kdRbKJetblzEZ6Co">
+    <mxGraphModel dx="1153" dy="-177" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="IS8fZw456krkgKLjbJXG-53" parent="1" style="rounded=1;arcSize=20;strokeWidth=2" value="대기 (IDLE)" vertex="1">
+          <mxGeometry height="40" width="93" x="380.5" y="2140" as="geometry" />
+        </mxCell>
+        <mxCell id="IS8fZw456krkgKLjbJXG-54" parent="1" style="rounded=1;arcSize=20;strokeWidth=2" value="준비 완료 (Recipe Loaded)" vertex="1">
+          <mxGeometry height="40" width="200" x="327" y="2254" as="geometry" />
+        </mxCell>
+        <mxCell id="Z3jDyEdspMLSkOSQnEQe-2" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="370.0000000000001" y="2408" as="sourcePoint" />
+            <mxPoint x="370.0000000000001" y="2482" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Z3jDyEdspMLSkOSQnEQe-3" connectable="0" parent="Z3jDyEdspMLSkOSQnEQe-2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="손 진입(오답 ROI)" vertex="1">
+          <mxGeometry relative="1" x="-0.1862" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IS8fZw456krkgKLjbJXG-55" parent="1" style="rounded=1;arcSize=20;strokeWidth=2" value="작업 진행 (Process Run)" vertex="1">
+          <mxGeometry height="40" width="180" x="337" y="2368" as="geometry" />
+        </mxCell>
+        <mxCell id="Z3jDyEdspMLSkOSQnEQe-15" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480.04000000000025" y="2480" as="sourcePoint" />
+            <mxPoint x="480.0049122807017" y="2408" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Z3jDyEdspMLSkOSQnEQe-16" connectable="0" parent="Z3jDyEdspMLSkOSQnEQe-15" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="손 떔(임계시간 전/필터링)" vertex="1">
+          <mxGeometry relative="1" x="-0.056" as="geometry">
+            <mxPoint y="-6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IS8fZw456krkgKLjbJXG-56" parent="1" style="rounded=1;arcSize=20;strokeWidth=2" value="잠재적 오류 감시 (Monitoring)" vertex="1">
+          <mxGeometry height="64" width="216" x="319" y="2482" as="geometry" />
+        </mxCell>
+        <mxCell id="IS8fZw456krkgKLjbJXG-57" parent="1" style="rounded=1;arcSize=20;strokeWidth=2" value="경고 알림 (Warning)" vertex="1">
+          <mxGeometry height="40" width="154" x="189.5" y="2630" as="geometry" />
+        </mxCell>
+        <mxCell id="IS8fZw456krkgKLjbJXG-58" parent="1" style="rounded=1;arcSize=20;strokeWidth=2" value="경계/회피 (Caution)" vertex="1">
+          <mxGeometry height="40" width="155" x="349.5" y="2800" as="geometry" />
+        </mxCell>
+        <mxCell id="IS8fZw456krkgKLjbJXG-59" parent="1" style="rounded=1;arcSize=20;strokeWidth=2" value="차단 (Error Log)" vertex="1">
+          <mxGeometry height="40" width="127" x="527" y="2630" as="geometry" />
+        </mxCell>
+        <mxCell id="IS8fZw456krkgKLjbJXG-60" parent="1" style="rounded=1;arcSize=20;strokeWidth=2" value="단계 완료 (Step Complete)&#xa;[Action: 정상 로그 저장]" vertex="1">
+          <mxGeometry height="88" width="216" x="319" y="2960" as="geometry" />
+        </mxCell>
+        <mxCell id="IS8fZw456krkgKLjbJXG-61" edge="1" parent="1" source="IS8fZw456krkgKLjbJXG-53" style="curved=0;startArrow=none;;exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;exitDx=0;exitDy=0;" target="IS8fZw456krkgKLjbJXG-54" value="레시피 로드">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="427" y="2217" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IS8fZw456krkgKLjbJXG-62" edge="1" parent="1" source="IS8fZw456krkgKLjbJXG-54" style="curved=1;startArrow=none;;exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="IS8fZw456krkgKLjbJXG-55" value="작업 시작">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IS8fZw456krkgKLjbJXG-64" edge="1" parent="1" source="IS8fZw456krkgKLjbJXG-55" style="curved=0;startArrow=none;;exitX=-0.009;exitY=0.554;entryX=0;entryY=0.5;rounded=1;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitPerimeter=0;" target="IS8fZw456krkgKLjbJXG-60" value="정상 작업 수행 (정답 ROI)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="120" y="2390" />
+              <mxPoint x="120" y="3004" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IS8fZw456krkgKLjbJXG-65" edge="1" parent="1" source="IS8fZw456krkgKLjbJXG-60" style="curved=0;startArrow=none;;exitX=1;exitY=0.455;entryX=1;entryY=0.5;rounded=0;entryDx=0;entryDy=0;exitDx=0;exitDy=0;exitPerimeter=0;" target="IS8fZw456krkgKLjbJXG-55" value="다음 단계로 자동 전환">
+          <mxGeometry relative="1" x="-0.0237" as="geometry">
+            <mxPoint y="-1" as="offset" />
+            <Array as="points">
+              <mxPoint x="760" y="3004" />
+              <mxPoint x="760" y="2388" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IS8fZw456krkgKLjbJXG-66" edge="1" parent="1" source="IS8fZw456krkgKLjbJXG-56" style="curved=0;startArrow=none;;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" value="타이머 초과">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="280" y="2514" />
+              <mxPoint x="280" y="2583" />
+            </Array>
+            <mxPoint x="539" y="2514" as="sourcePoint" />
+            <mxPoint x="280" y="2629" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IS8fZw456krkgKLjbJXG-67" edge="1" parent="1" source="IS8fZw456krkgKLjbJXG-57" style="curved=0;startArrow=none;;exitX=0.61;exitY=0.925;rounded=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="IS8fZw456krkgKLjbJXG-58" value="손 뗌 (회피)">
+          <mxGeometry relative="1" x="-0.5081" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="283" y="2810" />
+            </Array>
+            <mxPoint x="563" y="2800" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IS8fZw456krkgKLjbJXG-68" edge="1" parent="1" source="IS8fZw456krkgKLjbJXG-58" style="curved=0;startArrow=none;;entryX=0.5;entryY=0;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" target="IS8fZw456krkgKLjbJXG-60" value="정답 입력">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="427" y="2920" />
+            </Array>
+            <mxPoint x="560" y="2850" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IS8fZw456krkgKLjbJXG-69" edge="1" parent="1" source="IS8fZw456krkgKLjbJXG-56" style="curved=0;startArrow=none;;exitX=1;exitY=0.5;rounded=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="IS8fZw456krkgKLjbJXG-59" value="버튼 누름">
+          <mxGeometry relative="1" x="0.2553" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="591" y="2514" />
+            </Array>
+            <mxPoint x="280" y="2610" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IS8fZw456krkgKLjbJXG-70" edge="1" parent="1" source="IS8fZw456krkgKLjbJXG-57" style="curved=0;startArrow=none;;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="IS8fZw456krkgKLjbJXG-59" value="버튼 누름">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+            <mxPoint x="390" y="2680" as="sourcePoint" />
+            <mxPoint x="500" y="2650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IS8fZw456krkgKLjbJXG-71" edge="1" parent="1" source="IS8fZw456krkgKLjbJXG-59" style="curved=0;startArrow=none;;entryX=1;entryY=0.5;rounded=0;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="IS8fZw456krkgKLjbJXG-53" value="관리자 리셋">
+          <mxGeometry relative="1" x="-0.6571" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="680" y="2650" />
+              <mxPoint x="692" y="2650" />
+              <mxPoint x="692" y="2160" />
+            </Array>
+            <mxPoint x="280" y="2754" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,28 @@
+{
+  "process_name": "PECVD 정비(PM) 시퀀스",
+  "description": "단일 PECVD 콘솔 정비(PM · 웻클린 make-safe) 4단계. 정답 순서의 단일 출처 — 순서를 코드가 아니라 이 파일로 관리한다.",
+  "dwell_threshold_sec": 0.3,
+  "emo_button": "EMO",
+  "steps": [
+    {
+      "order": 1, "button": "B1", "name": "공정 정지",
+      "sub": {"type": "wait", "sec": 5, "label": "플라즈마 정지"}
+    },
+    {
+      "order": 2, "button": "B2", "name": "냉각",
+      "sub": {
+        "type": "wait_tool", "sec": 5, "label": "전극 온도 하강",
+        "tool": "wrench",
+        "tools": ["driver", "wrench", "pliers"],
+        "tool_names": {"driver": "드라이버", "wrench": "렌치", "pliers": "플라이어"}
+      }
+    },
+    {
+      "order": 3, "button": "B3", "name": "가스 퍼지",
+      "sub": {"type": "wait", "sec": 5, "label": "N2 퍼지"}
+    },
+    {
+      "order": 4, "button": "B4", "name": "챔버 벤트"
+    }
+  ]
+}

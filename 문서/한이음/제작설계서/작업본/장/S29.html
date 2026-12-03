@@ -1,0 +1,22 @@
+<!--
+제목: 알고리즘 명세서 ⑤ 순서 판정 FSM
+구분: 본문
+산출물: 알고리즘 명세서(○)
+질문: 지금이 어떤 상태이고, 무엇이 일어나면 다른 상태로 옮겨 가나
+출처: [개발보고서 그림 6] [사실 ⑥ 순서 판정 FSM — D/fsm.py:22-28, 175-185, 253-259, 266-353, 402-416] [개발보고서 Ⅱ-3 순서 판정 FSM — 단계 누락과 순서 뒤바뀜]
+1차: 25
+-->
+<style>
+[data-id="S29"] .r3 { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 3px solid var(--main); }
+[data-id="S29"] .r3 > div { padding: 12px 18px 4px; font-size: 20px; line-height: 1.45; }
+[data-id="S29"] .r3 > div + div { border-left: 1px solid var(--line); }
+[data-id="S29"] .r3 b { display: block; font-size: 24px; color: var(--navy); margin-bottom: 4px; }
+</style>
+<p class="ask">6개 상태와 옮겨 가는 조건을 고정해, 같은 상황이면 언제나 같은 판정이 나온다</p>
+<div class="terms"><span><b>FSM(유한 상태 머신)</b>지금 어느 상태인지 기억하고, 들어온 신호에 따라 정해진 다음 상태로 옮겨 가는 판정 방식</span></div>
+<div class="photo grow"><img src="../그림/재사용/그림6_상태전이도.jpg" alt="상태 전이도"></div>
+<div class="r3">
+  <div><b>단계 누락과 순서 뒤바뀜을 한 규칙으로</b>지금 단계의 버튼만 정답으로 보아, 앞 버튼과 뒤 버튼을 함께 거른다.</div>
+  <div><b>위반은 제자리</b>틀린 버튼으로는 다음 단계로 넘어가지 않고, 차단을 풀어도 지금 단계는 그대로다.</div>
+  <div><b>경고 중 정답은 통과</b>경고가 떠 있어도 정답 버튼을 누르면 경고를 풀고 그 단계를 마친다.</div>
+</div>

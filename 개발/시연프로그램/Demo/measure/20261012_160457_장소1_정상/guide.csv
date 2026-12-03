@@ -1,0 +1,11 @@
+t_ms,kind,data
+510720205.575,cue,"{""run"": 1, ""script"": 1, ""tok"": 0, ""key"": ""cue_B1""}"
+510733070.139,cue,"{""run"": 1, ""script"": 1, ""tok"": 1, ""key"": ""cue_B2""}"
+510735806.937,cue,"{""run"": 1, ""script"": 1, ""tok"": 2, ""key"": ""cue_tool_wrench""}"
+510745849.718,cue,"{""run"": 1, ""script"": 1, ""tok"": 3, ""key"": ""cue_B3""}"
+510759241.619,cue,"{""run"": 1, ""script"": 1, ""tok"": 4, ""key"": ""cue_B4""}"
+510765427.314,cue,"{""run"": 2, ""script"": 2, ""tok"": 0, ""key"": ""cue_B1""}"
+510778105.378,cue,"{""run"": 2, ""script"": 2, ""tok"": 1, ""key"": ""cue_B2""}"
+510780746.065,cue,"{""run"": 2, ""script"": 2, ""tok"": 2, ""key"": ""cue_tool_wrench""}"
+510790891.44,cue,"{""run"": 2, ""script"": 2, ""tok"": 3, ""key"": ""cue_B3""}"
+510803694.974,cue,"{""run"": 2, ""script"": 2, ""tok"": 4, ""key"": ""cue_B4""}"

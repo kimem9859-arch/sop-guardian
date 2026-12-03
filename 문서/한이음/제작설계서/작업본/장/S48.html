@@ -1,0 +1,92 @@
+<!--
+제목: 핵심 소스코드 ⑥ 제어 보드 펌웨어
+구분: 본문
+산출물: 핵심 소스코드(○)
+질문: 제어 보드는 한 줄 명령을 받아 무엇을 하나
+출처: [코드 A/console_interlock/console_interlock.ino:121-151] [초안재료 프로그램-소스 §2 ⑥ 안 B] ⏳ setRelays 다섯째 값(CH5)은 실물 우회 — 주석에서 뺌 · 표기 사용자 확인
+1차: 43
+-->
+<style>
+[data-id="S48"] .cx { display: flex; align-items: stretch; border: 1px solid var(--line); border-left: 5px solid var(--main); border-radius: 6px; background: #F6F7FA; overflow: hidden; }
+[data-id="S48"] .cx pre { font-family: var(--mono); font-size: 16px; line-height: 25px; margin: 0; }
+[data-id="S48"] .cx pre.ln { flex: none; width: 56px; padding: 12px 10px 12px 0; text-align: right; color: var(--muted); background: #E9ECF2; white-space: pre; }
+[data-id="S48"] .cx pre.code { flex: 1; min-width: 0; border: 0; border-radius: 0; background: transparent; padding: 12px 14px 12px 46px; }
+[data-id="S48"] .cx .c { color: var(--muted); }
+[data-id="S48"] .cx .k { color: var(--main); }
+[data-id="S48"] .cx .hl { position: relative; }
+[data-id="S48"] .cn { width: 28px; height: 28px; font-size: 18px; flex: none; }
+[data-id="S48"] .cx .cn { position: absolute; left: -38px; top: -2px; }
+[data-id="S48"] .xi { display: flex; gap: 10px; align-items: flex-start; }
+[data-id="S48"] .xi .cn { margin-top: 2px; }
+[data-id="S48"] .xi b { display: block; font-size: 24px; color: var(--navy); line-height: 1.35; }
+[data-id="S48"] .xi b code { font-family: var(--mono); font-size: 21px; font-weight: 400; color: var(--main); }
+[data-id="S48"] .xi p { font-size: 20px; line-height: 1.45; color: var(--ink); }
+[data-id="S48"] .two { display: flex; gap: 22px; }
+[data-id="S48"] .two > .cx { flex: none; width: 972px; }
+[data-id="S48"] .xp { flex: 1; display: flex; flex-direction: column; gap: 22px; padding-top: 6px; }
+[data-id="S48"] .xp .why { margin-top: auto; font-size: 20px; line-height: 1.45; }
+</style>
+<p class="ask">한 줄 명령대로 램프와 부저 릴레이를 한 번에 맞추고, 받을 때마다 ACK를 돌려준다</p>
+<div class="row" style="gap:12px;align-items:center"><span class="tag">console_interlock.ino, 121~151줄(일부 줄 생략 · 주석 다듬음)</span></div>
+<div class="two grow">
+<div class="cx note"><pre class="ln" aria-hidden="true">121
+122
+123
+124
+125
+128
+129
+130
+133
+134
+135
+136
+137
+138
+139
+140
+141
+142
+143
+144
+145
+146
+147
+148
+149
+150
+151</pre><pre class="code note"><span class="c">// 한 줄 명령 처리 → 릴레이 제어 → ACK</span>
+<span class="k">void</span> handleCommand(<span class="k">const</span> String &amp;cmd) {
+  <span class="k">if</span> (cmd == "RUN") {
+<span class="hl">    setRelays(<span class="k">false</span>, <span class="k">false</span>, <span class="k">true</span>, <span class="k">false</span>, <span class="k">false</span>);  <span class="c">// 녹 ON · 버튼 동작</span><span class="cn">1</span></span>
+  } <span class="k">else</span> <span class="k">if</span> (cmd == "WARN") {
+<span class="hl">    setRelays(<span class="k">false</span>, <span class="k">true</span>, <span class="k">false</span>, <span class="k">false</span>, <span class="k">false</span>);  <span class="c">// 황 ON · 버튼 동작(경고에서는 끊지 않는다)</span><span class="cn">2</span></span>
+  } <span class="k">else</span> <span class="k">if</span> (cmd == "BLOCK") {
+<span class="hl">    setRelays(<span class="k">true</span>, <span class="k">false</span>, <span class="k">false</span>, <span class="k">true</span>, <span class="k">true</span>);    <span class="c">// 적 + 부저 ON, 녹 OFF</span><span class="cn">3</span></span>
+  }
+<span class="hl">  Serial.print("ACK\n");<span class="cn">4</span></span>
+}
+
+<span class="k">void</span> loop() {
+  <span class="k">while</span> (Serial.available() &gt; 0) {
+    <span class="k">char</span> c = (<span class="k">char</span>)Serial.read();
+    <span class="k">if</span> (c == '\n' || c == '\r') {
+      <span class="k">if</span> (buf.length() &gt; 0) {
+        handleCommand(buf);
+        buf = "";
+      }
+    } <span class="k">else</span> <span class="k">if</span> (buf.length() &lt; 15) {
+      buf += c;
+    } <span class="k">else</span> {
+      buf = "";  <span class="c">// 오버플로 방지 — 비정상 입력 폐기</span>
+    }
+  }
+}</pre></div>
+<div class="xp" style="gap:34px">
+<div class="xi"><span class="cn">1</span><div><b>RUN</b><p>녹색등만 켠다.</p></div></div>
+<div class="xi"><span class="cn">2</span><div><b>WARN</b><p>황색등만 켠다.</p></div></div>
+<div class="xi"><span class="cn">3</span><div><b>BLOCK</b><p>적색등과 부저를 켜고 녹색등을 끈다.</p></div></div>
+<div class="xi"><span class="cn">4</span><div><b>ACK</b><p>명령을 처리할 때마다 ACK 한 줄을 돌려준다.</p></div></div>
+<div class="box soft why">명령은 줄바꿈으로 끝나는 한 줄이고, 15글자를 넘는 입력은 버린다.</div>
+</div>
+</div>

@@ -1,0 +1,62 @@
+<!--
+제목: 성능 검증
+구분: 본문
+산출물: 참고 — 성능 검증
+질문: 목표한 품질을 시연 콘솔에서 얼마나 지켰나
+출처: [사실 성능 수치 A · B] [통합 §12 [CURRENT] · §4.1] ⏳ 개발보고서 본문은 성능 수치를 뺐음(사용자 10/18) — 이 장을 둘지 사용자 확인 · 응답 목표 50ms = 사용자 2026-10-20 댓글(S09 NFR-02 와 같게 · 최댓값 16.8ms)
+1차: 52
+-->
+<style>
+[data-id="S59"] .kt { flex: 1; min-height: 290px; border: 2px solid var(--main); border-radius: 12px; padding: 22px 24px 18px; display: flex; flex-direction: column; gap: 6px; }
+[data-id="S59"] .kt .lb { font-size: 21px; color: var(--muted); }
+[data-id="S59"] .kt .big { font-size: 56px; }
+[data-id="S59"] .kt .big span { font-size: 24px; font-weight: 700; margin-left: 4px; }
+[data-id="S59"] .kt .sub { font-size: 19px; color: var(--muted); }
+[data-id="S59"] .trk { position: relative; height: 66px; margin-top: 10px; }
+[data-id="S59"] .trk .bg { position: absolute; left: 0; right: 0; top: 18px; height: 16px; border-radius: 8px; background: #E4E8F0; }
+[data-id="S59"] .trk .fl { position: absolute; left: 0; top: 18px; height: 16px; border-radius: 8px; background: var(--main); }
+[data-id="S59"] .trk .tk { position: absolute; top: 8px; width: 0; height: 36px; border-left: 3px solid var(--red); }
+[data-id="S59"] .trk .tl { position: absolute; top: 44px; font-size: 18px; color: var(--red-ink); font-weight: 700; white-space: nowrap; }
+[data-id="S59"] .trk .s { position: absolute; top: 44px; font-size: 18px; color: var(--muted); }
+[data-id="S59"] .kb { flex: 1; min-height: 170px; border: 1px solid var(--line); background: var(--soft); border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; }
+[data-id="S59"] .kb .lb { font-size: 20px; color: var(--muted); }
+[data-id="S59"] .kb .v { font-size: 34px; font-weight: 800; color: var(--navy); line-height: 1.15; }
+[data-id="S59"] .kb .v span { font-size: 20px; font-weight: 700; margin-left: 3px; }
+[data-id="S59"] .kb .sub { font-size: 19px; line-height: 1.4; }
+[data-id="S59"] .cite { font-size: 17px; }
+</style>
+<p class="ask">시연 콘솔에서 정상 작업과 위반 작업을 직접 해 보며, 목표를 채우는지 재어 확인했다</p>
+<div class="sec">목표와 잰 값</div>
+<div class="row" style="gap:16px">
+  <div class="kt">
+    <p class="lb">실시간 처리(중앙값)</p>
+    <p class="big">17.0<span>fps</span></p>
+    <div class="trk"><div class="bg"></div><div class="fl" style="width:85%"></div><div class="tk" style="left:75%"></div><span class="tl" style="left:calc(75% - 80px)">목표 15fps 이상</span><span class="s" style="left:0">0</span><span class="s" style="left:calc(100% - 20px)">20</span></div>
+    <p class="sub">초당 처리한 영상 장수</p>
+  </div>
+  <div class="kt">
+    <p class="lb">판정부터 제어 보드 응답까지</p>
+    <p class="big">16.8<span>ms</span></p>
+    <div class="trk"><div class="bg"></div><div class="fl" style="width:16.8%"></div><div class="tk" style="left:50%"></div><span class="tl" style="left:calc(50% - 64px)">목표 50ms 이내</span><span class="s" style="left:0">0</span></div>
+    <p class="sub">143번 가운데 최댓값</p>
+  </div>
+  <div class="kt">
+    <p class="lb">누르기 전 경고(위반)</p>
+    <p class="big">88.5<span>%</span></p>
+    <div class="trk"><div class="bg"></div><div class="fl" style="width:88.5%"></div><div class="tk" style="left:80%"></div><span class="tl" style="left:calc(80% - 62px)">목표 80% 이상</span><span class="s" style="left:0">0</span></div>
+    <p class="sub">위반 61번 가운데 54번</p>
+  </div>
+</div>
+<div class="sec">함께 확인한 것</div>
+<div class="row" style="gap:16px">
+  <div class="kb"><p class="lb">정상 작업 완주</p><p class="v">100<span>%</span></p><p class="sub">정상 작업 10판, 헛경고 0번</p></div>
+  <div class="kb"><p class="lb">틀린 공구 통과</p><p class="v">0<span>번</span></p><p class="sub">20번 시도</p></div>
+  <div class="kb"><p class="lb">학습에 쓰지 않은 사진의 버튼 인식</p><p class="v">0.978</p><p class="sub">버튼을 놓치지 않은 비율(재현율) 0.978<br>잘못 찾지 않은 비율(정밀도) 0.985</p></div>
+</div>
+<ul class="notes">
+  <li>누르기 전에 손을 본 비율은 99.4%(176번 중 175번)로, 누름 판정에 필요한 손 위치를 거의 놓치지 않았다.</li>
+</ul>
+<div class="row" style="gap:150px;margin-top:auto">
+  <div class="col" style="gap:0"><p class="cite">측정 조건(판정·처리·공구): 장소1 시연 콘솔, 작업자 1인</p><p class="cite">세 세션, 정상 10판과 위반 27판</p><p class="cite">스마트 글라스 무선, 1024×768, 시연 모델</p><p class="cite">음성 알림을 끈 상태, 대기 단계 10초(측정 당시 설정)</p></div>
+  <div class="col" style="gap:0"><p class="cite">측정 조건(버튼 인식): 장소2 사진 194장</p><p class="cite">사진마다 2명 검토, 신뢰도 0.65</p></div>
+</div>

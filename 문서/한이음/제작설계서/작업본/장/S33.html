@@ -1,0 +1,74 @@
+<!--
+제목: 알고리즘 상세 설명서 ① 2단 구역 판정
+구분: 본문
+산출물: 알고리즘 상세 설명서(○)
+질문: 구역을 왜 「테두리 링」과 「상자 안」 두 단으로 나눴나
+출처: [사실 ⑤ — 구역 = 버튼 상자 자체(버튼을 따라다님) · 경고는 상자 안에서만 · 링에서는 체류 시간만 쌓임 D/roi_zones.py:12-49 · D/fsm.py:198-200, 297] [코드 roi_zones.py 9/8 판과 같음] [발표 14 · 36] (링 폭 값은 S28)
+1차: 29
+-->
+<style>
+[data-id="S33"] .m3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+[data-id="S33"] .mc { border: 2px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; background: #fff; }
+[data-id="S33"] .mc.pick { border: 3px solid var(--main); }
+[data-id="S33"] .mh { padding: 12px 16px; font-size: 22px; font-weight: 800; color: var(--navy); background: var(--soft); display: flex; justify-content: space-between; align-items: center; }
+[data-id="S33"] .mc.pick .mh { background: #EAF0FB; }
+[data-id="S33"] .mh .tag { font-size: 18px; }
+[data-id="S33"] .dgw { position: relative; height: 420px; border-bottom: 1px solid var(--line); background: #FAFBFD; }
+[data-id="S33"] .rg { position: absolute; left: 56px; top: 60px; width: 330px; height: 300px; border: 3px dashed var(--orange); border-radius: 18px; background: #FFF7EE; }
+[data-id="S33"] .bx { position: absolute; left: 126px; top: 140px; width: 190px; height: 140px; border: 4px solid var(--red); border-radius: 8px; background: #FDEDEC; }
+[data-id="S33"] .lb { position: absolute; font-size: 18px; font-weight: 700; }
+[data-id="S33"] .fp { position: absolute; left: 4px; top: 199px; width: 22px; height: 22px; border-radius: 50%; background: #C2185B; border: 3px solid #fff; box-shadow: 0 0 0 2px #C2185B; }
+[data-id="S33"] .path { position: absolute; left: 30px; top: 211px; width: 192px; height: 0; border-top: 3px solid var(--navy); z-index: 2; }
+[data-id="S33"] .pa { position: absolute; left: 222px; top: 204px; width: 0; height: 0; border: 9px solid transparent; border-left: 14px solid var(--navy); border-right: 0; z-index: 2; }
+[data-id="S33"] .warn { position: absolute; top: 203px; height: 20px; border-radius: 10px; background: rgba(215,38,30,0.30); z-index: 1; }
+[data-id="S33"] .st { position: absolute; top: 204px; width: 18px; height: 18px; border-radius: 50%; background: var(--navy); box-shadow: 0 0 0 3px #fff; z-index: 3; }
+[data-id="S33"] .fp { z-index: 3; }
+[data-id="S33"] .jd { padding: 12px 16px; flex: 1; }
+[data-id="S33"] .jd h4 { font-size: 26px; font-weight: 800; margin-bottom: 4px; }
+[data-id="S33"] .jd p { font-size: 21px; line-height: 1.45; }
+[data-id="S33"] .lg { display: flex; gap: 30px; align-items: center; font-size: 19px; color: var(--muted); }
+[data-id="S33"] .lg span { display: inline-flex; align-items: center; gap: 8px; }
+</style>
+<p class="ask">구역이 한 단이면 경고가 늦거나 스치는 손에도 울려서, 두 단으로 나눠 둘 다 피했다</p>
+<div class="m3 grow">
+  <div class="mc">
+    <div class="mh">방식 1: 상자 안에서만 잰다</div>
+    <div class="dgw">
+      <div class="bx"></div><span class="lb" style="left:136px;top:246px;color:var(--red-ink)">상자</span>
+      <span class="fp"></span><div class="path"></div><div class="pa"></div>
+      <div class="warn" style="left:120px;width:122px"></div>
+      <span class="st" style="left:119px"></span>
+    </div>
+    <div class="jd"><h4 class="red">늦다</h4><p>손이 상자에 닿은 뒤에야 시간을 재기 시작해 경고가 누르기 직전에야 뜬다.</p></div>
+  </div>
+  <div class="mc">
+    <div class="mh">방식 2: 테두리 링부터 경고한다</div>
+    <div class="dgw">
+      <div class="rg" style="background:#FDEDEC;border-color:var(--red)"></div><span class="lb" style="left:68px;top:70px;color:var(--red-ink)">링</span>
+      <div class="bx" style="background:transparent;border-color:var(--gray)"></div><span class="lb" style="left:136px;top:246px;color:var(--muted)">상자</span>
+      <span class="fp"></span><div class="path"></div><div class="pa"></div>
+      <div class="warn" style="left:50px;width:192px"></div>
+      <span class="st" style="left:49px"></span>
+    </div>
+    <div class="jd"><h4 class="red">헛경고</h4><p>옆 버튼으로 가며 테두리만 스치는 손에도 경고가 울린다.</p></div>
+  </div>
+  <div class="mc pick">
+    <div class="mh">방식 3: 두 단 <span class="tag">채택</span></div>
+    <div class="dgw">
+      <div class="rg"></div><span class="lb" style="left:68px;top:70px;color:var(--orange-ink)">링: 시간만 쌓는다</span>
+      <div class="bx"></div><span class="lb" style="left:136px;top:246px;color:var(--red-ink)">상자: 경고</span>
+      <span class="fp"></span><div class="path"></div><div class="pa"></div>
+      <div class="warn" style="left:120px;width:122px"></div>
+      <span class="st" style="left:49px"></span>
+    </div>
+    <div class="jd"><h4 class="green">빠르고 덜 울린다</h4><p>링에서 미리 시간을 재 두고, 경고는 상자 안에서만 낸다.</p></div>
+  </div>
+</div>
+<div class="lg">
+  <span><i style="display:inline-block;width:18px;height:18px;border-radius:50%;background:#C2185B"></i><i style="display:inline-block;width:34px;height:0;border-top:3px solid var(--navy);margin-left:-8px"></i>손끝이 들어오는 길</span>
+  <span><i style="display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--navy)"></i>시간 재기 시작</span>
+  <span><i style="display:inline-block;width:44px;height:20px;border-radius:10px;background:rgba(215,38,30,0.30)"></i>경고가 날 수 있는 구간</span>
+</div>
+<ul class="notes">
+  <li>구역은 화면에 고정한 좌표가 아니라 버튼 검출 상자를 기준으로 그려서, 고개를 돌려도 구역이 버튼을 따라간다.</li>
+</ul>

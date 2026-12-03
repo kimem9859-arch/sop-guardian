@@ -1,0 +1,79 @@
+{
+ "rows": [
+  {
+   "hz": 800,
+   "found": false,
+   "verdict": "못 찾음"
+  },
+  {
+   "hz": 1000,
+   "found": false,
+   "verdict": "못 찾음"
+  },
+  {
+   "hz": 1175,
+   "found": false,
+   "verdict": "못 찾음"
+  },
+  {
+   "hz": 1319,
+   "found": false,
+   "verdict": "못 찾음"
+  },
+  {
+   "hz": 1397,
+   "found": false,
+   "verdict": "못 찾음"
+  },
+  {
+   "hz": 1480,
+   "found": false,
+   "verdict": "못 찾음"
+  },
+  {
+   "hz": 1568,
+   "found": false,
+   "verdict": "못 찾음"
+  },
+  {
+   "hz": 1760,
+   "found": false,
+   "verdict": "못 찾음"
+  },
+  {
+   "hz": 1976,
+   "found": false,
+   "verdict": "못 찾음"
+  },
+  {
+   "hz": 2093,
+   "found": false,
+   "verdict": "못 찾음"
+  },
+  {
+   "hz": 2349,
+   "found": false,
+   "verdict": "못 찾음"
+  },
+  {
+   "hz": 2637,
+   "found": false,
+   "verdict": "못 찾음"
+  },
+  {
+   "hz": 2960,
+   "found": false,
+   "verdict": "못 찾음"
+  },
+  {
+   "hz": 3136,
+   "found": false,
+   "verdict": "못 찾음"
+  }
+ ],
+ "chime": [
+  1568.0,
+  2093.0
+ ],
+ "clean": []
+}

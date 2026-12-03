@@ -1,0 +1,2937 @@
+[
+ {
+  "label": "안/전원미상",
+  "at": "2026-08-26 11:39:51",
+  "frames": 1177,
+  "fps": 19.538018026425494,
+  "gap_med_ms": 41.089773178100586,
+  "gap_p90_ms": 76.3242244720459,
+  "gap_max_ms": 1450.3650665283203,
+  "stalls_500ms": 2,
+  "size_med_kb": 15.6328125,
+  "kbps": 305.7092275842507,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 15.179,
+   "max": 140.743,
+   "mdev": 22.124
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 10.139,
+   "max": 25.662,
+   "mdev": 3.974
+  }
+ },
+ {
+  "label": "안/충전중",
+  "at": "2026-08-26 13:48:13",
+  "frames": 47,
+  "fps": 0.7996950433422538,
+  "gap_med_ms": 871.4596033096313,
+  "gap_p90_ms": 2918.2159900665283,
+  "gap_max_ms": 6352.596044540405,
+  "stalls_500ms": 32,
+  "drops": 0,
+  "size_med_kb": 15.3896484375,
+  "kbps": 12.566148906588388,
+  "stream_ping": {
+   "loss": 1.66667,
+   "avg": 622.194,
+   "max": 1912.027,
+   "mdev": 459.151
+  },
+  "idle_ping": {
+   "loss": 13.3333,
+   "avg": 334.627,
+   "max": 1579.611,
+   "mdev": 373.636
+  }
+ },
+ {
+  "label": "밖/재부팅후",
+  "at": "2026-08-26 14:04:46",
+  "frames": 24,
+  "fps": 0.3568556236506152,
+  "gap_med_ms": 2832.5366973876953,
+  "gap_p90_ms": 5089.267730712891,
+  "gap_max_ms": 7441.626787185669,
+  "stalls_500ms": 23,
+  "drops": 0,
+  "size_med_kb": 13.94384765625,
+  "kbps": 5.1947099794018134,
+  "stream_ping": {
+   "loss": 5.83333,
+   "avg": 720.24,
+   "max": 2393.745,
+   "mdev": 558.953
+  },
+  "idle_ping": {
+   "loss": 3.33333,
+   "avg": 156.961,
+   "max": 575.084,
+   "mdev": 134.132
+  }
+ },
+ {
+  "label": "밖/충전진행후",
+  "at": "2026-08-26 14:21:01",
+  "frames": 1396,
+  "fps": 23.323966388509845,
+  "gap_med_ms": 36.626338958740234,
+  "gap_p90_ms": 53.72476577758789,
+  "gap_max_ms": 2629.080295562744,
+  "stalls_500ms": 2,
+  "drops": 0,
+  "size_med_kb": 12.15625,
+  "kbps": 284.4891033038701,
+  "stream_ping": {
+   "loss": 1.66667,
+   "avg": 12.049,
+   "max": 100.449,
+   "mdev": 14.313
+  },
+  "idle_ping": {
+   "loss": 3.33333,
+   "avg": 10.077,
+   "max": 16.911,
+   "mdev": 3.15
+  }
+ },
+ {
+  "label": "밖/현재확인",
+  "at": "2026-08-26 14:32:44",
+  "frames": 1477,
+  "fps": 24.72291725879424,
+  "gap_med_ms": 36.98015213012695,
+  "gap_p90_ms": 60.00947952270508,
+  "gap_max_ms": 158.63370895385742,
+  "stalls_500ms": 0,
+  "drops": 0,
+  "size_med_kb": 12.0751953125,
+  "kbps": 305.03702404189926,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 9.925,
+   "max": 88.683,
+   "mdev": 9.053
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 10.254,
+   "max": 30.225,
+   "mdev": 5.479
+  }
+ },
+ {
+  "label": "밖/배터리단독-직후",
+  "at": "2026-08-26 14:34:52",
+  "frames": 1146,
+  "fps": 19.144105224056513,
+  "gap_med_ms": 41.57257080078125,
+  "gap_p90_ms": 80.96790313720703,
+  "gap_max_ms": 549.6838092803955,
+  "stalls_500ms": 1,
+  "drops": 0,
+  "size_med_kb": 11.7119140625,
+  "kbps": 224.65431465953046,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 27.17,
+   "max": 324.463,
+   "mdev": 45.308
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 11.803,
+   "max": 46.413,
+   "mdev": 8.307
+  }
+ },
+ {
+  "label": "밖/충전재연결",
+  "at": "2026-08-26 14:40:52",
+  "frames": 788,
+  "fps": 19.72108128601999,
+  "gap_med_ms": 44.963836669921875,
+  "gap_p90_ms": 77.81124114990234,
+  "gap_max_ms": 208.41741561889648,
+  "stalls_500ms": 0,
+  "drops": 0,
+  "size_med_kb": 14.8994140625,
+  "kbps": 294.2210612985824,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 15.079,
+   "max": 97.09,
+   "mdev": 17.308
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 9.552,
+   "max": 15.616,
+   "mdev": 2.64
+  }
+ },
+ {
+  "label": "G6직후",
+  "at": "2026-08-26 14:47:20",
+  "frames": 113,
+  "fps": 3.4321100167655096,
+  "gap_med_ms": 132.41171836853027,
+  "gap_p90_ms": 588.6850357055664,
+  "gap_max_ms": 4286.61584854126,
+  "stalls_500ms": 16,
+  "drops": 0,
+  "size_med_kb": 31.90625,
+  "kbps": 101.4777625797104,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 38.979,
+   "max": 527.429,
+   "mdev": 70.967
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 12.479,
+   "max": 27.808,
+   "mdev": 5.344
+  }
+ },
+ {
+  "label": "배터리단독-완충4.13V",
+  "at": "2026-08-26 16:30:46",
+  "frames": 1275,
+  "fps": 21.25573004949106,
+  "gap_med_ms": 39.072632789611816,
+  "gap_p90_ms": 76.51615142822266,
+  "gap_max_ms": 179.99911308288574,
+  "stalls_500ms": 0,
+  "drops": 0,
+  "size_med_kb": 16.7255859375,
+  "kbps": 356.57923567368937,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 10.273,
+   "max": 55.111,
+   "mdev": 9.01
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 12.494,
+   "max": 30.464,
+   "mdev": 4.523
+  }
+ },
+ {
+  "label": "핫스팟 재연결 직후 (10.47.16.x)",
+  "at": "2026-09-04 11:32:57",
+  "frames": 309,
+  "fps": 5.261781840822181,
+  "gap_med_ms": 198.42839241027832,
+  "gap_p90_ms": 329.45799827575684,
+  "gap_max_ms": 1022.7010250091553,
+  "stalls_500ms": 7,
+  "drops": 0,
+  "size_med_kb": 10.80859375,
+  "kbps": 63.740162693207246,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 80.194,
+   "max": 464.199,
+   "mdev": 71.854
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 71.264,
+   "max": 281.218,
+   "mdev": 53.269
+  },
+  "cpu_max": 8.5,
+  "cpu_avg": 8.075,
+  "temp": "49.9'C",
+  "dirty": [],
+  "top": [
+   [
+    6.2,
+    "python3"
+   ],
+   [
+    6.2,
+    "claude"
+   ]
+  ]
+ },
+ {
+  "label": "핫스팟 재연결 직후 2회차",
+  "at": "2026-09-04 11:34:59",
+  "frames": 118,
+  "fps": 1.956685854007759,
+  "gap_med_ms": 502.3961067199707,
+  "gap_p90_ms": 815.568208694458,
+  "gap_max_ms": 1433.4614276885986,
+  "stalls_500ms": 59,
+  "drops": 0,
+  "size_med_kb": 18.92724609375,
+  "kbps": 41.90330425709114,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 118.273,
+   "max": 478.512,
+   "mdev": 99.824
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 93.83,
+   "max": 324.354,
+   "mdev": 80.519
+  },
+  "cpu_max": 6.2,
+  "cpu_avg": 4.775,
+  "temp": "48.3'C",
+  "dirty": [],
+  "top": [
+   [
+    6.0,
+    "python3"
+   ],
+   [
+    6.0,
+    "claude"
+   ]
+  ]
+ },
+ {
+  "label": "식힌뒤·완충4.1V·미접촉 1회차",
+  "at": "2026-09-04 12:16:01",
+  "frames": 531,
+  "fps": 8.863103369558043,
+  "gap_med_ms": 96.83048725128174,
+  "gap_p90_ms": 214.9941921234131,
+  "gap_max_ms": 1939.1536712646484,
+  "stalls_500ms": 3,
+  "drops": 0,
+  "size_med_kb": 11.8671875,
+  "kbps": 105.37630889173538,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 81.642,
+   "max": 416.289,
+   "mdev": 74.375
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 68.294,
+   "max": 186.796,
+   "mdev": 44.684
+  },
+  "cpu_max": 10.7,
+  "cpu_avg": 7.775,
+  "temp": "48.8'C",
+  "dirty": [],
+  "top": [
+   [
+    6.2,
+    "rpi-connectd"
+   ],
+   [
+    6.2,
+    "python3"
+   ]
+  ]
+ },
+ {
+  "label": "식힌뒤·완충4.1V·미접촉 2회차",
+  "at": "2026-09-04 12:21:18",
+  "frames": 1121,
+  "fps": 18.72154895209978,
+  "gap_med_ms": 41.65971279144287,
+  "gap_p90_ms": 92.33808517456055,
+  "gap_max_ms": 350.0809669494629,
+  "stalls_500ms": 0,
+  "drops": 0,
+  "size_med_kb": 11.82421875,
+  "kbps": 221.58158214755372,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 26.303,
+   "max": 110.467,
+   "mdev": 27.705
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 17.011,
+   "max": 171.054,
+   "mdev": 31.286
+  },
+  "cpu_max": 8.3,
+  "cpu_avg": 5.7,
+  "temp": "47.7'C",
+  "dirty": [],
+  "top": [
+   [
+    6.2,
+    "python3"
+   ],
+   [
+    6.2,
+    "claude"
+   ]
+  ]
+ },
+ {
+  "label": "식힌뒤·완충4.1V·미접촉 3회차",
+  "at": "2026-09-04 12:26:35",
+  "frames": 590,
+  "fps": 9.800460122100064,
+  "gap_med_ms": 95.39270401000977,
+  "gap_p90_ms": 188.68637084960938,
+  "gap_max_ms": 365.95749855041504,
+  "stalls_500ms": 0,
+  "drops": 0,
+  "size_med_kb": 11.7529296875,
+  "kbps": 115.36489074981218,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 52.806,
+   "max": 166.75,
+   "mdev": 39.091
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 49.079,
+   "max": 131.882,
+   "mdev": 35.06
+  },
+  "cpu_max": 1.7,
+  "cpu_avg": 1.4,
+  "temp": "49.9'C",
+  "dirty": [],
+  "top": [
+   [
+    12.0,
+    "python3"
+   ],
+   [
+    6.0,
+    "claude"
+   ]
+  ]
+ },
+ {
+  "label": "식힌뒤·완충4.1V·미접촉 4회차",
+  "at": "2026-09-04 12:31:52",
+  "frames": 980,
+  "fps": 16.340129974397293,
+  "gap_med_ms": 47.10793495178223,
+  "gap_p90_ms": 111.15908622741699,
+  "gap_max_ms": 656.6982269287109,
+  "stalls_500ms": 2,
+  "drops": 0,
+  "size_med_kb": 11.7939453125,
+  "kbps": 193.09251828502636,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 37.142,
+   "max": 312.569,
+   "mdev": 47.56
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 19.142,
+   "max": 122.345,
+   "mdev": 25.788
+  },
+  "cpu_max": 9.0,
+  "cpu_avg": 8.025,
+  "temp": "49.9'C",
+  "dirty": [],
+  "top": [
+   [
+    61.7,
+    "claude"
+   ],
+   [
+    34.1,
+    "claude"
+   ]
+  ]
+ },
+ {
+  "label": "식힌뒤·완충4.1V·미접촉 5회차",
+  "at": "2026-09-04 12:37:09",
+  "frames": 544,
+  "fps": 9.080339210915989,
+  "gap_med_ms": 98.51765632629395,
+  "gap_p90_ms": 199.47338104248047,
+  "gap_max_ms": 1426.7728328704834,
+  "stalls_500ms": 1,
+  "drops": 0,
+  "size_med_kb": 11.8046875,
+  "kbps": 107.3889346432903,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 61.7,
+   "max": 244.422,
+   "mdev": 52.939
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 70.255,
+   "max": 235.034,
+   "mdev": 53.967
+  },
+  "cpu_max": 7.3,
+  "cpu_avg": 6.975,
+  "temp": "48.3'C",
+  "dirty": [],
+  "top": [
+   [
+    12.3,
+    "python3"
+   ],
+   [
+    12.3,
+    "claude"
+   ]
+  ]
+ },
+ {
+  "label": "촬영 직전 확인 14:20",
+  "at": "2026-09-04 16:54:54",
+  "frames": 72,
+  "fps": 1.444057962246853,
+  "gap_med_ms": 394.65999603271484,
+  "gap_p90_ms": 1985.7194423675537,
+  "gap_max_ms": 3687.194347381592,
+  "stalls_500ms": 33,
+  "drops": 1,
+  "size_med_kb": 11.3857421875,
+  "kbps": 16.909620578621567,
+  "stream_ping": {
+   "loss": 0.833333,
+   "avg": 201.743,
+   "max": 1102.686,
+   "mdev": 178.549
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 104.417,
+   "max": 539.39,
+   "mdev": 100.331
+  },
+  "cpu_max": 5.1,
+  "cpu_avg": 4.475,
+  "temp": "48.3'C",
+  "dirty": [],
+  "top": [
+   [
+    30.6,
+    "firefox"
+   ],
+   [
+    12.2,
+    "python3"
+   ]
+  ]
+ },
+ {
+  "label": "학습 중·촬영 직전 17:03",
+  "at": "2026-09-04 17:03:21",
+  "frames": 257,
+  "fps": 4.310535190409401,
+  "gap_med_ms": 162.6570224761963,
+  "gap_p90_ms": 365.49949645996094,
+  "gap_max_ms": 3741.5096759796143,
+  "stalls_500ms": 13,
+  "drops": 0,
+  "size_med_kb": 11.3984375,
+  "kbps": 54.919875992776504,
+  "stream_ping": {
+   "loss": 0.833333,
+   "avg": 60.323,
+   "max": 274.429,
+   "mdev": 47.487
+  },
+  "idle_ping": {
+   "loss": 3.33333,
+   "avg": 111.504,
+   "max": 310.592,
+   "mdev": 86.198
+  },
+  "cpu_max": 4.2,
+  "cpu_avg": 3.275,
+  "temp": "45.5'C",
+  "dirty": [],
+  "top": [
+   [
+    11.9,
+    "python3"
+   ],
+   [
+    6.0,
+    "claude"
+   ]
+  ]
+ },
+ {
+  "label": "iptime-기준선",
+  "at": "2026-09-04 21:08:07",
+  "host": "192.168.1.19",
+  "rcvbuf": null,
+  "ctx": {
+   "samples": 23,
+   "ssid": "FREE_U+zone",
+   "channel": 1,
+   "freq_mhz": 2412.0,
+   "channel_changed": false,
+   "ssid_changed": false,
+   "signal_dbm": {
+    "med": -62.0,
+    "min": -65.0,
+    "max": -61.0
+   },
+   "rx_mbps": {
+    "med": 26.0,
+    "min": 13.0,
+    "max": 39.0
+   },
+   "tx_mbps": {
+    "med": 65.0,
+    "min": 24.0,
+    "max": 65.0
+   },
+   "rtt_ms": {
+    "med": 3.223,
+    "min": 3.223,
+    "max": 3.223
+   },
+   "rcv_rtt_ms": {
+    "med": 181.094,
+    "min": 181.094,
+    "max": 181.094
+   },
+   "rcv_space": {
+    "med": 72369.0,
+    "min": 14600.0,
+    "max": 72369.0
+   },
+   "cwnd": {
+    "med": 10.0,
+    "min": 10.0,
+    "max": 10.0
+   },
+   "mss": 1436.0,
+   "retrans_total": null
+  },
+  "frames": 1243,
+  "fps": 27.719917809647157,
+  "gap_med_ms": 35.98177433013916,
+  "gap_p90_ms": 40.24147987365723,
+  "gap_max_ms": 70.9991455078125,
+  "stalls_500ms": 0,
+  "drops": 0,
+  "size_med_kb": 12.1640625,
+  "kbps": 337.4829288144692,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 2.662,
+   "max": 8.225,
+   "mdev": 1.666
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 2.428,
+   "max": 9.741,
+   "mdev": 1.622
+  },
+  "cpu_max": 5.1,
+  "cpu_avg": 4.55,
+  "temp": "46.1'C",
+  "dirty": [],
+  "top": [
+   [
+    11.8,
+    "python3"
+   ],
+   [
+    5.9,
+    "claude"
+   ]
+  ]
+ },
+ {
+  "label": "netem+0ms",
+  "at": "2026-09-04 21:09:38",
+  "host": "192.168.1.19",
+  "rcvbuf": null,
+  "ctx": {
+   "samples": 20,
+   "ssid": "FREE_U+zone",
+   "channel": 1,
+   "freq_mhz": 2412.0,
+   "channel_changed": false,
+   "ssid_changed": false,
+   "signal_dbm": {
+    "med": -62.0,
+    "min": -63.0,
+    "max": -60.0
+   },
+   "rx_mbps": {
+    "med": 26.0,
+    "min": 13.0,
+    "max": 26.0
+   },
+   "tx_mbps": {
+    "med": 52.0,
+    "min": 19.5,
+    "max": 65.0
+   },
+   "rtt_ms": {
+    "med": 2.987,
+    "min": 2.987,
+    "max": 2.987
+   },
+   "rcv_rtt_ms": {
+    "med": 168.037,
+    "min": 168.037,
+    "max": 168.037
+   },
+   "rcv_space": {
+    "med": 65310.0,
+    "min": 14600.0,
+    "max": 65310.0
+   },
+   "cwnd": {
+    "med": 10.0,
+    "min": 10.0,
+    "max": 10.0
+   },
+   "mss": 1436.0,
+   "retrans_total": null
+  },
+  "frames": 1047,
+  "fps": 27.58888462826478,
+  "gap_med_ms": 35.99894046783447,
+  "gap_p90_ms": 41.43500328063965,
+  "gap_max_ms": 106.75907135009766,
+  "stalls_500ms": 0,
+  "drops": 0,
+  "size_med_kb": 12.203125,
+  "kbps": 336.9807014102431,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 2.828,
+   "max": 12.925,
+   "mdev": 2.256
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 4.021,
+   "max": 49.914,
+   "mdev": 8.662
+  },
+  "cpu_max": 7.1,
+  "cpu_avg": 5.45,
+  "temp": "48.8'C",
+  "dirty": [],
+  "top": [
+   [
+    12.3,
+    "python3"
+   ],
+   [
+    6.1,
+    "claude"
+   ]
+  ]
+ },
+ {
+  "label": "netem+12ms",
+  "at": "2026-09-04 21:10:34",
+  "host": "192.168.1.19",
+  "rcvbuf": null,
+  "ctx": {
+   "samples": 20,
+   "iface": "eth0",
+   "rtt_ms": {
+    "med": 19.481,
+    "min": 19.481,
+    "max": 19.481
+   },
+   "rcv_rtt_ms": {
+    "med": 190.073,
+    "min": 190.073,
+    "max": 190.073
+   },
+   "rcv_space": {
+    "med": 68298.0,
+    "min": 14600.0,
+    "max": 69193.0
+   },
+   "cwnd": {
+    "med": 10.0,
+    "min": 10.0,
+    "max": 10.0
+   },
+   "mss": 1436.0,
+   "retrans_total": null
+  },
+  "frames": 892,
+  "fps": 23.533460162501772,
+  "gap_med_ms": 36.63921356201172,
+  "gap_p90_ms": 69.95105743408203,
+  "gap_max_ms": 125.23150444030762,
+  "stalls_500ms": 0,
+  "drops": 0,
+  "size_med_kb": 12.197265625,
+  "kbps": 287.3805197722193,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 14.906,
+   "max": 22.861,
+   "mdev": 1.996
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 14.471,
+   "max": 22.397,
+   "mdev": 1.999
+  },
+  "cpu_max": 3.7,
+  "cpu_avg": 3.35,
+  "temp": "48.8'C",
+  "dirty": [],
+  "top": [
+   [
+    6.2,
+    "claude"
+   ],
+   [
+    6.1,
+    "python3"
+   ]
+  ]
+ },
+ {
+  "label": "netem+25ms",
+  "at": "2026-09-04 21:11:31",
+  "host": "192.168.1.19",
+  "rcvbuf": null,
+  "ctx": {
+   "samples": 20,
+   "iface": "eth0",
+   "rtt_ms": {
+    "med": 27.129,
+    "min": 27.129,
+    "max": 27.129
+   },
+   "rcv_rtt_ms": {
+    "med": 313.51,
+    "min": 313.51,
+    "max": 313.51
+   },
+   "rcv_space": {
+    "med": 65196.0,
+    "min": 14600.0,
+    "max": 65221.0
+   },
+   "cwnd": {
+    "med": 10.0,
+    "min": 10.0,
+    "max": 10.0
+   },
+   "mss": 1436.0,
+   "retrans_total": null
+  },
+  "frames": 596,
+  "fps": 15.7344639333247,
+  "gap_med_ms": 63.269615173339844,
+  "gap_p90_ms": 69.18644905090332,
+  "gap_max_ms": 87.54682540893555,
+  "stalls_500ms": 0,
+  "drops": 0,
+  "size_med_kb": 12.2001953125,
+  "kbps": 192.28476637783413,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 28.503,
+   "max": 36.025,
+   "mdev": 2.271
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 27.237,
+   "max": 32.288,
+   "mdev": 1.292
+  },
+  "cpu_max": 4.8,
+  "cpu_avg": 3.375,
+  "temp": "47.2'C",
+  "dirty": [],
+  "top": [
+   [
+    6.0,
+    "lxpanel-pi"
+   ],
+   [
+    5.9,
+    "python3"
+   ]
+  ]
+ },
+ {
+  "label": "netem+50ms",
+  "at": "2026-09-04 21:12:28",
+  "host": "192.168.1.19",
+  "rcvbuf": null,
+  "ctx": {
+   "samples": 20,
+   "iface": "eth0",
+   "rtt_ms": {
+    "med": 55.604,
+    "min": 55.604,
+    "max": 55.604
+   },
+   "rcv_rtt_ms": {
+    "med": 601.249,
+    "min": 601.249,
+    "max": 601.249
+   },
+   "rcv_space": {
+    "med": 68318.0,
+    "min": 14600.0,
+    "max": 68318.0
+   },
+   "cwnd": {
+    "med": 10.0,
+    "min": 10.0,
+    "max": 10.0
+   },
+   "mss": 1436.0,
+   "retrans_total": null
+  },
+  "frames": 327,
+  "fps": 8.634006377736233,
+  "gap_med_ms": 113.58964443206787,
+  "gap_p90_ms": 125.83327293395996,
+  "gap_max_ms": 147.8884220123291,
+  "stalls_500ms": 0,
+  "drops": 0,
+  "size_med_kb": 12.201171875,
+  "kbps": 105.66865722240249,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 52.848,
+   "max": 59.575,
+   "mdev": 1.729
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 52.102,
+   "max": 58.28,
+   "mdev": 1.192
+  },
+  "cpu_max": 3.1,
+  "cpu_avg": 2.75,
+  "temp": "46.6'C",
+  "dirty": [],
+  "top": [
+   [
+    11.8,
+    "python3"
+   ]
+  ]
+ },
+ {
+  "label": "netem+100ms",
+  "at": "2026-09-04 21:13:25",
+  "host": "192.168.1.19",
+  "rcvbuf": null,
+  "ctx": {
+   "samples": 20,
+   "iface": "eth0",
+   "rtt_ms": {
+    "med": 102.126,
+    "min": 102.126,
+    "max": 102.126
+   },
+   "rcv_rtt_ms": {
+    "med": 1133.92,
+    "min": 1133.92,
+    "max": 1133.92
+   },
+   "rcv_space": {
+    "med": 65386.0,
+    "min": 14600.0,
+    "max": 66213.0
+   },
+   "cwnd": {
+    "med": 10.0,
+    "min": 10.0,
+    "max": 10.0
+   },
+   "mss": 1436.0,
+   "retrans_total": null
+  },
+  "frames": 169,
+  "fps": 4.458847784058053,
+  "gap_med_ms": 210.9682559967041,
+  "gap_p90_ms": 265.0926113128662,
+  "gap_max_ms": 298.11644554138184,
+  "stalls_500ms": 0,
+  "drops": 0,
+  "size_med_kb": 12.2001953125,
+  "kbps": 54.71981707666839,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 102.753,
+   "max": 120.728,
+   "mdev": 2.622
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 102.057,
+   "max": 104.604,
+   "mdev": 0.807
+  },
+  "cpu_max": 2.4,
+  "cpu_avg": 2.25,
+  "temp": "46.6'C",
+  "dirty": [],
+  "top": [
+   [
+    24.0,
+    "claude"
+   ],
+   [
+    6.0,
+    "python3"
+   ]
+  ]
+ },
+ {
+  "label": "netem+0ms-후",
+  "at": "2026-09-04 21:14:22",
+  "host": "192.168.1.19",
+  "rcvbuf": null,
+  "ctx": {
+   "samples": 20,
+   "iface": "eth0",
+   "rtt_ms": {
+    "med": 2.166,
+    "min": 2.166,
+    "max": 2.166
+   },
+   "rcv_rtt_ms": {
+    "med": 176.116,
+    "min": 176.116,
+    "max": 176.116
+   },
+   "rcv_space": {
+    "med": 69006.0,
+    "min": 14600.0,
+    "max": 74063.0
+   },
+   "cwnd": {
+    "med": 10.0,
+    "min": 10.0,
+    "max": 10.0
+   },
+   "mss": 1436.0,
+   "retrans_total": null
+  },
+  "frames": 1053,
+  "fps": 27.721218867996694,
+  "gap_med_ms": 36.00788116455078,
+  "gap_p90_ms": 42.66834259033203,
+  "gap_max_ms": 74.13983345031738,
+  "stalls_500ms": 0,
+  "drops": 0,
+  "size_med_kb": 12.2021484375,
+  "kbps": 338.60793809556947,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 2.913,
+   "max": 10.709,
+   "mdev": 2.055
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 3.267,
+   "max": 9.799,
+   "mdev": 2.652
+  },
+  "cpu_max": 2.6,
+  "cpu_avg": 2.375,
+  "temp": "47.2'C",
+  "dirty": [],
+  "top": [
+   [
+    11.8,
+    "python3"
+   ],
+   [
+    5.9,
+    "claude"
+   ]
+  ]
+ },
+ {
+  "label": "netem50+rcvbuf2048",
+  "at": "2026-09-04 21:16:18",
+  "host": "192.168.1.19",
+  "rcvbuf": 2048,
+  "ctx": {
+   "samples": 20,
+   "iface": "eth0",
+   "rtt_ms": {
+    "med": 52.114,
+    "min": 52.114,
+    "max": 52.114
+   },
+   "rcv_rtt_ms": {
+    "med": 52.033,
+    "min": 52.033,
+    "max": 52.098
+   },
+   "rcv_space": {
+    "med": 1800.0,
+    "min": 1460.0,
+    "max": 1800.0
+   },
+   "cwnd": {
+    "med": 10.0,
+    "min": 10.0,
+    "max": 10.0
+   },
+   "mss": 1436.0,
+   "retrans_total": null
+  },
+  "frames": 42,
+  "fps": 1.1088612285253745,
+  "gap_med_ms": 896.2042331695557,
+  "gap_p90_ms": 940.4168128967285,
+  "gap_max_ms": 976.8667221069336,
+  "stalls_500ms": 41,
+  "drops": 0,
+  "size_med_kb": 12.20556640625,
+  "kbps": 13.872412836601951,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 52.183,
+   "max": 64.592,
+   "mdev": 1.672
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 52.664,
+   "max": 61.152,
+   "mdev": 2.302
+  },
+  "cpu_max": 4.8,
+  "cpu_avg": 4.525,
+  "temp": "48.3'C",
+  "dirty": [],
+  "top": [
+   [
+    11.8,
+    "python3"
+   ],
+   [
+    5.9,
+    "claude"
+   ]
+  ]
+ },
+ {
+  "label": "netem50-q35(9.1KB)",
+  "at": "2026-09-04 21:22:54",
+  "host": "192.168.1.19",
+  "rcvbuf": null,
+  "ctx": {
+   "samples": 20,
+   "iface": "eth0",
+   "rtt_ms": {
+    "med": 52.059,
+    "min": 52.059,
+    "max": 52.059
+   },
+   "rcv_rtt_ms": {
+    "med": 587.895,
+    "min": 587.895,
+    "max": 587.895
+   },
+   "rcv_space": {
+    "med": 65626.0,
+    "min": 14600.0,
+    "max": 65626.0
+   },
+   "cwnd": {
+    "med": 10.0,
+    "min": 10.0,
+    "max": 10.0
+   },
+   "mss": 1436.0,
+   "retrans_total": null
+  },
+  "frames": 432,
+  "fps": 11.390150502878656,
+  "gap_med_ms": 86.30919456481934,
+  "gap_p90_ms": 97.95737266540527,
+  "gap_max_ms": 201.21073722839355,
+  "stalls_500ms": 0,
+  "drops": 0,
+  "size_med_kb": 9.0673828125,
+  "kbps": 105.54697993998535,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 52.682,
+   "max": 61.057,
+   "mdev": 1.969
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 52.517,
+   "max": 58.675,
+   "mdev": 1.638
+  },
+  "cpu_max": 6.1,
+  "cpu_avg": 4.2,
+  "temp": "46.1'C",
+  "dirty": [],
+  "top": [
+   [
+    11.9,
+    "python3"
+   ],
+   [
+    6.0,
+    "claude"
+   ]
+  ]
+ },
+ {
+  "label": "핫스팟-계측판-1회차",
+  "at": "2026-09-05 14:39:37",
+  "host": "10.47.16.235",
+  "rcvbuf": null,
+  "ctx": {
+   "samples": 23,
+   "iface": "wlan0",
+   "ssid": "<핫스팟>",
+   "channel": 6,
+   "freq_mhz": 2437.0,
+   "channel_changed": false,
+   "ssid_changed": false,
+   "signal_dbm": {
+    "med": -30.0,
+    "min": -31.0,
+    "max": -29.0
+   },
+   "rx_mbps": {
+    "med": 72.2,
+    "min": 72.2,
+    "max": 72.2
+   },
+   "tx_mbps": {
+    "med": 72.2,
+    "min": 72.2,
+    "max": 72.2
+   },
+   "rtt_ms": {
+    "med": 164.428,
+    "min": 164.428,
+    "max": 164.428
+   },
+   "rcv_rtt_ms": {
+    "med": 256.999,
+    "min": 256.999,
+    "max": 256.999
+   },
+   "rcv_space": {
+    "med": 78177.0,
+    "min": 72191.0,
+    "max": 78177.0
+   },
+   "cwnd": {
+    "med": 10.0,
+    "min": 10.0,
+    "max": 10.0
+   },
+   "mss": 1436.0,
+   "retrans_total": null
+  },
+  "frames": 1100,
+  "fps": 24.53418726358839,
+  "gap_med_ms": 36.249399185180664,
+  "gap_p90_ms": 62.036991119384766,
+  "gap_max_ms": 263.8390064239502,
+  "stalls_500ms": 0,
+  "drops": 0,
+  "size_med_kb": 9.2626953125,
+  "kbps": 227.4660883770316,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 15.825,
+   "max": 164.339,
+   "mdev": 27.749
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 29.133,
+   "max": 131.854,
+   "mdev": 38.498
+  },
+  "cpu_max": 6.4,
+  "cpu_avg": 5.475,
+  "temp": "48.8'C",
+  "dirty": [],
+  "top": [
+   [
+    12.3,
+    "python3"
+   ],
+   [
+    12.3,
+    "claude"
+   ]
+  ]
+ },
+ {
+  "label": "USB급전·<핫스팟> 09-05",
+  "at": "2026-09-05 14:55:48",
+  "host": "10.47.16.235",
+  "rcvbuf": null,
+  "ctx": {
+   "samples": 30,
+   "iface": "wlan0",
+   "ssid": "<핫스팟>",
+   "channel": 6,
+   "freq_mhz": 2437.0,
+   "channel_changed": false,
+   "ssid_changed": false,
+   "signal_dbm": {
+    "med": -30.0,
+    "min": -31.0,
+    "max": -29.0
+   },
+   "rx_mbps": {
+    "med": 72.2,
+    "min": 72.2,
+    "max": 72.2
+   },
+   "tx_mbps": {
+    "med": 72.2,
+    "min": 24.0,
+    "max": 72.2
+   },
+   "rtt_ms": {
+    "med": 233.398,
+    "min": 233.398,
+    "max": 233.398
+   },
+   "rcv_rtt_ms": {
+    "med": 408.616,
+    "min": 408.616,
+    "max": 408.616
+   },
+   "rcv_space": {
+    "med": 113931.0,
+    "min": 77995.0,
+    "max": 113995.0
+   },
+   "cwnd": {
+    "med": 10.0,
+    "min": 10.0,
+    "max": 10.0
+   },
+   "mss": 1436.0,
+   "retrans_total": null
+  },
+  "frames": 1145,
+  "fps": 19.200995914923585,
+  "gap_med_ms": 36.74018383026123,
+  "gap_p90_ms": 89.18309211730957,
+  "gap_max_ms": 4602.734804153442,
+  "stalls_500ms": 1,
+  "drops": 0,
+  "size_med_kb": 9.26171875,
+  "kbps": 178.18398525082574,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 33.532,
+   "max": 309.037,
+   "mdev": 52.247
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 11.904,
+   "max": 68.833,
+   "mdev": 16.288
+  },
+  "cpu_max": 9.2,
+  "cpu_avg": 7.5,
+  "temp": "47.7'C",
+  "dirty": [],
+  "top": [
+   [
+    12.0,
+    "claude"
+   ],
+   [
+    6.0,
+    "python3"
+   ]
+  ]
+ },
+ {
+  "label": "배터리단독·<핫스팟> 09-05",
+  "at": "2026-09-05 15:05:41",
+  "host": "10.47.16.235",
+  "rcvbuf": null,
+  "ctx": {
+   "samples": 33,
+   "iface": "wlan0",
+   "ssid": "<핫스팟>",
+   "channel": 6,
+   "freq_mhz": 2437.0,
+   "channel_changed": false,
+   "ssid_changed": false,
+   "signal_dbm": {
+    "med": -34.0,
+    "min": -37.0,
+    "max": -31.0
+   },
+   "rx_mbps": {
+    "med": 72.2,
+    "min": 72.2,
+    "max": 72.2
+   },
+   "tx_mbps": {
+    "med": 72.2,
+    "min": 24.0,
+    "max": 72.2
+   },
+   "rtt_ms": {
+    "med": 565.136,
+    "min": 565.136,
+    "max": 565.136
+   },
+   "rcv_rtt_ms": {
+    "med": 6373.26,
+    "min": 6373.26,
+    "max": 6442.42
+   },
+   "rcv_space": {
+    "med": 133436.0,
+    "min": 14600.0,
+    "max": 471139.0
+   },
+   "cwnd": {
+    "med": 10.0,
+    "min": 10.0,
+    "max": 10.0
+   },
+   "mss": 1436.0,
+   "retrans_total": null
+  },
+  "frames": 59,
+  "fps": 1.0522552467549424,
+  "gap_med_ms": 615.2619123458862,
+  "gap_p90_ms": 1845.4437255859375,
+  "gap_max_ms": 5805.136919021606,
+  "stalls_500ms": 31,
+  "drops": 0,
+  "size_med_kb": 31.80859375,
+  "kbps": 36.675025006833806,
+  "stream_ping": {
+   "loss": 2.5,
+   "avg": 278.378,
+   "max": 2430.807,
+   "mdev": 403.622
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 54.517,
+   "max": 176.694,
+   "mdev": 48.19
+  },
+  "cpu_max": 6.5,
+  "cpu_avg": 5.725,
+  "temp": "47.7'C",
+  "dirty": [],
+  "top": [
+   [
+    6.2,
+    "python3"
+   ],
+   [
+    6.2,
+    "claude"
+   ]
+  ]
+ },
+ {
+  "label": "USB재연결·<핫스팟> 09-05",
+  "at": "2026-09-05 15:19:17",
+  "host": "10.47.16.235",
+  "rcvbuf": null,
+  "ctx": {
+   "samples": 31,
+   "iface": "wlan0",
+   "ssid": "<핫스팟>",
+   "channel": 6,
+   "freq_mhz": 2437.0,
+   "channel_changed": false,
+   "ssid_changed": false,
+   "signal_dbm": {
+    "med": -31.0,
+    "min": -32.0,
+    "max": -31.0
+   },
+   "rx_mbps": {
+    "med": 72.2,
+    "min": 58.5,
+    "max": 72.2
+   },
+   "tx_mbps": {
+    "med": 72.2,
+    "min": 65.0,
+    "max": 72.2
+   },
+   "rtt_ms": {
+    "med": 7.409,
+    "min": 7.409,
+    "max": 7.409
+   },
+   "rcv_rtt_ms": {
+    "med": 438.027,
+    "min": 438.027,
+    "max": 438.027
+   },
+   "rcv_space": {
+    "med": 187377.0,
+    "min": 14600.0,
+    "max": 187377.0
+   },
+   "cwnd": {
+    "med": 10.0,
+    "min": 10.0,
+    "max": 10.0
+   },
+   "mss": null,
+   "retrans_total": null
+  },
+  "frames": 311,
+  "fps": 5.337067863480349,
+  "gap_med_ms": 137.43603229522705,
+  "gap_p90_ms": 392.81678199768066,
+  "gap_max_ms": 1373.1868267059326,
+  "stalls_500ms": 13,
+  "drops": 0,
+  "size_med_kb": 31.912109375,
+  "kbps": 185.70867659393983,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 24.371,
+   "max": 229.608,
+   "mdev": 39.874
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 11.815,
+   "max": 54.367,
+   "mdev": 12.457
+  },
+  "cpu_max": 7.3,
+  "cpu_avg": 6.775,
+  "temp": "46.6'C",
+  "dirty": [],
+  "top": [
+   [
+    54.9,
+    "claude"
+   ],
+   [
+    6.1,
+    "python3"
+   ]
+  ]
+ },
+ {
+  "label": "배터리·콘솔구도 09-05",
+  "at": "2026-09-05 15:24:40",
+  "host": "10.47.16.235",
+  "rcvbuf": null,
+  "ctx": {
+   "samples": 33,
+   "iface": "wlan0",
+   "ssid": "<핫스팟>",
+   "channel": 6,
+   "freq_mhz": 2437.0,
+   "channel_changed": false,
+   "ssid_changed": false,
+   "signal_dbm": {
+    "med": -32.0,
+    "min": -33.0,
+    "max": -31.0
+   },
+   "rx_mbps": {
+    "med": 72.2,
+    "min": 1.0,
+    "max": 72.2
+   },
+   "tx_mbps": {
+    "med": 72.2,
+    "min": 65.0,
+    "max": 72.2
+   },
+   "rtt_ms": null,
+   "rcv_rtt_ms": {
+    "med": 4228.47,
+    "min": 4228.47,
+    "max": 21162.1
+   },
+   "rcv_space": {
+    "med": 83002.0,
+    "min": 14600.0,
+    "max": 88046.0
+   },
+   "cwnd": {
+    "med": 10.0,
+    "min": 10.0,
+    "max": 10.0
+   },
+   "mss": 1436.0,
+   "retrans_total": 1.0
+  },
+  "frames": 29,
+  "fps": 0.6394611926965378,
+  "gap_med_ms": 1004.0868520736694,
+  "gap_p90_ms": 3981.471538543701,
+  "gap_max_ms": 5736.183404922485,
+  "stalls_500ms": 25,
+  "drops": 0,
+  "size_med_kb": 16.751953125,
+  "kbps": 11.129372437732126,
+  "stream_ping": {
+   "loss": 7.5,
+   "avg": 572.01,
+   "max": 2526.594,
+   "mdev": 532.865
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 205.953,
+   "max": 967.666,
+   "mdev": 219.646
+  },
+  "cpu_max": 4.7,
+  "cpu_avg": 4.275,
+  "temp": "49.4'C",
+  "dirty": [],
+  "top": [
+   [
+    11.9,
+    "python3"
+   ],
+   [
+    11.9,
+    "claude"
+   ]
+  ]
+ },
+ {
+  "label": "배터리·USB1회차와 동일환경 09-05",
+  "at": "2026-09-05 15:28:42",
+  "host": "10.47.16.235",
+  "rcvbuf": null,
+  "ctx": {
+   "samples": 30,
+   "iface": "wlan0",
+   "ssid": "<핫스팟>",
+   "channel": 6,
+   "freq_mhz": 2437.0,
+   "channel_changed": false,
+   "ssid_changed": false,
+   "signal_dbm": {
+    "med": -32.0,
+    "min": -34.0,
+    "max": -31.0
+   },
+   "rx_mbps": {
+    "med": 72.2,
+    "min": 58.5,
+    "max": 72.2
+   },
+   "tx_mbps": {
+    "med": 72.2,
+    "min": 72.2,
+    "max": 72.2
+   },
+   "rtt_ms": {
+    "med": 11.251,
+    "min": 11.251,
+    "max": 11.251
+   },
+   "rcv_rtt_ms": {
+    "med": 281.194,
+    "min": 281.194,
+    "max": 281.194
+   },
+   "rcv_space": {
+    "med": 101466.0,
+    "min": 14600.0,
+    "max": 101466.0
+   },
+   "cwnd": {
+    "med": 10.0,
+    "min": 10.0,
+    "max": 10.0
+   },
+   "mss": 1436.0,
+   "retrans_total": null
+  },
+  "frames": 717,
+  "fps": 12.345762743498023,
+  "gap_med_ms": 55.274128913879395,
+  "gap_p90_ms": 169.28434371948242,
+  "gap_max_ms": 674.9289035797119,
+  "stalls_500ms": 1,
+  "drops": 0,
+  "size_med_kb": 10.080078125,
+  "kbps": 179.22663491841695,
+  "stream_ping": {
+   "loss": 0.833333,
+   "avg": 28.39,
+   "max": 243.034,
+   "mdev": 40.387
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 24.793,
+   "max": 80.88,
+   "mdev": 22.734
+  },
+  "cpu_max": 5.0,
+  "cpu_avg": 4.325,
+  "temp": "48.3'C",
+  "dirty": [],
+  "top": [
+   [
+    11.8,
+    "python3"
+   ],
+   [
+    6.0,
+    "claude"
+   ]
+  ]
+ },
+ {
+  "label": "배터리·콘솔·식힌직후 09-05",
+  "at": "2026-09-05 15:45:38",
+  "host": "10.47.16.235",
+  "rcvbuf": null,
+  "ctx": {
+   "samples": 33,
+   "iface": "wlan0",
+   "ssid": "<핫스팟>",
+   "channel": 6,
+   "freq_mhz": 2437.0,
+   "channel_changed": false,
+   "ssid_changed": false,
+   "signal_dbm": {
+    "med": -32.0,
+    "min": -34.0,
+    "max": -31.0
+   },
+   "rx_mbps": {
+    "med": 72.2,
+    "min": 58.5,
+    "max": 72.2
+   },
+   "tx_mbps": {
+    "med": 72.2,
+    "min": 65.0,
+    "max": 72.2
+   },
+   "rtt_ms": {
+    "med": 19.583,
+    "min": 19.583,
+    "max": 19.583
+   },
+   "rcv_rtt_ms": {
+    "med": 2969.08,
+    "min": 2969.08,
+    "max": 4422.64
+   },
+   "rcv_space": {
+    "med": 95937.0,
+    "min": 14600.0,
+    "max": 376926.0
+   },
+   "cwnd": {
+    "med": 10.0,
+    "min": 10.0,
+    "max": 10.0
+   },
+   "mss": 1436.0,
+   "retrans_total": null
+  },
+  "frames": 142,
+  "fps": 2.374751689261909,
+  "gap_med_ms": 196.68817520141602,
+  "gap_p90_ms": 824.5739936828613,
+  "gap_max_ms": 8319.961309432983,
+  "stalls_500ms": 30,
+  "drops": 0,
+  "size_med_kb": 16.92919921875,
+  "kbps": 43.23806638082948,
+  "stream_ping": {
+   "loss": 4.16667,
+   "avg": 311.193,
+   "max": 2752.086,
+   "mdev": 473.653
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 58.05,
+   "max": 218.779,
+   "mdev": 61.81
+  },
+  "cpu_max": 15.4,
+  "cpu_avg": 13.175,
+  "temp": "49.4'C",
+  "dirty": [],
+  "top": [
+   [
+    42.1,
+    "pcmanfm"
+   ],
+   [
+    12.0,
+    "python3"
+   ]
+  ]
+ },
+ {
+  "label": "사용자 구도 09-05",
+  "at": "2026-09-05 15:53:15",
+  "host": "10.47.16.235",
+  "rcvbuf": null,
+  "ctx": {
+   "samples": 32,
+   "iface": "wlan0",
+   "ssid": "<핫스팟>",
+   "channel": 6,
+   "freq_mhz": 2437.0,
+   "channel_changed": false,
+   "ssid_changed": false,
+   "signal_dbm": {
+    "med": -26.0,
+    "min": -29.0,
+    "max": -24.0
+   },
+   "rx_mbps": {
+    "med": 72.2,
+    "min": 58.5,
+    "max": 72.2
+   },
+   "tx_mbps": {
+    "med": 72.2,
+    "min": 65.0,
+    "max": 72.2
+   },
+   "rtt_ms": {
+    "med": 195.454,
+    "min": 195.454,
+    "max": 195.454
+   },
+   "rcv_rtt_ms": {
+    "med": 2150.62,
+    "min": 2150.62,
+    "max": 4272.33
+   },
+   "rcv_space": {
+    "med": 278085.0,
+    "min": 14600.0,
+    "max": 307905.0
+   },
+   "cwnd": {
+    "med": 10.0,
+    "min": 10.0,
+    "max": 10.0
+   },
+   "mss": 1436.0,
+   "retrans_total": null
+  },
+  "frames": 201,
+  "fps": 3.368159118902685,
+  "gap_med_ms": 175.22835731506348,
+  "gap_p90_ms": 497.5860118865967,
+  "gap_max_ms": 3174.4205951690674,
+  "stalls_500ms": 19,
+  "drops": 0,
+  "size_med_kb": 17.46875,
+  "kbps": 62.76936199696673,
+  "stream_ping": {
+   "loss": 0.833333,
+   "avg": 222.844,
+   "max": 2222.68,
+   "mdev": 350.49
+  },
+  "idle_ping": {
+   "loss": 6.66667,
+   "avg": 60.567,
+   "max": 269.082,
+   "mdev": 62.654
+  },
+  "cpu_max": 4.8,
+  "cpu_avg": 4.05,
+  "temp": "48.3'C",
+  "dirty": [],
+  "top": [
+   [
+    12.0,
+    "nxserver.bin"
+   ],
+   [
+    11.9,
+    "python3"
+   ]
+  ]
+ },
+ {
+  "label": "사용자구도A·배터리 09-05",
+  "at": "2026-09-05 16:03:11",
+  "host": "10.47.16.235",
+  "rcvbuf": null,
+  "ctx": {
+   "samples": 30,
+   "iface": "wlan0",
+   "ssid": "<핫스팟>",
+   "channel": 6,
+   "freq_mhz": 2437.0,
+   "channel_changed": false,
+   "ssid_changed": false,
+   "signal_dbm": {
+    "med": -33.0,
+    "min": -41.0,
+    "max": -30.0
+   },
+   "rx_mbps": {
+    "med": 72.2,
+    "min": 58.5,
+    "max": 72.2
+   },
+   "tx_mbps": {
+    "med": 72.2,
+    "min": 72.2,
+    "max": 72.2
+   },
+   "rtt_ms": {
+    "med": 12.949,
+    "min": 12.949,
+    "max": 12.949
+   },
+   "rcv_rtt_ms": {
+    "med": 111.098,
+    "min": 111.098,
+    "max": 111.098
+   },
+   "rcv_space": {
+    "med": 70128.0,
+    "min": 65193.0,
+    "max": 74403.0
+   },
+   "cwnd": {
+    "med": 10.0,
+    "min": 10.0,
+    "max": 10.0
+   },
+   "mss": 1436.0,
+   "retrans_total": null
+  },
+  "frames": 1249,
+  "fps": 20.848061305739826,
+  "gap_med_ms": 38.22684288024902,
+  "gap_p90_ms": 84.01370048522949,
+  "gap_max_ms": 254.50372695922852,
+  "stalls_500ms": 0,
+  "drops": 0,
+  "size_med_kb": 17.861328125,
+  "kbps": 409.14948388029194,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 7.412,
+   "max": 29.33,
+   "mdev": 4.063
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 8.225,
+   "max": 20.815,
+   "mdev": 3.462
+  },
+  "cpu_max": 7.6,
+  "cpu_avg": 7.275,
+  "temp": "49.9'C",
+  "dirty": [],
+  "top": [
+   [
+    11.8,
+    "claude"
+   ],
+   [
+    5.9,
+    "x-terminal-emulator"
+   ]
+  ]
+ },
+ {
+  "label": "프레임밖·폰원위치·배터리 1회차",
+  "at": "2026-09-05 16:08:11",
+  "host": "10.47.16.235",
+  "rcvbuf": null,
+  "ctx": {
+   "samples": 30,
+   "iface": "wlan0",
+   "ssid": "<핫스팟>",
+   "channel": 6,
+   "freq_mhz": 2437.0,
+   "channel_changed": false,
+   "ssid_changed": false,
+   "signal_dbm": {
+    "med": -35.0,
+    "min": -37.0,
+    "max": -34.0
+   },
+   "rx_mbps": {
+    "med": 72.2,
+    "min": 52.0,
+    "max": 72.2
+   },
+   "tx_mbps": {
+    "med": 72.2,
+    "min": 72.2,
+    "max": 72.2
+   },
+   "rtt_ms": {
+    "med": 14.988,
+    "min": 14.988,
+    "max": 14.988
+   },
+   "rcv_rtt_ms": {
+    "med": 137.028,
+    "min": 137.028,
+    "max": 137.028
+   },
+   "rcv_space": {
+    "med": 87752.0,
+    "min": 71987.0,
+    "max": 87752.0
+   },
+   "cwnd": {
+    "med": 10.0,
+    "min": 10.0,
+    "max": 10.0
+   },
+   "mss": 1436.0,
+   "retrans_total": null
+  },
+  "frames": 1166,
+  "fps": 19.449966252683797,
+  "gap_med_ms": 40.174007415771484,
+  "gap_p90_ms": 84.11478996276855,
+  "gap_max_ms": 1493.6158657073975,
+  "stalls_500ms": 1,
+  "drops": 0,
+  "size_med_kb": 19.16015625,
+  "kbps": 399.1891013314492,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 8.725,
+   "max": 51.395,
+   "mdev": 6.813
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 8.439,
+   "max": 24.289,
+   "mdev": 3.741
+  },
+  "cpu_max": 7.2,
+  "cpu_avg": 6.725,
+  "temp": "49.9'C",
+  "dirty": [],
+  "top": [
+   [
+    6.2,
+    "Xorg"
+   ],
+   [
+    6.1,
+    "python3"
+   ]
+  ]
+ },
+ {
+  "label": "프레임밖·폰원위치·배터리 2회차",
+  "at": "2026-09-05 16:09:48",
+  "host": "10.47.16.235",
+  "rcvbuf": null,
+  "ctx": {
+   "samples": 31,
+   "iface": "wlan0",
+   "ssid": "<핫스팟>",
+   "channel": 6,
+   "freq_mhz": 2437.0,
+   "channel_changed": false,
+   "ssid_changed": false,
+   "signal_dbm": {
+    "med": -34.0,
+    "min": -38.0,
+    "max": -33.0
+   },
+   "rx_mbps": {
+    "med": 72.2,
+    "min": 58.5,
+    "max": 72.2
+   },
+   "tx_mbps": {
+    "med": 72.2,
+    "min": 72.2,
+    "max": 72.2
+   },
+   "rtt_ms": {
+    "med": 8.131,
+    "min": 8.131,
+    "max": 8.131
+   },
+   "rcv_rtt_ms": {
+    "med": 111.048,
+    "min": 111.048,
+    "max": 111.048
+   },
+   "rcv_space": {
+    "med": 74668.0,
+    "min": 65518.0,
+    "max": 74668.0
+   },
+   "cwnd": {
+    "med": 10.0,
+    "min": 10.0,
+    "max": 10.0
+   },
+   "mss": 1436.0,
+   "retrans_total": null
+  },
+  "frames": 1156,
+  "fps": 19.28601127971156,
+  "gap_med_ms": 41.70417785644531,
+  "gap_p90_ms": 85.15262603759766,
+  "gap_max_ms": 1105.2377223968506,
+  "stalls_500ms": 1,
+  "drops": 0,
+  "size_med_kb": 15.5703125,
+  "kbps": 330.7597897160337,
+  "stream_ping": {
+   "loss": 0.833333,
+   "avg": 12.36,
+   "max": 75.487,
+   "mdev": 11.893
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 10.993,
+   "max": 21.621,
+   "mdev": 4.067
+  },
+  "cpu_max": 7.7,
+  "cpu_avg": 6.7,
+  "temp": "47.7'C",
+  "dirty": [],
+  "top": [
+   [
+    11.7,
+    "python3"
+   ],
+   [
+    5.9,
+    "x-terminal-emulator"
+   ]
+  ]
+ },
+ {
+  "label": "프레임안·폰원위치·배터리(A-B-A)",
+  "at": "2026-09-05 16:12:05",
+  "host": "10.47.16.235",
+  "rcvbuf": null,
+  "ctx": {
+   "samples": 31,
+   "iface": "wlan0",
+   "ssid": "<핫스팟>",
+   "channel": 6,
+   "freq_mhz": 2437.0,
+   "channel_changed": false,
+   "ssid_changed": false,
+   "signal_dbm": {
+    "med": -35.0,
+    "min": -37.0,
+    "max": -34.0
+   },
+   "rx_mbps": {
+    "med": 72.2,
+    "min": 52.0,
+    "max": 72.2
+   },
+   "tx_mbps": {
+    "med": 72.2,
+    "min": 65.0,
+    "max": 72.2
+   },
+   "rtt_ms": {
+    "med": 74.961,
+    "min": 74.961,
+    "max": 74.961
+   },
+   "rcv_rtt_ms": {
+    "med": 1539.56,
+    "min": 1539.56,
+    "max": 1539.56
+   },
+   "rcv_space": {
+    "med": 163905.0,
+    "min": 64624.0,
+    "max": 163905.0
+   },
+   "cwnd": {
+    "med": 10.0,
+    "min": 10.0,
+    "max": 10.0
+   },
+   "mss": 1436.0,
+   "retrans_total": null
+  },
+  "frames": 143,
+  "fps": 2.4185682589655473,
+  "gap_med_ms": 297.3271608352661,
+  "gap_p90_ms": 885.8697414398193,
+  "gap_max_ms": 1646.805763244629,
+  "stalls_500ms": 33,
+  "drops": 0,
+  "size_med_kb": 17.501953125,
+  "kbps": 46.92567651455723,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 155.44,
+   "max": 848.132,
+   "mdev": 155.368
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 47.629,
+   "max": 94.827,
+   "mdev": 26.396
+  },
+  "cpu_max": 7.5,
+  "cpu_avg": 7.325,
+  "temp": "46.6'C",
+  "dirty": [],
+  "top": [
+   [
+    18.4,
+    "claude"
+   ],
+   [
+    12.2,
+    "python3"
+   ]
+  ]
+ },
+ {
+  "label": "프레임밖·손으로 안테나 감쌈",
+  "at": "2026-09-05 16:14:52",
+  "host": "10.47.16.235",
+  "rcvbuf": null,
+  "ctx": {
+   "samples": 30,
+   "iface": "wlan0",
+   "ssid": "<핫스팟>",
+   "channel": 6,
+   "freq_mhz": 2437.0,
+   "channel_changed": false,
+   "ssid_changed": false,
+   "signal_dbm": {
+    "med": -35.0,
+    "min": -37.0,
+    "max": -34.0
+   },
+   "rx_mbps": {
+    "med": 72.2,
+    "min": 52.0,
+    "max": 72.2
+   },
+   "tx_mbps": {
+    "med": 72.2,
+    "min": 72.2,
+    "max": 72.2
+   },
+   "rtt_ms": {
+    "med": 9.792,
+    "min": 9.792,
+    "max": 9.792
+   },
+   "rcv_rtt_ms": {
+    "med": 215.318,
+    "min": 215.318,
+    "max": 215.318
+   },
+   "rcv_space": {
+    "med": 136142.0,
+    "min": 87461.0,
+    "max": 136142.0
+   },
+   "cwnd": {
+    "med": 10.0,
+    "min": 10.0,
+    "max": 10.0
+   },
+   "mss": 1436.0,
+   "retrans_total": null
+  },
+  "frames": 955,
+  "fps": 15.918192193263819,
+  "gap_med_ms": 43.8610315322876,
+  "gap_p90_ms": 115.41557312011719,
+  "gap_max_ms": 1485.9206676483154,
+  "stalls_500ms": 1,
+  "drops": 0,
+  "size_med_kb": 21.4658203125,
+  "kbps": 337.4715047280126,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 13.13,
+   "max": 107.534,
+   "mdev": 16.159
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 18.092,
+   "max": 86.842,
+   "mdev": 21.608
+  },
+  "cpu_max": 7.4,
+  "cpu_avg": 7.2,
+  "temp": "46.6'C",
+  "dirty": [],
+  "top": [
+   [
+    6.2,
+    "claude"
+   ],
+   [
+    6.2,
+    "claude"
+   ]
+  ]
+ },
+ {
+  "label": "사용자조건-미기재-09-05",
+  "at": "2026-09-05 16:17:48",
+  "host": "10.47.16.235",
+  "rcvbuf": null,
+  "ctx": {
+   "samples": 33,
+   "iface": "wlan0",
+   "ssid": "<핫스팟>",
+   "channel": 6,
+   "freq_mhz": 2437.0,
+   "channel_changed": false,
+   "ssid_changed": false,
+   "signal_dbm": {
+    "med": -35.0,
+    "min": -38.0,
+    "max": -33.0
+   },
+   "rx_mbps": {
+    "med": 72.2,
+    "min": 1.0,
+    "max": 72.2
+   },
+   "tx_mbps": {
+    "med": 72.2,
+    "min": 65.0,
+    "max": 72.2
+   },
+   "rtt_ms": {
+    "med": 10.465,
+    "min": 10.465,
+    "max": 10.465
+   },
+   "rcv_rtt_ms": {
+    "med": 159.977,
+    "min": 159.977,
+    "max": 159.977
+   },
+   "rcv_space": {
+    "med": 101218.0,
+    "min": 97692.0,
+    "max": 101218.0
+   },
+   "cwnd": {
+    "med": 10.0,
+    "min": 1.0,
+    "max": 10.0
+   },
+   "mss": 524.0,
+   "retrans_total": 3.0
+  },
+  "frames": 732,
+  "fps": 20.000078694748446,
+  "gap_med_ms": 38.76781463623047,
+  "gap_p90_ms": 91.86077117919922,
+  "gap_max_ms": 220.1554775238037,
+  "stalls_500ms": 0,
+  "drops": 2,
+  "size_med_kb": 18.37890625,
+  "kbps": 395.4514159862328,
+  "stream_ping": {
+   "loss": 38.3333,
+   "avg": 7.101,
+   "max": 36.457,
+   "mdev": 4.915
+  },
+  "idle_ping": {
+   "loss": 100.0,
+   "avg": null,
+   "max": null,
+   "mdev": null
+  },
+  "cpu_max": 7.9,
+  "cpu_avg": 7.325,
+  "temp": "49.9'C",
+  "dirty": [],
+  "top": [
+   [
+    12.3,
+    "claude"
+   ],
+   [
+    6.2,
+    "x-terminal-emulator"
+   ]
+  ]
+ },
+ {
+  "label": "촬영직전·배터리·프레임밖 09-05",
+  "at": "2026-09-05 16:29:18",
+  "host": "10.47.16.235",
+  "rcvbuf": null,
+  "ctx": {
+   "samples": 34,
+   "iface": "wlan0",
+   "ssid": "<핫스팟>",
+   "channel": 6,
+   "freq_mhz": 2437.0,
+   "channel_changed": false,
+   "ssid_changed": false,
+   "signal_dbm": {
+    "med": -35.0,
+    "min": -39.0,
+    "max": -33.0
+   },
+   "rx_mbps": {
+    "med": 72.2,
+    "min": 58.5,
+    "max": 72.2
+   },
+   "tx_mbps": {
+    "med": 72.2,
+    "min": 65.0,
+    "max": 72.2
+   },
+   "rtt_ms": {
+    "med": 10.826,
+    "min": 10.826,
+    "max": 1541.28
+   },
+   "rcv_rtt_ms": {
+    "med": 192.689,
+    "min": 163.068,
+    "max": 192.689
+   },
+   "rcv_space": {
+    "med": 91640.0,
+    "min": 79045.0,
+    "max": 93174.0
+   },
+   "cwnd": {
+    "med": 10.0,
+    "min": 1.0,
+    "max": 10.0
+   },
+   "mss": 1436.0,
+   "retrans_total": null
+  },
+  "frames": 815,
+  "fps": 21.766900481890342,
+  "gap_med_ms": 37.642478942871094,
+  "gap_p90_ms": 73.30083847045898,
+  "gap_max_ms": 1224.5447635650635,
+  "stalls_500ms": 1,
+  "drops": 2,
+  "size_med_kb": 15.3271484375,
+  "kbps": 318.3530251688543,
+  "stream_ping": {
+   "loss": 33.3333,
+   "avg": 103.915,
+   "max": 2535.707,
+   "mdev": 407.041
+  },
+  "idle_ping": {
+   "loss": 100.0,
+   "avg": null,
+   "max": null,
+   "mdev": null
+  },
+  "cpu_max": 7.1,
+  "cpu_avg": 6.775,
+  "temp": "47.7'C",
+  "dirty": [],
+  "top": [
+   [
+    17.6,
+    "claude"
+   ],
+   [
+    11.7,
+    "python3"
+   ]
+  ]
+ },
+ {
+  "label": "확장보드 교체 후·USB급전",
+  "at": "2026-09-05 18:33:32",
+  "host": "10.47.16.235",
+  "rcvbuf": null,
+  "ctx": {
+   "samples": 30,
+   "iface": "wlan0",
+   "ssid": "<핫스팟>",
+   "channel": 6,
+   "freq_mhz": 2437.0,
+   "channel_changed": false,
+   "ssid_changed": false,
+   "signal_dbm": {
+    "med": -33.0,
+    "min": -36.0,
+    "max": -33.0
+   },
+   "rx_mbps": {
+    "med": 72.2,
+    "min": 58.5,
+    "max": 72.2
+   },
+   "tx_mbps": {
+    "med": 72.2,
+    "min": 72.2,
+    "max": 72.2
+   },
+   "rtt_ms": {
+    "med": 5.83,
+    "min": 5.83,
+    "max": 5.83
+   },
+   "rcv_rtt_ms": {
+    "med": 174.76,
+    "min": 174.76,
+    "max": 174.76
+   },
+   "rcv_space": {
+    "med": 92505.0,
+    "min": 14600.0,
+    "max": 97665.0
+   },
+   "cwnd": {
+    "med": 10.0,
+    "min": 10.0,
+    "max": 10.0
+   },
+   "mss": 1436.0,
+   "retrans_total": null
+  },
+  "frames": 1434,
+  "fps": 23.94344945121865,
+  "gap_med_ms": 36.614179611206055,
+  "gap_p90_ms": 58.12501907348633,
+  "gap_max_ms": 1332.620620727539,
+  "stalls_500ms": 2,
+  "drops": 0,
+  "size_med_kb": 15.61181640625,
+  "kbps": 362.50297816498875,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 7.046,
+   "max": 42.961,
+   "mdev": 5.791
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 8.222,
+   "max": 16.677,
+   "mdev": 2.679
+  },
+  "cpu_max": 5.8,
+  "cpu_avg": 3.95,
+  "temp": "46.6'C",
+  "dirty": [],
+  "top": [
+   [
+    17.9,
+    "claude"
+   ],
+   [
+    11.9,
+    "python3"
+   ]
+  ]
+ },
+ {
+  "label": "공유기·배터리·프레임밖·1회차",
+  "at": "2026-09-07 16:21:10",
+  "host": "192.168.1.19",
+  "rcvbuf": null,
+  "ctx": {
+   "samples": 23,
+   "iface": "eth0",
+   "rtt_ms": {
+    "med": 2.073,
+    "min": 2.073,
+    "max": 2.073
+   },
+   "rcv_rtt_ms": {
+    "med": 135.862,
+    "min": 135.862,
+    "max": 135.862
+   },
+   "rcv_space": {
+    "med": 64307.0,
+    "min": 14600.0,
+    "max": 64307.0
+   },
+   "cwnd": {
+    "med": 10.0,
+    "min": 10.0,
+    "max": 10.0
+   },
+   "mss": 1436.0,
+   "retrans_total": null
+  },
+  "frames": 1249,
+  "fps": 27.774033698285994,
+  "gap_med_ms": 35.95161437988281,
+  "gap_p90_ms": 40.33708572387695,
+  "gap_max_ms": 70.08123397827148,
+  "stalls_500ms": 0,
+  "drops": 0,
+  "size_med_kb": 12.873046875,
+  "kbps": 357.84000756036494,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 2.822,
+   "max": 8.041,
+   "mdev": 1.516
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 2.847,
+   "max": 11.959,
+   "mdev": 2.239
+  },
+  "cpu_max": 4.3,
+  "cpu_avg": 3.65,
+  "temp": "45.0'C",
+  "dirty": [],
+  "top": [
+   [
+    12.1,
+    "claude"
+   ],
+   [
+    12.0,
+    "python3"
+   ]
+  ]
+ },
+ {
+  "label": "공유기·배터리·프레임밖·2회차",
+  "at": "2026-09-07 16:22:12",
+  "host": "192.168.1.19",
+  "rcvbuf": null,
+  "ctx": {
+   "samples": 23,
+   "iface": "eth0",
+   "rtt_ms": {
+    "med": 2.2,
+    "min": 2.2,
+    "max": 2.2
+   },
+   "rcv_rtt_ms": {
+    "med": 147.166,
+    "min": 147.166,
+    "max": 147.166
+   },
+   "rcv_space": {
+    "med": 65900.0,
+    "min": 14600.0,
+    "max": 65900.0
+   },
+   "cwnd": {
+    "med": 10.0,
+    "min": 10.0,
+    "max": 10.0
+   },
+   "mss": 1436.0,
+   "retrans_total": null
+  },
+  "frames": 1248,
+  "fps": 27.749358432014102,
+  "gap_med_ms": 35.98499298095703,
+  "gap_p90_ms": 39.93844985961914,
+  "gap_max_ms": 69.10061836242676,
+  "stalls_500ms": 0,
+  "drops": 0,
+  "size_med_kb": 12.8642578125,
+  "kbps": 357.2899837212303,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 2.812,
+   "max": 7.648,
+   "mdev": 1.655
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 2.389,
+   "max": 7.732,
+   "mdev": 1.215
+  },
+  "cpu_max": 9.9,
+  "cpu_avg": 8.3,
+  "temp": "45.5'C",
+  "dirty": [],
+  "top": [
+   [
+    30.3,
+    "claude"
+   ],
+   [
+    6.1,
+    "sshd-session"
+   ]
+  ]
+ },
+ {
+  "label": "공유기·배터리·프레임밖·3회차",
+  "at": "2026-09-07 16:23:13",
+  "host": "192.168.1.19",
+  "rcvbuf": null,
+  "ctx": {
+   "samples": 23,
+   "iface": "eth0",
+   "rtt_ms": {
+    "med": 4.647,
+    "min": 4.647,
+    "max": 4.647
+   },
+   "rcv_rtt_ms": {
+    "med": 140.974,
+    "min": 140.974,
+    "max": 140.974
+   },
+   "rcv_space": {
+    "med": 65895.0,
+    "min": 14600.0,
+    "max": 65895.0
+   },
+   "cwnd": {
+    "med": 10.0,
+    "min": 10.0,
+    "max": 10.0
+   },
+   "mss": 1436.0,
+   "retrans_total": null
+  },
+  "frames": 1247,
+  "fps": 27.75194989988997,
+  "gap_med_ms": 36.008238792419434,
+  "gap_p90_ms": 40.29488563537598,
+  "gap_max_ms": 66.08414649963379,
+  "stalls_500ms": 0,
+  "drops": 0,
+  "size_med_kb": 12.8662109375,
+  "kbps": 357.3428745768867,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 2.801,
+   "max": 8.621,
+   "mdev": 1.603
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 2.43,
+   "max": 5.853,
+   "mdev": 1.244
+  },
+  "cpu_max": 7.2,
+  "cpu_avg": 6.075,
+  "temp": "46.1'C",
+  "dirty": [],
+  "top": [
+   [
+    12.0,
+    "python3"
+   ],
+   [
+    6.0,
+    "claude"
+   ]
+  ]
+ },
+ {
+  "label": "체육관1021-착용자2m-1",
+  "at": "2026-10-21 11:13:02",
+  "host": "192.168.1.14",
+  "rcvbuf": null,
+  "ctx": {
+   "samples": 11,
+   "iface": "eth0",
+   "rtt_ms": {
+    "med": 201.242,
+    "min": 201.242,
+    "max": 201.242
+   },
+   "rcv_rtt_ms": {
+    "med": 3668.41,
+    "min": 3668.41,
+    "max": 3668.41
+   },
+   "rcv_space": {
+    "med": 64624.0,
+    "min": 14600.0,
+    "max": 89535.0
+   },
+   "cwnd": {
+    "med": 10.0,
+    "min": 10.0,
+    "max": 10.0
+   },
+   "mss": 1436.0,
+   "retrans_total": null
+  },
+  "frames": 18,
+  "fps": 0.8792304922034216,
+  "gap_med_ms": 1268.6989307403564,
+  "gap_p90_ms": 1747.5450038909912,
+  "gap_max_ms": 2259.571075439453,
+  "stalls_500ms": 15,
+  "drops": 0,
+  "size_med_kb": 20.41357421875,
+  "kbps": 19.014773597356122,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 361.42,
+   "max": 820.208,
+   "mdev": 151.023
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 11.812,
+   "max": 105.82,
+   "mdev": 18.36
+  },
+  "cpu_max": 5.2,
+  "cpu_avg": 3.625,
+  "temp": "47.7'C",
+  "dirty": [],
+  "top": [
+   [
+    11.9,
+    "python3"
+   ],
+   [
+    6.0,
+    "claude"
+   ]
+  ]
+ },
+ {
+  "label": "체육관1021-콘솔앞-1",
+  "at": "2026-10-21 11:25:21",
+  "host": "192.168.1.14",
+  "rcvbuf": null,
+  "ctx": {
+   "samples": 10,
+   "iface": "eth0",
+   "rtt_ms": {
+    "med": 4.229,
+    "min": 4.229,
+    "max": 4.229
+   },
+   "rcv_rtt_ms": {
+    "med": 94.266,
+    "min": 94.266,
+    "max": 94.266
+   },
+   "rcv_space": {
+    "med": 88834.0,
+    "min": 14600.0,
+    "max": 88834.0
+   },
+   "cwnd": {
+    "med": 10.0,
+    "min": 10.0,
+    "max": 10.0
+   },
+   "mss": 1436.0,
+   "retrans_total": null
+  },
+  "frames": 444,
+  "fps": 22.277666368064736,
+  "gap_med_ms": 36.791086196899414,
+  "gap_p90_ms": 75.44636726379395,
+  "gap_max_ms": 122.00117111206055,
+  "stalls_500ms": 0,
+  "drops": 0,
+  "size_med_kb": 28.78173828125,
+  "kbps": 642.6434830233623,
+  "stream_ping": {
+   "loss": 0.0,
+   "avg": 5.252,
+   "max": 17.547,
+   "mdev": 4.049
+  },
+  "idle_ping": {
+   "loss": 0.0,
+   "avg": 2.705,
+   "max": 11.896,
+   "mdev": 2.425
+  },
+  "cpu_max": 6.6,
+  "cpu_avg": 5.125,
+  "temp": "47.7'C",
+  "dirty": [],
+  "top": [
+   [
+    12.4,
+    "python3"
+   ],
+   [
+    6.2,
+    "claude"
+   ]
+  ]
+ }
+]

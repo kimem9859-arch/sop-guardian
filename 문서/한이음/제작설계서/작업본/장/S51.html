@@ -1,0 +1,28 @@
+<!--
+제목: 개발 환경 ② AI 개발 도구 도입
+구분: 본문
+산출물: 참조 — 개발 환경 및 설명
+질문: 왜 웹 대화형 AI가 아니라 프로젝트 안에서 일하는 AI 개발 도구를 썼나
+출처: [발표 부록 S28 웹 AI와의 차이 — 일하는 곳 · 읽는 것 · 하는 일 · 규칙 4행 · 「그래서 프로젝트 개발 도구로 도입 · 코드 · 문서 · 측정 기록을 한 저장소에서 함께 다룸」] [공식 문서 code.claude.com/docs/en/overview — 「코드베이스를 읽고, 파일을 고치고, 명령을 실행하는 에이전트형 코딩 도구」] [CLAUDE.md 머리 · §1 — 매 세션 자동으로 읽는 공유 규칙 · 스킬은 그 작업을 시작할 때 붙음] — 사용자 2026-10-20 「claude code 활용 … 부록 슬라이드 중 claude code 활용 슬라이드 내용을 일부 가져오는 것으로」 · 수치 결과(발표 S33)는 넣지 않음
+1차: 없음
+-->
+<style>
+[data-id="S51"] .tbl { flex: 1; }
+[data-id="S51"] .tbl th { font-size: 22px; padding: 12px 16px; }
+[data-id="S51"] .tbl th.cc { background: var(--navy); border-color: var(--navy); }
+[data-id="S51"] .tbl td { font-size: 21px; line-height: 1.45; padding: 18px 16px; vertical-align: middle; }
+[data-id="S51"] .tbl td.k { width: 170px; font-size: 24px; }
+[data-id="S51"] .tbl td.web { color: #4A4F59; }
+[data-id="S51"] .tbl td.cc, [data-id="S51"] .tbl tr:nth-child(even) td.cc { background: #EAF0FB; color: var(--navy); font-weight: 600; }
+[data-id="S51"] .cband > .v { font-size: 20px; line-height: 1.5; }
+</style>
+<p class="ask">대화창에서 답만 받는 AI가 아니라, 프로젝트 폴더 안에서 직접 일하는 AI 개발 도구를 썼다</p>
+<table class="tbl">
+<tr><th style="width:170px">구분</th><th>웹 대화형 AI</th><th class="cc">Claude Code(터미널)</th></tr>
+<tr><td class="k">일하는 곳</td><td class="web">브라우저 대화창에서 일한다.</td><td class="cc">내 컴퓨터의 프로젝트 폴더 안에서 일한다.</td></tr>
+<tr><td class="k">읽는 것</td><td class="web">사람이 붙여 넣은 글과 올린 파일만 읽는다.</td><td class="cc">프로젝트의 코드와 문서를 직접 열어 읽는다.</td></tr>
+<tr><td class="k">하는 일</td><td class="web">답을 글로 주고, 옮겨 붙이는 일은 사람이 한다.</td><td class="cc">파일을 고치고 명령을 실행해 시험한 뒤 기록(커밋)까지 남긴다.</td></tr>
+<tr><td class="k">규칙</td><td class="web">대화를 새로 열 때마다 처음부터 다시 설명한다.</td><td class="cc">공유 규칙 문서는 작업마다, 작업 절차서(스킬)는 그 작업을 시작할 때 스스로 읽는다.</td></tr>
+</table>
+<div class="cband"><div class="k" style="background:var(--main)">그래서</div><div class="v">코드, 문서, 측정 기록을 저장소에서 함께 다루는 개발 도구로 썼다.</div></div>
+<p class="cite">Claude Code: Anthropic의 에이전트형 코딩 도구. 공식 문서 풀이: 「코드베이스를 읽고, 파일을 고치고, 명령을 실행한다」(code.claude.com)</p>

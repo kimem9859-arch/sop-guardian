@@ -1,0 +1,33 @@
+<!--
+제목: 기능 처리도 ① 판정 · 개입 흐름
+구분: 본문
+산출물: 기능 처리도(기능 흐름도)(○)
+질문: 영상 한 장과 버튼 눌림 하나가 어떤 차례로 처리되나
+출처: [개발보고서 그림 5] [사실 누름 카메라 확인 — 정답 버튼을 누르기 2.0초 전~0.5초 뒤에 손이 안 보였으면 「카메라 미확인」 안내 + 결과창 집계 · D/config.py:226-234] [사실 소프트웨어 구성 블록 — 영상 처리 흐름 D/camera_thread.py:807-954] [사실 통신 경로 — 처리 스레드는 쌓인 장 중 최신 장만 받음 D/camera_thread.py:993]
+1차: 19
+-->
+<style>
+[data-id="S22"] .fig { width: 1030px; flex: none; }
+[data-id="S22"] .side { flex: 1; display: flex; flex-direction: column; gap: 16px; justify-content: center; }
+[data-id="S22"] .lg { display: flex; flex-direction: column; gap: 12px; font-size: 19px; line-height: 1.35; margin-top: 6px; }
+[data-id="S22"] .lg div { display: flex; align-items: center; gap: 10px; }
+[data-id="S22"] .ln { width: 40px; height: 0; border-top: 3px solid var(--navy); flex: none; }
+[data-id="S22"] .ln.d { border-top-style: dashed; }
+[data-id="S22"] .bd { width: 40px; height: 22px; border-radius: 6px; flex: none; }
+</style>
+<p class="ask">영상은 한 장마다 인식, 구역 판정, 순서 판정을 차례로 거치고, 버튼 눌림은 AI 없이 곧바로 판정으로 간다</p>
+<div class="row grow" style="gap:22px">
+  <div class="photo fig"><img src="../그림/재사용/그림5_시퀀스.jpg" alt="판정 개입 시퀀스"></div>
+  <div class="side">
+    <div class="box soft"><h4>그림 읽는 법</h4>
+      <div class="lg">
+        <div><span class="ln"></span>실선: 보내는 신호</div>
+        <div><span class="ln d"></span>점선: 돌아오는 응답</div>
+        <div><span class="bd" style="background:#FBE3A6"></span>노랑: 경고</div>
+        <div><span class="bd" style="background:#CDEBD5"></span>초록: 정상</div>
+        <div><span class="bd" style="background:#F6C9C6"></span>빨강: 차단</div>
+      </div></div>
+    <div class="box"><h4>최신 한 장만</h4><p>영상을 받는 쪽과 처리하는 쪽을 나눴다. 처리가 밀리면 쌓인 장은 버리고 최신 한 장만 판정한다.</p></div>
+    <div class="box orange"><h4>누름 카메라 확인</h4><p>누르기 2초 전부터 0.5초 뒤까지 그 버튼에서 손을 못 봤으면 단계는 넘기고 「카메라 미확인」으로 알린 뒤 결과창에 센다.</p></div>
+  </div>
+</div>

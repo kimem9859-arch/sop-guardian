@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>캡스톤 본선 발표</title>
+<link rel="stylesheet" href="../틀/포맷.css"><style>
+/* 본선판(설계서 §20) 전용 — 학과판 공유 틀(틀/포맷.css)은 건드리지 않는다 */
+.k-deck .cover .team-circle { width: fit-content; height: 104px; padding: 0 46px; border-radius: 999px; margin: 63.2px auto 53.6px; }   /* 팀명 KCPS = 알약 모양(사용자 B · 2026-10-17) — 원(134px)에 57.6px 글자가 안 들어가 옆으로 늘임 · 글자 크기 · 색은 틀 그대로 · 높이가 30.4px 줄어 위아래 여백을 15.2px 씩 더해 아래 줄 위치 유지 */
+.k-deck [data-id="S62"] .b62 { display: grid; grid-template-columns: 760px 880px; column-gap: 88px; height: 100%; align-items: center; }
+.k-deck [data-id="S62"] .b62-l { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; }
+.k-deck [data-id="S62"] .ring.k-ring3d { width: 470px; height: 436px; }
+.k-deck [data-id="S62"] .b62-cap { font-size: var(--fs-h4); font-weight: 800; line-height: 1.38; color: var(--ink); }
+.k-deck [data-id="S62"] .b62-cite { line-height: 1.45; color: var(--gray); max-width: 520px; }
+.k-deck [data-id="S62"] .b62-r { display: flex; flex-direction: column; gap: 14px; }
+.k-deck [data-id="S62"] .b62-shot { width: 880px; height: 450px; }
+.k-deck [data-id="S62"] .b62-shot img { object-position: 50% 17%; }
+.k-deck [data-id="S62"] .b62-why { margin-top: 0; gap: 12px; }
+.k-deck [data-id="S62"] .b62-why li { font-size: var(--fs-h4); }
+.k-deck [data-id="S63"] .b63 { display: grid; grid-template-columns: 612px minmax(0,1fr); column-gap: 64px; height: 100%; }
+.k-deck [data-id="S63"] .ai-photo { position: relative; width: 612px; height: 816px; border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-photo); background: var(--cream-deep); margin: 0; }
+.k-deck [data-id="S63"] .ai-photo img { width: 100%; height: 100%; display: block; }
+.k-deck [data-id="S63"] .ai-photo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.k-deck [data-id="S63"] .b63-r { display: flex; flex-direction: column; justify-content: center; gap: 26px; min-width: 0; }
+.k-deck [data-id="S63"] .b63-claim { font-size: 44px; line-height: 1.3; }
+.k-deck [data-id="S63"] .b63-flow { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.k-deck [data-id="S63"] .b63-flow > li { display: grid; grid-template-columns: 64px 150px minmax(0,1fr); column-gap: 18px; align-items: center; background: var(--white); border: 1px solid var(--gray-light); border-radius: var(--r-lg); padding: 12px 22px; }
+.k-deck [data-id="S63"] .b63-flow > li.key { border: 2px solid var(--orange); }
+.k-deck [data-id="S63"] .b63-ic svg { width: 56px; height: 56px; display: block; }
+.k-deck [data-id="S63"] .b63-flow > li > b { font-size: var(--fs-h4); font-weight: 800; color: var(--ink); }
+.k-deck [data-id="S63"] .b63-d { font-size: var(--fs-body); line-height: 1.35; color: var(--ink); }
+.k-deck [data-id="S63"] .b63-models { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin-top: 14px; }
+.k-deck [data-id="S63"] .b63-m { display: grid; grid-template-columns: 18px minmax(0,1fr); column-gap: 10px; row-gap: 2px; align-items: center; background: var(--cream); border-radius: var(--r-md); padding: 14px 16px; }
+.k-deck [data-id="S63"] .b63-m > :not(.b63-dot) { grid-column: 2; }
+.k-deck [data-id="S63"] .b63-dot { width: 16px; height: 16px; border-radius: 50%; grid-row: 1; }
+.k-deck [data-id="S63"] .b63-dot.btn { background: var(--orange); }
+.k-deck [data-id="S63"] .b63-dot.tool { background: #FACC15; }
+.k-deck [data-id="S63"] .b63-dot.hand { background: #22D3EE; }
+.k-deck [data-id="S63"] .b63-m b { font-size: var(--fs-h4); font-weight: 800; color: var(--ink); }
+.k-deck [data-id="S63"] .b63-m span { font-size: var(--fs-body); color: var(--ink); }
+.k-deck [data-id="S63"] .b63-m em { font-style: normal; font-size: var(--fs-h3); font-weight: 900; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.k-deck [data-id="S63"] .b63-m small { color: var(--gray); font-weight: 600; }
+.k-deck [data-id="S63"] .b63-gloss { margin-top: 2px; }
+.k-deck [data-id="S54"] .slide-body > .stack { justify-content: center !important; }
+.k-deck [data-id="S54"] .slide-body > .stack > .claim + * { margin-top: 14px; }
+.k-deck [data-id="S54"] .slide-body > .stack > :last-child { margin: 38px 0 0; }
+.k-deck [data-id="S54"] .k-flow4 { gap: 110px; }
+.k-deck [data-id="S54"] .k-emo2 .k-step { margin-top: 18px; }
+.k-deck [data-id="S44"] .k-s44b { gap: 56px; }
+.k-deck [data-id="S44"] .trigger { grid-template-columns: 734px minmax(0,1fr); }
+.k-deck [data-id="S44"] .k-rules2 .k-rule { grid-template-columns: 150px minmax(0,1fr); }
+.k-deck [data-id="S44"] .k-rule.lock > b { color: var(--ink); }
+.k-deck [data-id="S64"] .b64 { display: flex; flex-direction: column; justify-content: center; height: 100%; gap: 84px; }
+.k-deck [data-id="S64"] .b64-flow { position: relative; display: grid; grid-template-columns: 420px 234px 420px 234px 420px; grid-template-rows: 220px 200px; }
+.k-deck [data-id="S64"] .b64-st { display: flex; align-items: center; justify-content: center; gap: 26px; height: 220px; padding: 20px 30px; box-sizing: border-box; background: var(--white); border: 1px solid var(--gray-light); border-radius: var(--r-lg); box-shadow: var(--shadow-card); position: relative; z-index: 1; }
+.k-deck [data-id="S64"] .b64-st > div { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.k-deck [data-id="S64"] .b64-st b { font-size: 44px; font-weight: 800; color: var(--ink); line-height: 1.1; }
+.k-deck [data-id="S64"] .b64-st.ok b { color: var(--green); }
+.k-deck [data-id="S64"] .b64-st.warn b { color: var(--orange); }
+.k-deck [data-id="S64"] .b64-st.block b { color: var(--red); }
+.k-deck [data-id="S64"] .b64-st span { font-size: var(--fs-body); color: var(--ink); line-height: 1.35; }
+.k-deck [data-id="S64"] .b64-lamp { width: 72px; height: 180px; flex: none; }
+.k-deck [data-id="S64"] .b64-lamp .seg { fill: var(--cream-deep); stroke: var(--gray-light); stroke-width: 1.5; }
+.k-deck [data-id="S64"] .b64-lamp .seg.on.g { fill: var(--green); stroke: var(--green); }
+.k-deck [data-id="S64"] .b64-lamp .seg.on.y { fill: var(--orange); stroke: var(--orange); }
+.k-deck [data-id="S64"] .b64-lamp .seg.on.r { fill: var(--red); stroke: var(--red); }
+.k-deck [data-id="S64"] .b64-lamp .pole { fill: var(--gray); }
+.k-deck [data-id="S64"] .b64-ic { width: 72px; height: 72px; display: block; flex: none; fill: none; stroke: var(--orange); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.k-deck [data-id="S64"] .b64-ic .fg { stroke-width: 8; }
+.k-deck [data-id="S64"] .b64-ic .f { fill: var(--orange); stroke: none; }
+.k-deck [data-id="S64"] .b64-ic .lt { fill: var(--orange-light); stroke-width: 3; }
+.k-deck [data-id="S64"] .b64-ic .ok { fill: var(--green); stroke: none; }
+.k-deck [data-id="S64"] .b64-back { position: absolute; left: 0; top: 220px; width: 1728px; height: 200px; overflow: visible; z-index: 0; }
+.k-deck [data-id="S64"] .b64-back path { fill: none; stroke: var(--gray); stroke-width: 3; stroke-dasharray: 10 8; }
+.k-deck [data-id="S64"] .b64-back .ah { fill: var(--gray); stroke: none; }
+.k-deck [data-id="S64"] .b64-back text { font-size: 24px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: var(--cream); stroke-width: 8px; }
+.k-deck [data-id="S64"] .b64-more { list-style: none; margin: 0 auto; padding: 22px 0; display: flex; justify-content: center; width: fit-content; background: var(--white); border: 1px solid var(--gray-light); border-radius: var(--r-lg); box-shadow: var(--shadow-card); }   /* 아래 셋 = 가운데 한데 모은 그대로 큰 흰 카드 하나(사용자 2026-10-18 · 칸마다 카드 → 한 카드) */
+.k-deck [data-id="S64"] .b64-more li { display: flex; align-items: center; gap: 18px; padding: 4px 48px; }
+.k-deck [data-id="S64"] .b64-more li + li { border-left: 1px solid var(--gray-light); }
+.k-deck [data-id="S64"] .b64-more li > div { display: flex; flex-direction: column; gap: 4px; }
+.k-deck [data-id="S64"] .b64-more b { font-size: var(--fs-h4); font-weight: 800; color: var(--ink); }
+.k-deck [data-id="S64"] .b64-more .note { font-size: 24px; color: var(--ink); }
+.k-deck [data-id="S64"] .b64-go { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.k-deck [data-id="S64"] .b64-go .to { width: 120px; }
+.k-deck [data-id="S64"] .b64-go .note, .k-deck [data-id="S64"] .b64-rel .note { font-size: 24px; font-weight: 700; color: var(--ink); }
+.k-deck [data-id="S64"] .b64-rel { grid-row: 2; display: flex; align-items: center; justify-content: center; gap: 14px; align-self: start; margin-top: 30px; height: 98px; padding: 0 24px; background: var(--cream); position: relative; z-index: 1; }
+.k-deck [data-id="S64"] .b64-rel.r1 { grid-column: 3; }
+.k-deck [data-id="S64"] .b64-rel.r2 { grid-column: 5; justify-self: start; margin-left: 55px; }
+.k-deck [data-id="S64"] .b64-rel .b64-ic { width: 64px; height: 64px; }
+.k-deck [data-id="S09"] .duo { grid-template-columns: 700px minmax(0,1fr); column-gap: 80px; }
+.k-deck [data-id="S09"] .b09-r { display: flex; flex-direction: column; gap: 28px; }
+.k-deck [data-id="S09"] .claim.k-hero56.b09-one { font-size: 64px; white-space: nowrap; }
+.k-deck [data-id="S09"] .b09-goal { font-size: var(--fs-h3); font-weight: 600; line-height: 1.45; color: var(--ink); }
+.k-deck [data-id="S12"] .hw-fix .sys { grid-template-columns: 1.5fr 170px 1.2fr 140px 1fr 110px 0.8fr; }
+.k-deck [data-id="S12"] .hw-fix .node.pic.glass { border: 2px solid var(--orange); }
+.k-deck [data-id="S12"] .hw-fix .node.pic.glass .part { height: 236px; }
+.k-deck [data-id="S12"] .hw-fix .node.pic.glass h3 { font-size: var(--fs-h3); }
+.k-deck [data-id="S12"] .hw-fix .sys > .to-wrap.hw-out { transform: translateY(84px); }
+.k-deck [data-id="S12"] .hw-fix .stack.hw-tall { transform: translateY(104px); }
+.k-deck [data-id="S12"] .hw-fix .node.pic.glass .part img { object-fit: cover; }
+.k-deck [data-id="S62"] .b62-shot { margin-bottom: 12px; }
+</style>
+<style>
+/* 장 애니메이션(본선판 · 설계서 §20-22) — 장에 들어오면 카드가 거의 다 들어온 뒤(약 1.3초) 한 번 · 끝 모습 = 정지 화면 · 모션 줄임이면 없음 */
+.k-deck [data-id="S12"] .k12-dot { position: absolute; left: 0; top: 50%; width: 16px; height: 16px; margin-top: -8px; box-sizing: border-box; border-radius: 50%; background: var(--orange); border: 3px solid var(--white); box-shadow: 0 2px 4px rgba(43, 43, 43, 0.3); opacity: 0; pointer-events: none; }   /* 신호 구슬 — 주황 선 위에서 보이게 흰 테두리 */
+.k-deck [data-id="S12"] .k12-draw { opacity: 0; }   /* 그려지는 사본은 애니 동안만 — 끝나면 원래 선(머리 포함)만 남아 두 겹이 되지 않게 */
+.k-deck [data-id="S64"] .b64-back mask path { fill: none; stroke: #fff; stroke-width: 28px; stroke-dasharray: none; stroke-linecap: square; }   /* 점선 스타일(.b64-back path)이 가면 선에 먹지 않게 */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes kDrawX { from { clip-path: inset(-40px 100% -40px -40px); } to { clip-path: inset(-40px -40px -40px -40px); } }
+  @keyframes kDrawUpLocal { from { clip-path: inset(100% -40px -40px -40px); } to { clip-path: inset(-40px -40px -40px -40px); } }
+  @keyframes kLine { from { stroke-dasharray: 1 2; stroke-dashoffset: 1.05; } to { stroke-dasharray: 1 2; stroke-dashoffset: 0; } }
+  @keyframes kFade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes kRise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes kPop { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
+  @keyframes kPulse { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.8); } }
+  /* 구슬은 화살표 머리(세모) 앞에서 멈춤(사용자 2026-10-18) — 오른쪽 머리 = 끝에서 12px · 왼쪽 머리(양쪽 화살표) = 처음 12px · 구슬 16px + 틈 4px */
+  @keyframes k12Dot { 0% { left: 0; opacity: 0; } 12%, 88% { opacity: 1; } 100% { left: calc(100% - 32px); opacity: 0; } }
+  @keyframes k12DotBoth { 0% { left: 16px; opacity: 0; } 8% { opacity: 1; } 46%, 54% { left: calc(100% - 32px); } 92% { opacity: 1; } 100% { left: 16px; opacity: 0; } }
+  @keyframes kKeep { from, to { opacity: 1; } }
+  @keyframes k64On { from { fill: var(--cream-deep); stroke: var(--gray-light); } }
+  @keyframes k64Alarm { 0%, 40%, 80% { fill: var(--cream-deep); stroke: var(--gray-light); } 20%, 60%, 100% { fill: var(--red); stroke: var(--red); } }
+  @keyframes k64Blink { 0%, 100% { opacity: 1; } 30% { opacity: 0.25; } 60% { opacity: 1; } 80% { opacity: 0.5; } }
+
+  /* 4장 H/W — 글라스 → 엣지(WiFi) → 엣지 아래 줄(줄기 → 가로 → 가지) → 엣지 오른쪽(아두이노 → 릴레이 → 타워램프) · 카드 파동 없음 · 화살표 그리기 약 1.5배 느리게(사용자 2026-10-18) · 약 6.3초 */
+  .k-deck .slide.active[data-id="S12"] .k12-a1 .to-lab { animation: kFade 0.4s 1.3s ease-out backwards; }
+  .k-deck .slide.active[data-id="S12"] .k12-a1 .to { animation: kDrawX 0.5s 1.3s cubic-bezier(0.65, 0, 0.35, 1) backwards; }
+  .k-deck .slide.active[data-id="S12"] .k12-a1 .k12-dot { animation: k12DotBoth 1.3s 1.8s cubic-bezier(0.45, 0, 0.25, 1); }
+  .k-deck .slide.active[data-id="S12"] .k12-draw { animation: kKeep 3.7s; }
+  .k-deck .slide.active[data-id="S12"] .k12-c1 { animation: kLine 0.3s 2.45s ease-in backwards; }
+  .k-deck .slide.active[data-id="S12"] .k12-c2 { animation: kLine 0.5s 2.75s cubic-bezier(0.45, 0, 0.25, 1) backwards; }
+  .k-deck .slide.active[data-id="S12"] .k12-c3 { animation: kLine 0.3s 3.25s ease-out backwards; }
+  .k-deck .slide.active[data-id="S12"] .k12-o2 { animation: kFade 0.01s 3.25s backwards; }
+  .k-deck .slide.active[data-id="S12"] .k12-o1, .k-deck .slide.active[data-id="S12"] .k12-o3 { animation: kFade 0.15s 3.55s backwards; }
+  .k-deck .slide.active[data-id="S12"] .bus-lab { animation: kFade 0.4s 3.25s ease-out backwards; }
+  .k-deck .slide.active[data-id="S12"] .k12-a2 .to-lab { animation: kFade 0.4s 3.7s ease-out backwards; }
+  .k-deck .slide.active[data-id="S12"] .k12-a2 .to { animation: kDrawX 0.45s 3.7s cubic-bezier(0.65, 0, 0.35, 1) backwards; }
+  .k-deck .slide.active[data-id="S12"] .k12-a2 .k12-dot { animation: k12Dot 0.6s 4.15s cubic-bezier(0.45, 0, 0.25, 1); }
+  .k-deck .slide.active[data-id="S12"] .k12-a3 .to-lab { animation: kFade 0.4s 4.8s ease-out backwards; }
+  .k-deck .slide.active[data-id="S12"] .k12-a3 .to { animation: kDrawX 0.45s 4.8s cubic-bezier(0.65, 0, 0.35, 1) backwards; }
+  .k-deck .slide.active[data-id="S12"] .k12-a3 .k12-dot { animation: k12Dot 0.6s 5.25s cubic-bezier(0.45, 0, 0.25, 1); }
+  .k-deck .slide.active[data-id="S12"] .k12-a4 .to { animation: kDrawUpLocal 0.4s 5.9s cubic-bezier(0.65, 0, 0.35, 1) backwards; }
+
+  /* 5장 S/W와 AI — 버튼 상자 B2 → B3 → B4 → 렌치 → 손목에서 손끝으로 뼈대(약 3.7초) · 오른쪽 점이 같은 때 뛴다 */
+  .k-deck .slide.active[data-id="S63"] .k63-box { animation: kLine 0.4s 1.4s cubic-bezier(0.65, 0, 0.35, 1) backwards; }
+  .k-deck .slide.active[data-id="S63"] .k63-tag { transform-box: fill-box; transform-origin: left bottom; animation: kRise 0.3s 1.7s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .k-deck .slide.active[data-id="S63"] .k63-2 .k63-box { animation-delay: 1.65s; }
+  .k-deck .slide.active[data-id="S63"] .k63-2 .k63-tag { animation-delay: 1.95s; }
+  .k-deck .slide.active[data-id="S63"] .k63-3 .k63-box { animation-delay: 1.9s; }
+  .k-deck .slide.active[data-id="S63"] .k63-3 .k63-tag { animation-delay: 2.2s; }
+  .k-deck .slide.active[data-id="S63"] .k63-4 .k63-box { animation-duration: 0.5s; animation-delay: 2.25s; }
+  .k-deck .slide.active[data-id="S63"] .k63-4 .k63-tag { animation-delay: 2.65s; }
+  .k-deck .slide.active[data-id="S63"] .k63-bone { animation: kLine 0.22s calc(2.75s + var(--d) * 0.13s) ease-out backwards; }
+  .k-deck .slide.active[data-id="S63"] .k63-joint { transform-box: fill-box; transform-origin: center; animation: kPop 0.2s calc(2.69s + var(--d) * 0.13s) cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .k-deck .slide.active[data-id="S63"] .b63-dot.btn { animation: kPulse 0.5s 1.4s ease-out; }
+  .k-deck .slide.active[data-id="S63"] .b63-dot.tool { animation: kPulse 0.5s 2.25s ease-out; }
+  .k-deck .slide.active[data-id="S63"] .b63-dot.hand { animation: kPulse 0.5s 2.75s ease-out; }
+
+  /* 9장 — 공통 틀의 카드 그림자 정착(drop-shadow 필터)을 뺌: 해제 글 뒤 배경색 네모에 그림자가 생겨 보였다 · 정지 화면 · PPTX 와 같아짐 */
+  .k-deck .slide.active[data-id="S64"] .slide-body > .b64 { animation-name: bodyItemEnter; }
+  /* 9장 최종 기능 — 정상 → 머뭇거림 → 경고 → 누름 → 차단 → 해제 → 다시 정상 → 함께 동작 · 화살표 · 점선 약 1.5배 느리게(사용자 2026-10-18) · 약 7.3초 */
+  .k-deck .slide.active[data-id="S64"] .b64-st.ok .seg.on { animation: k64On 0.35s 1.3s ease-out backwards, k64Blink 0.6s 6.35s ease-in-out; }
+  .k-deck .slide.active[data-id="S64"] .k64-g1 .b64-ic, .k-deck .slide.active[data-id="S64"] .k64-g1 .note { animation: kRise 0.3s 1.7s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .k-deck .slide.active[data-id="S64"] .k64-g1 .to { animation: kDrawX 0.6s 1.8s cubic-bezier(0.65, 0, 0.35, 1) backwards; }
+  .k-deck .slide.active[data-id="S64"] .b64-st.warn .seg.on { animation: k64On 0.35s 2.45s ease-out backwards; }
+  .k-deck .slide.active[data-id="S64"] .k64-g2 .b64-ic, .k-deck .slide.active[data-id="S64"] .k64-g2 .note { animation: kRise 0.3s 2.85s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .k-deck .slide.active[data-id="S64"] .k64-g2 .to { animation: kDrawX 0.6s 2.95s cubic-bezier(0.65, 0, 0.35, 1) backwards; }
+  .k-deck .slide.active[data-id="S64"] .b64-st.block .seg.on { animation: k64Alarm 0.6s 3.6s linear backwards; }
+  .k-deck .slide.active[data-id="S64"] .k64-m1 { animation: kLine 0.45s 4.25s ease-in backwards; }
+  .k-deck .slide.active[data-id="S64"] .b64-rel { animation: kPop 0.3s 4.6s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .k-deck .slide.active[data-id="S64"] .k64-m3 { animation: kLine 0.45s 4.95s ease-in backwards; }
+  .k-deck .slide.active[data-id="S64"] .k64-m4 { animation: kLine 1.4s 4.95s cubic-bezier(0.45, 0, 0.25, 1) backwards; }
+  .k-deck .slide.active[data-id="S64"] .b64-more { animation: kRise 0.45s 6.5s cubic-bezier(0.16, 1, 0.3, 1) backwards; }   /* 큰 카드가 올라오고 안의 셋이 차례로 */
+  .k-deck .slide.active[data-id="S64"] .b64-more li { animation: kFade 0.4s 6.65s ease-out backwards; }
+  .k-deck .slide.active[data-id="S64"] .b64-more li:nth-child(2) { animation-delay: 6.8s; }
+  .k-deck .slide.active[data-id="S64"] .b64-more li:nth-child(3) { animation-delay: 6.95s; }
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="nav-hint" id="navHint">Space / → 다음 · ← 이전 · F 전체 화면 · Home/End 처음/끝</div>
+<div class="stage k-deck">
+<section class="slide cover active" data-id="S02" data-kind="표지">
+    <div class="left">
+      <div class="course">2026학년도 융합프로젝트실습</div>
+      <div class="team-circle">KCPS</div>
+      <div class="dept">반도체시스템과</div>
+      <div class="prof">지도교수 &nbsp; 허주회</div>
+      <div class="class">2학년 B반</div>
+      <div class="members">
+        <span>김응민</span><span>김동현</span><span>김선원</span><span>이재모</span>
+        <span>신희재</span><span>김태현</span><span>천희동</span><span>박송빈</span><span>김기하</span>
+      </div>
+      <div class="date note">2026. 10. 23.</div>
+    </div>
+    <div class="right" data-allow-overflow>
+      <img class="k-logo" src="../자산/그림/학교로고-표지.png" alt="한국폴리텍대학 청주캠퍼스 로고">
+      <div class="tags"><span># Vision AI</span><span># Edge AI</span><span># Wearable</span></div>
+      <h1 class="cover-title">작업자 휴먼 에러<br>사전 예방 안전 시스템</h1>
+      <div class="footer-text note">한국폴리텍대학 청주캠퍼스 &nbsp;|&nbsp; Cheongju Campus of Korea Polytechnic University</div>
+    </div>
+  </section>
+<section class="slide" data-id="S62" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">Ⅰ</div>
+        <div class="title-group"><h2 class="slide-title">문제와 필요성</h2><div class="eng note">OVERVIEW · PROBLEM &amp; NEED</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="b62">
+          <div class="b62-l">
+            <figure class="ring k-ring3d k-fill07"><img src="../자산/차트/S07-비정형작업-입체-바탕.svg" alt="입체 도넛 — 54%"><img class="k-fill" src="../자산/차트/S07-비정형작업-입체-채움.svg" alt="" aria-hidden="true"><div class="n risk"><span class="pre">약</span>54<span class="u">%</span></div></figure>
+            <p class="b62-cap">국내 제조업 끼임 사망사고 중<br>수리 · 정비 · 청소 같은<br>비정형 작업에서 일어난 비율</p>
+            <p class="cite b62-cite">출처 — 한국산업안전보건공단 · 중대재해조사 보고서 272건 분석 · 반도체가 아닌 제조업 전체</p>
+          </div>
+          <div class="b62-r">
+            <figure class="shot b62-shot"><img src="../자산/사진/S08-생성형-필요성.jpg" alt="장비 조작 패널의 버튼을 잘못 눌러 타워램프 적색 경보가 켜지자 당황한 방진복 작업자"><span class="ai-mark note">생성형 AI로 제작</span></figure>
+            <p class="claim k-hero56">사람이 놓칠 수 있는 정비 절차</p>
+            <ul class="k-prin b62-why"><li>장비 정비 때는 사람이 안전 잠금(인터락)을 풀고 직접 접근할 수 있다</li><li>조작 순서가 맞는지 확인해 주는 장치는 없다</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S09" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">Ⅰ</div>
+        <div class="title-group"><h2 class="slide-title">목표</h2><div class="eng note">OVERVIEW · GOAL</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="duo">
+          <figure class="shot "><img src="../자산/사진/S09-생성형-목표.jpg" alt="스마트 글라스 카메라가 손을 보고, 버튼을 누르기 직전에 타워램프 황색 경고가 켜진 방진복 작업자"><span class="ai-mark note">생성형 AI로 제작</span></figure>
+          <div class="b09-r"><p class="claim k-hero56 b09-one">버튼을 누르기 직전, 순서 위반 차단</p><p class="b09-goal">안전 잠금이 풀린 정비 중에도 작업자를 지키는 안전 수단</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S12" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">Ⅱ</div>
+        <div class="title-group"><h2 class="slide-title">H/W 전체 구조</h2><div class="eng note">SYSTEM · HARDWARE</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body mid-y">
+        <div class="hwmap hw-fix k-v48">
+          <div class="sys pic">
+            <div class="node pic glass"><div class="part"><img src="../자산/사진/부품-글라스.jpg" alt="스마트 글라스"></div><h3>스마트 글라스</h3><p class="note">카메라 · 마이크 · 스피커</p></div>
+            <div class="to-wrap k12-a1"><span class="to-lab note">WiFi · 공유기 경유<br>영상 · 음성</span><span class="to both"><i class="k12-dot"></i></span></div>
+            <div class="node pic "><div class="part"><img src="../자산/사진/부품-엣지.jpg" alt="엣지 컴퓨터 실물 — 케이스에 넣은 라즈베리파이 5"></div><h3>엣지 컴퓨터</h3><p class="note">라즈베리파이 5 · 8GB + <span style="white-space: nowrap">Hailo-8</span></p></div>
+            <div class="to-wrap k12-a2"><span class="to-lab note">USB 시리얼<br>115200 bps</span><span class="to "><i class="k12-dot"></i></span></div>
+            <div class="node pic "><div class="part"><img src="../자산/사진/부품-아두이노.jpg" alt="아두이노 UNO R4 실물"></div><h3>아두이노</h3><p class="note">UNO R4</p></div>
+            <div class="to-wrap hw-out k12-a3"><span class="to-lab note">디지털 출력</span><span class="to "><i class="k12-dot"></i></span></div>
+            <div class="stack hw-tall" style="gap: 14px"><div class="node pic relay"><div class="part"><img src="../자산/사진/부품-릴레이.jpg" alt="인터락 — 8채널 릴레이 모듈 실물"></div><h3>릴레이</h3><p class="note">8채널 · 인터락</p></div><div class="to-wrap hw-12v k12-a4"><span class="to up"></span></div><div class="node pic tower"><div class="part"><img src="../자산/사진/부품-타워램프.jpg" alt="타워램프"></div><h3>타워램프</h3><p class="note">부저 내장</p></div></div>
+          </div>
+          <div class="hw-bus"><svg viewBox="0 0 1728 80" aria-hidden="true"><defs><marker id="bo" viewBox="0 0 10 10" refX="0" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--orange)"/></marker></defs><g style="fill: none; stroke: var(--orange); stroke-width: 3"><path d="M780 17 V34" marker-start="url(#bo)" class="k12-o1"/><path d="M371 34 H1051" class="k12-o2"/><path d="M371 49 V61" class="k12-o3" marker-start="url(#bo)" marker-end="url(#bo)"/><path d="M711 34 V76" class="k12-o3"/><path d="M1051 49 V61" class="k12-o3" marker-start="url(#bo)" marker-end="url(#bo)"/></g><g class="k12-draw" style="fill: none; stroke: var(--orange); stroke-width: 3"><path d="M780 17 V34" pathLength="1" class="k12-c1"/><path d="M780 34 H371" pathLength="1" class="k12-c2"/><path d="M780 34 H1051" pathLength="1" class="k12-c2"/><path d="M371 49 V61" pathLength="1" class="k12-c3"/><path d="M711 34 V76" pathLength="1" class="k12-c3"/><path d="M1051 49 V61" pathLength="1" class="k12-c3"/></g></svg><span class="bus-lab to-lab note" style="left: 384px">화면 출력 · 터치 입력</span><span class="bus-lab to-lab note" style="left: 724px">디지털 입력 GPIO</span><span class="bus-lab to-lab note" style="left: 1064px">LAN</span>
+            <div class="hw-under" style="left: 221px"><div class="node pic "><div class="part"><img src="../자산/사진/부품-터치화면-실물.jpg" alt="터치 화면 실물 — 콘솔에 단 10.5인치 화면"></div><h3>터치 화면</h3><p class="note">10.5인치</p></div></div>
+            <div class="hw-under" style="left: 561px"><div class="node pic "><div class="part"><img src="../자산/사진/부품-버튼.jpg" alt="버튼 5개"></div><h3>버튼 5개</h3><p class="note">B1~B4 + 비상정지</p></div></div>
+            <div class="hw-under" style="left: 901px"><div class="node pic "><div class="part"><img src="../자산/사진/부품-음성파이.jpg" alt="음성 파이 실물 — 라즈베리파이 5"></div><h3>음성 파이</h3><p class="note">라즈베리파이 5 · 음성 답변용</p></div></div>
+          </div>
+        </div>
+        <div class="gloss note" style="margin-top: 22px"><span class="g-lab">풀이</span><span>GPIO = 라즈베리파이가 버튼 눌림을 전기 신호로 읽는 입출력 핀</span><span>LAN = 근거리 통신망 · 엣지 컴퓨터와 음성 파이를 케이블로 연결</span></div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S63" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">Ⅱ</div>
+        <div class="title-group"><h2 class="slide-title">S/W와 AI 모델</h2><div class="eng note">SYSTEM · SOFTWARE &amp; AI</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="b63">
+          <figure class="ai-photo"><img src="../자산/사진/SW-AI모델-휴대폰.jpg" alt="손 · 렌치 · 버튼이 함께 보이는 휴대폰 사진 위에 그린 시연 모델 검출 결과"><svg viewBox="0 0 768 1024" aria-hidden="true"><g class="k63-det k63-4"><rect x="30" y="200" width="338" height="736" rx="6" style="fill: none; stroke: #FACC15; stroke-width: 5" pathLength="1" class="k63-box"/><g class="k63-tag"><rect x="30" y="938" width="130" height="34" rx="5" style="fill: #FACC15"/><text x="40" y="964" style="font-size: 26px; font-weight: 800; fill: var(--ink)">렌치 0.94</text></g></g><g class="k63-det k63-2"><rect x="641" y="115" width="86" height="91" rx="4" style="fill: none; stroke: var(--orange); stroke-width: 4" pathLength="1" class="k63-box"/><g class="k63-tag"><rect x="641" y="79" width="112" height="34" rx="5" style="fill: var(--orange)"/><text x="649" y="105" style="font-size: 26px; font-weight: 800; fill: var(--white)">B3 0.96</text></g></g><g class="k63-det k63-3"><rect x="600" y="617" width="74" height="72" rx="4" style="fill: none; stroke: var(--orange); stroke-width: 4" pathLength="1" class="k63-box"/><g class="k63-tag"><rect x="600" y="581" width="112" height="34" rx="5" style="fill: var(--orange)"/><text x="608" y="607" style="font-size: 26px; font-weight: 800; fill: var(--white)">B4 0.92</text></g></g><g class="k63-det k63-1"><rect x="104" y="94" width="98" height="96" rx="4" style="fill: none; stroke: var(--orange); stroke-width: 4" pathLength="1" class="k63-box"/><g class="k63-tag"><rect x="104" y="58" width="112" height="34" rx="5" style="fill: var(--orange)"/><text x="112" y="84" style="font-size: 26px; font-weight: 800; fill: var(--white)">B2 0.94</text></g></g><g style="stroke-linecap: round"><line x1="285" y1="820" x2="402" y2="718" pathLength="1" class="k63-bone" style="--d: 0; stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="285" y1="820" x2="402" y2="718" pathLength="1" class="k63-bone" style="--d: 0; stroke: #22D3EE; stroke-width: 3.5"/><line x1="402" y1="718" x2="440" y2="596" pathLength="1" class="k63-bone" style="--d: 1; stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="402" y1="718" x2="440" y2="596" pathLength="1" class="k63-bone" style="--d: 1; stroke: #22D3EE; stroke-width: 3.5"/><line x1="440" y1="596" x2="436" y2="485" pathLength="1" class="k63-bone" style="--d: 2; stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="440" y1="596" x2="436" y2="485" pathLength="1" class="k63-bone" style="--d: 2; stroke: #22D3EE; stroke-width: 3.5"/><line x1="436" y1="485" x2="430" y2="412" pathLength="1" class="k63-bone" style="--d: 3; stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="436" y1="485" x2="430" y2="412" pathLength="1" class="k63-bone" style="--d: 3; stroke: #22D3EE; stroke-width: 3.5"/><line x1="285" y1="820" x2="338" y2="523" pathLength="1" class="k63-bone" style="--d: 0; stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="285" y1="820" x2="338" y2="523" pathLength="1" class="k63-bone" style="--d: 0; stroke: #22D3EE; stroke-width: 3.5"/><line x1="338" y1="523" x2="326" y2="441" pathLength="1" class="k63-bone" style="--d: 1; stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="338" y1="523" x2="326" y2="441" pathLength="1" class="k63-bone" style="--d: 1; stroke: #22D3EE; stroke-width: 3.5"/><line x1="326" y1="441" x2="324" y2="408" pathLength="1" class="k63-bone" style="--d: 2; stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="326" y1="441" x2="324" y2="408" pathLength="1" class="k63-bone" style="--d: 2; stroke: #22D3EE; stroke-width: 3.5"/><line x1="324" y1="408" x2="330" y2="379" pathLength="1" class="k63-bone" style="--d: 3; stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="324" y1="408" x2="330" y2="379" pathLength="1" class="k63-bone" style="--d: 3; stroke: #22D3EE; stroke-width: 3.5"/><line x1="338" y1="523" x2="260" y2="547" pathLength="1" class="k63-bone" style="--d: 1; stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="338" y1="523" x2="260" y2="547" pathLength="1" class="k63-bone" style="--d: 1; stroke: #22D3EE; stroke-width: 3.5"/><line x1="260" y1="547" x2="242" y2="479" pathLength="1" class="k63-bone" style="--d: 2; stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="260" y1="547" x2="242" y2="479" pathLength="1" class="k63-bone" style="--d: 2; stroke: #22D3EE; stroke-width: 3.5"/><line x1="242" y1="479" x2="234" y2="446" pathLength="1" class="k63-bone" style="--d: 3; stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="242" y1="479" x2="234" y2="446" pathLength="1" class="k63-bone" style="--d: 3; stroke: #22D3EE; stroke-width: 3.5"/><line x1="234" y1="446" x2="224" y2="434" pathLength="1" class="k63-bone" style="--d: 4; stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="234" y1="446" x2="224" y2="434" pathLength="1" class="k63-bone" style="--d: 4; stroke: #22D3EE; stroke-width: 3.5"/><line x1="260" y1="547" x2="209" y2="591" pathLength="1" class="k63-bone" style="--d: 2; stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="260" y1="547" x2="209" y2="591" pathLength="1" class="k63-bone" style="--d: 2; stroke: #22D3EE; stroke-width: 3.5"/><line x1="209" y1="591" x2="183" y2="538" pathLength="1" class="k63-bone" style="--d: 2; stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="209" y1="591" x2="183" y2="538" pathLength="1" class="k63-bone" style="--d: 2; stroke: #22D3EE; stroke-width: 3.5"/><line x1="183" y1="538" x2="185" y2="516" pathLength="1" class="k63-bone" style="--d: 3; stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="183" y1="538" x2="185" y2="516" pathLength="1" class="k63-bone" style="--d: 3; stroke: #22D3EE; stroke-width: 3.5"/><line x1="185" y1="516" x2="182" y2="508" pathLength="1" class="k63-bone" style="--d: 4; stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="185" y1="516" x2="182" y2="508" pathLength="1" class="k63-bone" style="--d: 4; stroke: #22D3EE; stroke-width: 3.5"/><line x1="172" y1="643" x2="209" y2="591" pathLength="1" class="k63-bone" style="--d: 1; stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="172" y1="643" x2="209" y2="591" pathLength="1" class="k63-bone" style="--d: 1; stroke: #22D3EE; stroke-width: 3.5"/><line x1="172" y1="643" x2="149" y2="612" pathLength="1" class="k63-bone" style="--d: 1; stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="172" y1="643" x2="149" y2="612" pathLength="1" class="k63-bone" style="--d: 1; stroke: #22D3EE; stroke-width: 3.5"/><line x1="149" y1="612" x2="149" y2="609" pathLength="1" class="k63-bone" style="--d: 2; stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="149" y1="612" x2="149" y2="609" pathLength="1" class="k63-bone" style="--d: 2; stroke: #22D3EE; stroke-width: 3.5"/><line x1="149" y1="609" x2="149" y2="605" pathLength="1" class="k63-bone" style="--d: 3; stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="149" y1="609" x2="149" y2="605" pathLength="1" class="k63-bone" style="--d: 3; stroke: #22D3EE; stroke-width: 3.5"/><line x1="285" y1="820" x2="172" y2="643" pathLength="1" class="k63-bone" style="--d: 0; stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="285" y1="820" x2="172" y2="643" pathLength="1" class="k63-bone" style="--d: 0; stroke: #22D3EE; stroke-width: 3.5"/><circle cx="285" cy="820" r="6.5" class="k63-joint" style="--d: 0; fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="402" cy="718" r="6.5" class="k63-joint" style="--d: 1; fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="440" cy="596" r="6.5" class="k63-joint" style="--d: 2; fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="436" cy="485" r="6.5" class="k63-joint" style="--d: 3; fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="430" cy="412" r="6.5" class="k63-joint" style="--d: 4; fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="338" cy="523" r="6.5" class="k63-joint" style="--d: 1; fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="326" cy="441" r="6.5" class="k63-joint" style="--d: 2; fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="324" cy="408" r="6.5" class="k63-joint" style="--d: 3; fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="330" cy="379" r="6.5" class="k63-joint" style="--d: 4; fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="260" cy="547" r="6.5" class="k63-joint" style="--d: 2; fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="242" cy="479" r="6.5" class="k63-joint" style="--d: 3; fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="234" cy="446" r="6.5" class="k63-joint" style="--d: 4; fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="224" cy="434" r="6.5" class="k63-joint" style="--d: 5; fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="209" cy="591" r="6.5" class="k63-joint" style="--d: 2; fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="183" cy="538" r="6.5" class="k63-joint" style="--d: 3; fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="185" cy="516" r="6.5" class="k63-joint" style="--d: 4; fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="182" cy="508" r="6.5" class="k63-joint" style="--d: 5; fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="172" cy="643" r="6.5" class="k63-joint" style="--d: 1; fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="149" cy="612" r="6.5" class="k63-joint" style="--d: 2; fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="149" cy="609" r="6.5" class="k63-joint" style="--d: 3; fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="149" cy="605" r="6.5" class="k63-joint" style="--d: 4; fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/></g></svg></figure>
+          <div class="b63-r">
+            <p class="claim b63-claim">인식과 판정을 나눠<br>모델을 바꿔도 순서 판정 로직은 그대로</p>
+            <ol class="b63-flow">
+              <li><span class="b63-ic"><svg viewBox="0 0 64 64" fill="none" stroke="var(--orange)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18V8h10M48 8h10v10M58 46v10H48M16 56H6V46"/><rect x="18" y="20" width="28" height="24" rx="3"/><path d="M23 39l7-8 5 5 3-3 4 6"/></svg></span><b>입력</b><span class="b63-d">프레임 받기 · 보정 · 버튼 눌림 읽기</span></li>
+              <li class="b63-rec"><span class="b63-ic"><svg viewBox="0 0 64 64" fill="none" stroke="var(--orange)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 29H40L43 24L48 20L55 19.5L63 27.5H52V36.5H63L55 44.5L48 44L43 40L40 35H3Z" transform="rotate(-45 32 32) translate(3.2 3.2) scale(0.9)" fill="var(--orange-light)" stroke-width="3" stroke-linejoin="miter" stroke-miterlimit="12"/></svg></span><b>인식</b><span class="b63-d">버튼 · 손 21점 · 공구 찾기</span>
+                <div class="b63-models">
+                  <div class="b63-m"><i class="b63-dot btn" aria-hidden="true"></i><b>버튼 인식</b><span>YOLOv8n · 5종</span><em>97.8%</em><small class="note">탐지 비율</small></div>
+                  <div class="b63-m"><i class="b63-dot tool" aria-hidden="true"></i><b>공구 인식</b><span>YOLOv8n · 3종</span><em>67.8%</em><small class="note">탐지 비율</small></div>
+                  <div class="b63-m"><i class="b63-dot hand" aria-hidden="true"></i><b>손 인식</b><span>손 21점</span><em>99.1%</em><small class="note">카메라 확인</small></div>
+                </div></li>
+              <li class="key"><span class="b63-ic"><svg viewBox="0 0 64 64" fill="none" stroke="var(--orange)" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="32" r="5"/><circle cx="25" cy="32" r="5"/><path d="M13 32h7M30 32h6"/><path d="M36 32l9-13M36 32l9 13"/><circle cx="51" cy="16" r="6"/><circle cx="51" cy="48" r="6" fill="var(--orange)" stroke="var(--orange)"/></svg></span><b>판정</b><span class="b63-d">검지 끝과 버튼이 겹치는지 → 순서 판정 FSM</span></li>
+              <li><span class="b63-ic"><svg viewBox="0 0 64 64" fill="none" stroke="var(--orange)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="14" width="34" height="26" rx="3"/><path d="M14 50h14M21 40v10"/><path d="M21 20l6 11H15z" fill="var(--orange-light)"/><path d="M46 20c4 3 4 13 0 16M52 15c7 5 7 21 0 26"/></svg></span><b>제어 · 출력</b><span class="b63-d">작업 화면 · 인터락 명령</span></li>
+            </ol>
+            <div class="gloss note b63-gloss"><span class="g-lab">풀이</span><span><span class="ph">탐지 비율 = 학습에 쓰지 않은 사진 194장 기준 ·</span> <span class="ph">카메라 확인 = 정답 버튼을 누를 때 그 손이 카메라에 보인 비율(114/115)</span><br><span class="ph">FSM = 지금 상태를 기억하고 들어온 신호에 따라 다음 상태로 옮기는 판정 방식</span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S44" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">Ⅱ</div>
+        <div class="title-group"><h2 class="slide-title">판정 기준</h2><div class="eng note">SYSTEM · DECISION RULE</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="trigger">
+          <figure class="zone-fig"><figcaption>경고 · 차단 판정 구역</figcaption><svg viewBox="0 0 680 490" aria-hidden="true"><rect class="k14-ring" x="90" y="20" width="400" height="400" rx="14" style="fill: var(--cream-deep); stroke: var(--orange); stroke-width: 3; stroke-dasharray: 12 9"/><text x="110" y="58" style="font-size: 24px; font-weight: 800; fill: var(--ink)">바깥 링 — 진입 구역 타이머 ON</text><rect class="k14-box" pathLength="1" x="186" y="116" width="208" height="208" rx="10" style="fill: var(--white); stroke: var(--orange); stroke-width: 4"/><text x="290" y="150" text-anchor="middle" style="font-size: 22px; font-weight: 800; fill: var(--orange)">해당 구역에서만 경고</text><circle cx="290" cy="220" r="54" style="fill: var(--gray-light); stroke: var(--gray); stroke-width: 2"/><text x="290" y="229" text-anchor="middle" style="font-size: 26px; font-weight: 800; fill: var(--ink)">버튼</text><g style="stroke: var(--ink); stroke-width: 2.5"><path d="M98 222 H178"/><path d="M98 212 V232 M178 212 V232"/></g><text x="138" y="200" text-anchor="middle" style="font-size: 22px; font-weight: 800; fill: var(--ink)">링 폭</text><text x="138" y="260" text-anchor="middle" style="font-size: 22px; font-weight: 800; fill: var(--ink)">40 px</text><path class="k14-s1" d="M580 470 L442 356" style="fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 10 8"/><path class="k14-s2" d="M442 356 L350 280" style="fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 10 8"/><g style="font-size: 22px; font-weight: 800; fill: var(--white)"><g class="k14-n1"><circle cx="580" cy="470" r="18" style="fill: var(--ink)"/><text x="580" y="478" text-anchor="middle">1</text></g><g class="k14-n2"><circle cx="442" cy="356" r="18" style="fill: var(--ink)"/><text x="442" y="364" text-anchor="middle">2</text></g><g class="k14-n3"><circle cx="350" cy="280" r="18" style="fill: var(--ink)"/><text x="350" y="288" text-anchor="middle">3</text></g></g></svg><ol class="zone-steps note"><li><b>1</b>탐지 구역 밖</li><li><b>2</b>경고 구역 밖 · 타이머 실행</li><li><b>3</b>경고 구역 안 · 손이 느려지거나 머물면 경고</li></ol></figure>
+          <div class="stack k-s44b">
+            <div class="k-vals2"><p class="k-vh">판정 구역 설정값</p><dl><div><dt>경고 구역 안 머문 시간<span class="k-zn">2~3</span></dt><dd>0.3초</dd></div><div><dt>이보다 느린 손끝은 바로 경고<span class="k-zn">3</span></dt><dd>초당 600 px</dd></div><div><dt>손이 잠깐 안 보여도 기다리는 시간<span class="k-zn">2~3</span></dt><dd>0.3초</dd></div><div><dt>버튼이 가려져도 상자 유지<span class="k-zn">1~3</span></dt><dd>5프레임</dd></div></dl></div>
+            <div class="k-rules k-rules2">
+              <div class="k-rule warn"><b>경고</b><span>손끝이 느려지거나 0.3초 넘게 머물면</span></div>
+              <div class="k-rule block"><b>차단</b><span>틀린 버튼 · 비상정지를 누르면 즉시</span></div>
+              <div class="k-rule lock"><b>순서 인터락</b><span>트랩키 인터락처럼 순서가 틀리면 입력을 잠금</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S54" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">Ⅲ</div>
+        <div class="title-group"><h2 class="slide-title">정비 시나리오</h2><div class="eng note">SCENARIO · MAINTENANCE</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="stack" style="height: 100%; justify-content: center; gap: 34px">
+          <p class="claim">장비 정비 작업 흐름 순서</p>
+          <div class="k-flow4"><div class="btn-order k-steps4"><figure><img src="../자산/사진/버튼-B1.jpg" alt="B1 노랑 버튼"><figcaption><b>B1</b><span class="note">노란색</span><span class="k-step">공정 정지</span><span class="note k-wait">플라즈마 정지<br>5초 대기</span></figcaption></figure><span class="to"></span><figure><img src="../자산/사진/버튼-B2.jpg" alt="B2 흰 버튼"><figcaption><b>B2</b><span class="note">흰색</span><span class="k-step">냉각</span><span class="note k-wait">전극 온도 하강<br>5초 대기 + 렌치</span></figcaption></figure><span class="to"></span><figure><img src="../자산/사진/버튼-B3.jpg" alt="B3 핑크 버튼"><figcaption><b>B3</b><span class="note">분홍색</span><span class="k-step">가스 퍼지</span><span class="note k-wait">N2 퍼지<br>5초 대기</span></figcaption></figure><span class="to"></span><figure><img src="../자산/사진/버튼-B4.jpg" alt="B4 검은색 · 파란 스티커 버튼"><figcaption><b>B4</b><span class="note">파란색</span><span class="k-step">챔버 벤트</span><span class="note k-wait">누르면 작업 완료</span></figcaption></figure></div><figure class="k-emo2"><img src="../자산/사진/버튼-EMO.jpg" alt="비상정지 EMO 버튼"><figcaption><b>EMO</b><span class="k-step">즉시 차단</span></figcaption></figure></div>
+          <div class="k-why3"><div class="k-wrow"><h3>왜 이렇게 구성했나</h3><div class="k-wcards"><div><b class="note">1</b>모든 단계가 안전과 직결</div><div><b class="note">2</b>순서에 맞는 버튼만 정답</div><div><b class="note">3</b>대기가 끝나기 전 누르면 위반</div></div></div><div class="k-wrow lim"><h3>한계</h3><div class="k-wcards"><div><b class="note">1</b>실제 공정이 아닌 시연용 모형</div><div><b class="note">2</b>단계 완료는 정한 시간으로</div><div><b class="note">3</b>전기 차단 대신 입력 무시</div></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S47" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">Ⅲ</div>
+        <div class="title-group"><h2 class="slide-title">기능 영상</h2><div class="eng note">SCENARIO · FEATURE VIDEO</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="k-video">
+          <figure class="k-vid"><video src="../자산/영상/본선영상-1080p.mp4" poster="../자산/영상/본선영상-첫화면.jpg" preload="auto" playsinline data-video aria-label="기능 영상 — 객체 탐지 · 판정 기준 · 음성비서(71초)"></video><button type="button" class="k-vid-play" aria-label="기능 영상 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button></figure>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S64" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">Ⅳ</div>
+        <div class="title-group"><h2 class="slide-title">최종 기능</h2><div class="eng note">RESULT · FINAL FEATURES</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="b64">
+          <div class="b64-flow">
+            <div class="b64-st ok"><svg class="b64-lamp" viewBox="0 0 60 150" aria-hidden="true"><rect x="10" y="6" width="40" height="36" rx="6" class="seg r"/><rect x="10" y="46" width="40" height="36" rx="6" class="seg y"/><rect x="10" y="86" width="40" height="36" rx="6" class="seg g on"/><rect x="26" y="124" width="8" height="18" class="pole"/><rect x="14" y="140" width="32" height="7" rx="2" class="pole"/></svg><div><b>정상</b><span>순서대로 작업</span></div></div>
+            <div class="b64-go k64-g1"><svg class="b64-ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="48" r="11"/><path d="M32 6v18" class="fg"/><circle cx="32" cy="30" r="1.6" class="f"/><circle cx="32" cy="35" r="1.6" class="f"/></svg><span class="to"></span><span class="note">머뭇거림</span></div>
+            <div class="b64-st warn"><svg class="b64-lamp" viewBox="0 0 60 150" aria-hidden="true"><rect x="10" y="6" width="40" height="36" rx="6" class="seg r"/><rect x="10" y="46" width="40" height="36" rx="6" class="seg y on"/><rect x="10" y="86" width="40" height="36" rx="6" class="seg g"/><rect x="26" y="124" width="8" height="18" class="pole"/><rect x="14" y="140" width="32" height="7" rx="2" class="pole"/></svg><div><b>경고</b><span>누르기 전 알림</span></div></div>
+            <div class="b64-go k64-g2"><svg class="b64-ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="48" r="11"/><path d="M32 6v28" class="fg"/><path d="M15 40l-5-3M49 40l5-3M14 50H8M50 50h6"/></svg><span class="to"></span><span class="note">누름</span></div>
+            <div class="b64-st block"><svg class="b64-lamp" viewBox="0 0 60 150" aria-hidden="true"><rect x="10" y="6" width="40" height="36" rx="6" class="seg r on"/><rect x="10" y="46" width="40" height="36" rx="6" class="seg y"/><rect x="10" y="86" width="40" height="36" rx="6" class="seg g"/><rect x="26" y="124" width="8" height="18" class="pole"/><rect x="14" y="140" width="32" height="7" rx="2" class="pole"/></svg><div><b>차단</b><span>입력 잠금 · 부저</span></div></div>
+            <div class="b64-rel r1"><svg class="b64-ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="50" r="10"/><path d="M32 30V12" class="fg"/><path d="M24 14l8-9 8 9"/></svg><span class="note">손을 떼면 자동 해제</span></div>
+            <div class="b64-rel r2"><svg class="b64-ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 30v-8a10 10 0 0 1 19-4"/><rect x="15" y="30" width="34" height="24" rx="4"/><circle cx="32" cy="41" r="3" class="f"/></svg><span class="note">해제 버튼</span></div>
+            <svg class="b64-back" viewBox="0 0 1728 200" aria-hidden="true">
+              <defs><marker id="b64a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker><mask id="k64m" maskUnits="userSpaceOnUse" x="-60" y="-60" width="1848" height="320"><g fill="none" stroke="#fff" stroke-width="28" stroke-linecap="square"><path class="k64-m1" d="M774 4V41" pathLength="1"/><path class="k64-m1" d="M1419 4V41" pathLength="1"/><path class="k64-m3" d="M774 117V182" pathLength="1"/><path class="k64-m4" d="M1419 117V182H122V8" pathLength="1"/></g></mask></defs>
+              <g mask="url(#k64m)"><path d="M774 4V41M1419 4V41M774 117V182"/>
+              <path d="M1419 117V182H122V8" marker-end="url(#b64a)"/></g>
+            </svg>
+          </div>
+          <ul class="b64-more">
+            <li><svg class="b64-ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M3 29H40L43 24L48 20L55 19.5L63 27.5H52V36.5H63L55 44.5L48 44L43 40L40 35H3Z" transform="rotate(-45 32 32) translate(3.2 3.2) scale(0.9)" class="lt"/></svg><div><b>공구 확인</b><span class="note">렌치를 쥐어야 진행</span></div></li>
+            <li><svg class="b64-ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="34" width="22" height="15" rx="5"/><rect x="34" y="34" width="22" height="15" rx="5"/><path d="M26 41h8"/><path d="M30 6h28v18H42l-7 6v-6h-5z" class="lt"/><circle cx="38" cy="15" r="1.6" class="f"/><circle cx="44" cy="15" r="1.6" class="f"/><circle cx="50" cy="15" r="1.6" class="f"/></svg><div><b>음성비서</b><span class="note">「가디언」에게 묻고 듣기</span></div></li>
+            <li><svg class="b64-ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="6" width="48" height="52" rx="5"/><path d="M8 18h48"/><rect x="14" y="23" width="36" height="8" rx="2" class="ok"/><path d="M16 38h12M36 38h12M16 47h12M36 47h12"/></svg><div><b>결과창</b><span class="note">작업이 끝나면 결과 정리</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S58" data-kind="감사">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="ty-slide">
+        <p class="ty-mark" lang="en">Thank you</p>
+        <p class="ty-support">꿈드림 공작소 · 과학기술정보통신부(한이음 드림업)의 지원을 받았습니다</p>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+</div>
+<script src="../틀/동작.js"></script>
+<script>
+/* 본선판 — 리모컨 넘기기를 PowerPoint 쇼와 같게(사용자 2026-10-23 「pptx로 넘어가는 방식과 동일하면 괜찮아」 · 설계서 §20-23)
+   ① 영상 장에서 「다음」 = 영상이 화면 전체로 커지며 바로 재생(PowerPoint 「클릭할 때 재생」) — 재생 중 「다음」은 원래대로 다음 장
+   ② F5(리모컨 「슬라이드쇼 시작」) = 새로고침하지 않음 — 공유 틀(틀/동작.js)은 그대로 두고 먼저 받는다(capture) */
+(function () {
+  var NEXT = [' ', 'ArrowRight', 'ArrowDown', 'PageDown', 'Enter', 'n', 'N'];
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'F5') { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    if (NEXT.indexOf(e.key) < 0) return;
+    var slide = document.querySelector('.slide.active');
+    var v = slide && slide.querySelector('video[data-video]');
+    if (!v) v = document.querySelector('.k-vid.full video[data-video]');
+    if (!v || !v.paused || v.currentTime > 0) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var box = v.closest('.k-vid');
+    if (!box.classList.contains('full')) v.click();   // 첫 누르기 = 화면 전체로(틀의 누르기 동작 그대로)
+    v.click();                                         // 둘째 누르기 = 재생 — 키를 누른 그 순간이라 소리와 함께 재생된다
+  }, true);
+})();
+</script>
+</body></html>

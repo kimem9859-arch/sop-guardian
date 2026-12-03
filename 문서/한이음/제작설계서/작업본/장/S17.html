@@ -1,0 +1,62 @@
+<!--
+제목: 메뉴 구성도
+구분: 본문
+산출물: 메뉴 구성도(○)
+질문: 작업자가 화면에서 고를 수 있는 것은 무엇이고 어디에 있나
+출처: [코드 D/overlay_menu.py:1-11 로그 · 알림 역할 · 320-336 메뉴 4개 · 834-921 설정(공정 단계 패널 배경 · 객체 인식 상자 · 인식 점수 숫자 · 손 인식 오버레이 · 시연 안내) · D/precheck.py:51-119] [사실 Ⅱ-2 점검 · 설정 · 작업 초기화] [사실 작업자 화면(10/14 개선) 메뉴 4개] — 「연결 점검 5항목」의 주인 장 · 1차 13장 나무 모양을 되살림
+1차: 13
+-->
+<style>
+[data-id="S17"] .top3 .box { flex: 1; padding: 10px 16px; }
+[data-id="S17"] .top3 .box h4 { margin-bottom: 2px; }
+[data-id="S17"] .dg .n { font-size: 19px; }
+[data-id="S17"] .dg .n.br { font-size: 21px; font-weight: 700; color: var(--navy); }
+[data-id="S17"] .dg .root { flex-direction: column; gap: 6px; font-size: 22px; font-weight: 700; }
+[data-id="S17"] .dg .root small { font-size: 18px; font-weight: 500; color: #DDE3EF; }
+[data-id="S17"] .hb { display: flex; flex-direction: column; gap: 5px; }
+[data-id="S17"] .hb i { display: block; width: 30px; height: 4px; border-radius: 2px; background: #fff; }
+[data-id="S17"] .dg .t.q { color: var(--muted); font-size: 18px; }
+</style>
+<p class="ask">작업 중에 쓰는 조작은 화면 위에 두고 가끔 쓰는 기능만 메뉴 네 개로 모았다</p>
+<div class="sec">화면 위 조작</div>
+<div class="row top3">
+  <div class="box"><h4>작업 시작</h4><p>대기 화면 가운데. 누르면 1단계 감시를 시작한다.</p></div>
+  <div class="box red"><h4>차단 해제</h4><p>차단 때만 왼쪽 아래에 뜬다.</p></div>
+  <div class="box"><h4>알림</h4><p>왼쪽 아래. 알려야 할 것만 골라 띄운다.</p></div>
+</div>
+<div class="sec">메뉴 네 개</div>
+<div class="dg" style="width:1312px;height:510px">
+  <div class="n navy root" style="left:0;top:205px;width:190px;height:100px"><span class="hb"><i></i><i></i><i></i></span><span>메뉴 <small>오른쪽 위</small></span></div>
+  <span class="h" style="left:190px;top:254px;width:30px"></span>
+  <span class="v" style="left:219px;top:32px;height:446px"></span>
+
+  <span class="h" style="left:220px;top:31px;width:30px"></span><span class="ar" style="left:250px;top:23px"></span>
+  <div class="n br" style="left:264px;top:0;width:210px;height:64px">점검(연결)</div>
+  <span class="h gray" style="left:474px;top:31px;width:26px"></span>
+  <div class="n soft" style="left:500px;top:0;width:154px;height:64px">카메라 연결</div>
+  <div class="n soft" style="left:664px;top:0;width:154px;height:64px">검출 모델</div>
+  <div class="n soft" style="left:828px;top:0;width:154px;height:64px">손 검출 모델</div>
+  <div class="n soft" style="left:992px;top:0;width:154px;height:64px">인터락 연결</div>
+  <div class="n soft" style="left:1156px;top:0;width:154px;height:64px">GPIO 입력</div>
+  <div class="t q" style="left:502px;top:72px">항목마다 정상, 이상과 그 사유를 보인다</div>
+
+  <span class="h" style="left:220px;top:175px;width:30px"></span><span class="ar" style="left:250px;top:167px"></span>
+  <div class="n br" style="left:264px;top:144px;width:210px;height:64px">로그</div>
+  <span class="h gray" style="left:474px;top:175px;width:26px"></span>
+  <div class="n soft" style="left:500px;top:144px;width:620px;height:64px">시스템이 남긴 최근 기록을 시간순으로 담는다</div>
+
+  <span class="h" style="left:220px;top:269px;width:30px"></span><span class="ar" style="left:250px;top:261px"></span>
+  <div class="n br" style="left:264px;top:238px;width:210px;height:64px">설정</div>
+  <span class="h gray" style="left:474px;top:269px;width:26px"></span>
+  <div class="n soft" style="left:500px;top:238px;width:280px;height:64px">지정 공구(작업 중에는 변경 불가)</div>
+  <div class="n soft" style="left:790px;top:238px;width:280px;height:64px">화면 테마: 다크(기본), 화이트</div>
+  <div class="n soft" style="left:1080px;top:238px;width:230px;height:64px"><span>참여자용 시연 안내 켬/끔</span></div>
+  <div class="n soft" style="left:500px;top:312px;width:810px;height:64px">화면 표시 켬/끔: 공정 단계 패널 배경, 객체 인식 상자, 인식 점수 숫자, 손 인식 오버레이</div>
+  <div class="t q" style="left:502px;top:384px">화면 글자: 「화면 표시만 끕니다 — 순서 위반 감지 · 차단은 그대로 작동합니다」</div>
+
+  <span class="h" style="left:220px;top:477px;width:30px"></span><span class="ar" style="left:250px;top:469px"></span>
+  <div class="n br orange" style="left:264px;top:446px;width:210px;height:64px">작업 초기화</div>
+  <span class="h gray" style="left:474px;top:477px;width:26px"></span>
+  <div class="n soft" style="left:500px;top:446px;width:440px;height:64px">확인 상자를 거쳐 「작업 시작」 전으로 되돌린다</div>
+  <div class="n soft" style="left:950px;top:446px;width:360px;height:64px">비상정지가 복귀하지 않으면 거부한다</div>
+</div>

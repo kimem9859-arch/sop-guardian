@@ -1,0 +1,94 @@
+<!--
+제목: 핵심 소스코드 ② 2단 구역 판정
+구분: 본문
+산출물: 핵심 소스코드(○)
+질문: 손끝이 어느 버튼의 어느 구역에 있는지 어떻게 가르나
+출처: [코드 D/roi_zones.py:26-56] [초안재료 프로그램-소스 §2 ②]
+1차: 39
+-->
+<style>
+[data-id="S44"] .cx { display: flex; align-items: stretch; border: 1px solid var(--line); border-left: 5px solid var(--main); border-radius: 6px; background: #F6F7FA; overflow: hidden; }
+[data-id="S44"] .cx pre { font-family: var(--mono); font-size: 16px; line-height: 24px; margin: 0; }
+[data-id="S44"] .cx pre.ln { flex: none; width: 44px; padding: 12px 10px 12px 0; text-align: right; color: var(--muted); background: #E9ECF2; white-space: pre; }
+[data-id="S44"] .cx pre.code { flex: 1; min-width: 0; border: 0; border-radius: 0; background: transparent; padding: 12px 14px 12px 46px; }
+[data-id="S44"] .cx .c { color: var(--muted); }
+[data-id="S44"] .cx .k { color: var(--main); }
+[data-id="S44"] .cx .hl { position: relative; }
+[data-id="S44"] .cn { width: 28px; height: 28px; font-size: 18px; flex: none; }
+[data-id="S44"] .cx .cn { position: absolute; left: -38px; top: -2px; }
+[data-id="S44"] .xi { display: flex; gap: 10px; align-items: flex-start; }
+[data-id="S44"] .xi .cn { margin-top: 2px; }
+[data-id="S44"] .xi b { display: block; font-size: 24px; color: var(--navy); line-height: 1.35; }
+[data-id="S44"] .xi b code { font-family: var(--mono); font-size: 21px; font-weight: 400; color: var(--main); }
+[data-id="S44"] .xi p { font-size: 20px; line-height: 1.45; color: var(--ink); }
+[data-id="S44"] .two { display: flex; gap: 22px; }
+[data-id="S44"] .two > .cx { flex: none; width: 960px; }
+[data-id="S44"] .xp { flex: 1; display: flex; flex-direction: column; gap: 22px; padding-top: 6px; }
+[data-id="S44"] .xp .why { margin-top: auto; font-size: 20px; line-height: 1.45; }
+</style>
+<p class="ask">손끝 한 점이 버튼 상자 안인지, 상자를 넓힌 테두리 링인지 함수 하나로 가른다</p>
+<div class="row" style="gap:12px;align-items:center"><span class="tag">roi_zones.py, 26~56줄(일부 줄 생략)</span></div>
+<div class="two grow">
+<div class="cx note"><pre class="ln" aria-hidden="true">26
+27
+28
+29
+30
+31
+34
+35
+36
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56</pre><pre class="code note">INSIDE, RING = 2, 1
+
+
+<span class="k">def</span> zone_at_point(fx, fy, boxes, ring=0):
+<span class="c">    """(라벨, 단계) — 2=박스 안 / 1=링 안 / (None, None)=밖.</span>
+<span class="c"></span>
+<span class="c">    규칙:</span>
+<span class="c">      · 안쪽이 링을 이긴다 — 한 점이 A의 안쪽이면서 B의 링이면 A로 판정한다.</span>
+<span class="c">      · 같은 단계끼리 겹치면 더 작은(가까운) 박스 우선.</span>
+<span class="c">    """</span>
+    hit_in, area_in = <span class="k">None</span>, <span class="k">None</span>
+    hit_ring, area_ring = <span class="k">None</span>, <span class="k">None</span>
+
+    <span class="k">for</span> label, x1, y1, x2, y2 <span class="k">in</span> boxes:
+<span class="hl">        <span class="k">if</span> x1 &lt;= fx &lt;= x2 <span class="k">and</span> y1 &lt;= fy &lt;= y2:<span class="cn">1</span></span>
+            area = (x2 - x1) * (y2 - y1)
+<span class="hl">            <span class="k">if</span> area_in <span class="k">is</span> <span class="k">None</span> <span class="k">or</span> area &lt; area_in:<span class="cn">2</span></span>
+                hit_in, area_in = label, area
+<span class="hl">        <span class="k">elif</span> ring &gt; 0 <span class="k">and</span> x1 - ring &lt;= fx &lt;= x2 + ring <span class="k">and</span> y1 - ring &lt;= fy &lt;= y2 + ring:<span class="cn">3</span></span>
+            area = (x2 - x1 + 2 * ring) * (y2 - y1 + 2 * ring)
+            <span class="k">if</span> area_ring <span class="k">is</span> <span class="k">None</span> <span class="k">or</span> area &lt; area_ring:
+                hit_ring, area_ring = label, area
+
+<span class="hl">    <span class="k">if</span> hit_in <span class="k">is</span> <span class="k">not</span> <span class="k">None</span>:<span class="cn">4</span></span>
+        <span class="k">return</span> hit_in, INSIDE
+    <span class="k">if</span> hit_ring <span class="k">is</span> <span class="k">not</span> <span class="k">None</span>:
+        <span class="k">return</span> hit_ring, RING
+    <span class="k">return</span> <span class="k">None</span>, <span class="k">None</span></pre></div>
+<div class="xp">
+<div class="xi"><span class="cn">1</span><div><b>상자 안</b><p>손끝이 버튼 상자 안에 있으면 그 버튼의 위험 구역(INSIDE, 2)이다.</p></div></div>
+<div class="xi"><span class="cn">2</span><div><b>작은 상자 우선</b><p>상자가 겹치면 넓이가 더 작은 상자를 고른다.</p></div></div>
+<div class="xi"><span class="cn">3</span><div><b>테두리 링</b><p>상자 밖이어도 상자를 ring만큼 넓힌 칸 안이면 접근 구역(RING, 1)이다.</p></div></div>
+<div class="xi"><span class="cn">4</span><div><b>안이 링보다 우선</b><p>한 점이 어느 상자의 안이면서 다른 상자의 링이면 안을 고른다.</p></div></div>
+<div class="box soft why">구역은 그 화면에서 찾은 버튼 상자를 기준으로 잡아, 고개를 돌려도 구역이 버튼을 따라간다.</div>
+</div>
+</div>

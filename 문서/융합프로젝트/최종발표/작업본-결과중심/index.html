@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>융합프로젝트 최종 발표</title>
+<link rel="stylesheet" href="../틀/포맷.css"></head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="nav-hint" id="navHint">Space / → 다음 · ← 이전 · F 전체 화면 · Home/End 처음/끝</div>
+<div class="stage k-deck">
+<section class="slide intro active" data-id="S01" data-kind="인트로" data-nonum>
+    <div class="intro-canvas-bg"></div>
+    <canvas id="introCanvas"></canvas>
+    <div class="intro-center deco">
+      <div class="intro-flipper">
+        <div class="intro-card intro-card-front" data-intro-msgs='[["WELCOME","안녕하십니까","반갑습니다","곧 발표를 시작하겠습니다"],["발표 주제","단 한 번의 실수","막을 수 있을까?","누르기 직전, 그 순간을 지켜봅니다"]]'>
+          <div class="intro-badge"><span class="intro-badge-dot"></span><span data-intro-msg="0">WELCOME</span></div>
+          <h1 class="intro-title"><span class="intro-title-line1" data-intro-msg="1">안녕하십니까</span><span class="intro-title-line2" data-intro-msg="2">반갑습니다</span></h1>
+          <div class="intro-subtitle"><span class="intro-dots"><span></span><span></span><span></span></span><span data-intro-msg="3">곧 발표를 시작하겠습니다</span></div>
+        </div>
+        <div class="intro-card intro-card-back">
+          <h2 class="intro-back-title"><em><span class="back-word back-word-1">Vision AI</span><span class="back-sep">·</span><span class="back-word back-word-2">Edge AI</span><span class="back-sep">·</span><span class="back-word back-word-3">Wearable</span></em></h2>
+          <div class="intro-back-team">
+            <div class="intro-back-team-num">4조</div>
+            <div class="intro-back-team-info">
+              <div class="intro-back-team-line1">반도체시스템과 · 2학년 B반</div>
+              <div class="intro-back-team-line2">2026학년도 융합프로젝트실습</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="intro-hint deco">→ 키보드나 클릭으로 시작</div>
+  </section>
+<section class="slide cover" data-id="S02" data-kind="표지">
+    <div class="left">
+      <div class="course">2026학년도 융합프로젝트실습</div>
+      <div class="team-circle">4조</div>
+      <div class="dept">반도체시스템과</div>
+      <div class="prof">지도교수 &nbsp; 허주회</div>
+      <div class="class">2학년 B반</div>
+      <div class="members">
+        <span>김응민</span><span>김동현</span><span>김선원</span><span>이재모</span>
+        <span>신희재</span><span>김태현</span><span>천희동</span><span>박송빈</span><span>김기하</span>
+      </div>
+      <div class="date note">2026. 10. 14.</div>
+    </div>
+    <div class="right" data-allow-overflow>
+      <img class="k-logo" src="../자산/그림/학교로고-표지.png" alt="한국폴리텍대학 청주캠퍼스 로고">
+      <div class="tags"><span># Vision AI</span><span># Edge AI</span><span># Wearable</span></div>
+      <h1 class="cover-title">작업자 휴먼 에러<br>사전 예방 안전 시스템</h1>
+      <div class="footer-text note">한국폴리텍대학 청주캠퍼스 &nbsp;|&nbsp; Cheongju Campus of Korea Polytechnic University</div>
+    </div>
+  </section>
+<section class="slide" data-id="S03" data-kind="목차">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">C</div>
+        <div class="title-group"><h2 class="slide-title">목차</h2><div class="eng note">CONTENTS</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="toc-grid" style="grid-template-columns: repeat(3, max-content); column-gap: 120px">
+          <div class="toc-item"><div class="toc-head"><div class="toc-num">Ⅰ</div><div class="toc-text">프로젝트 개요</div></div>
+            <ul class="toc-sublist note"><li><span class="toc-sub-num">1.</span><span>비정형 작업 사고</span></li><li><span class="toc-sub-num">2.</span><span>정비 현장과 필요성</span></li><li><span class="toc-sub-num">3.</span><span>목표</span></li><li><span class="toc-sub-num">4.</span><span>정량 목표</span></li></ul></div>
+          <div class="toc-item"><div class="toc-head"><div class="toc-num">Ⅱ</div><div class="toc-text">시스템</div></div>
+            <ul class="toc-sublist note"><li><span class="toc-sub-num">1.</span><span>H/W 전체 구조</span></li><li><span class="toc-sub-num">2.</span><span>S/W 전체 구조</span></li><li><span class="toc-sub-num">3.</span><span>초소형 카메라</span></li><li><span class="toc-sub-num">4.</span><span>AI 모델</span></li><li><span class="toc-sub-num">5.</span><span>판정 기준</span></li><li><span class="toc-sub-num">6.</span><span>판정 성능</span></li><li><span class="toc-sub-num">7.</span><span>음성비서</span></li><li><span class="toc-sub-num">8.</span><span>기능 영상</span></li></ul></div>
+          <div class="toc-item"><div class="toc-head"><div class="toc-num">Ⅲ</div><div class="toc-text">시나리오</div></div>
+            <ul class="toc-sublist note"><li><span class="toc-sub-num">1.</span><span>콘솔</span></li><li><span class="toc-sub-num">2.</span><span>시나리오 요약</span></li></ul></div>
+          <div class="toc-item"><div class="toc-head"><div class="toc-num">Ⅳ</div><div class="toc-text">적용과 확장</div></div>
+            <ul class="toc-sublist note"><li><span class="toc-sub-num">1.</span><span>확장 방향</span></li></ul></div>
+          <div class="toc-item"><div class="toc-head"><div class="toc-num">Ⅴ</div><div class="toc-text">결과와 배운 점</div></div>
+            <ul class="toc-sublist note"><li><span class="toc-sub-num">1.</span><span>목표 대비 결과</span></li><li><span class="toc-sub-num">2.</span><span>배운 점 · 느낀 점</span></li></ul></div>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S04" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">T</div>
+        <div class="title-group"><h2 class="slide-title">조직도</h2><div class="eng note">TEAM ORGANIZATION</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="team-wrap"><div class="team-top"><div class="team-card" style="grid-row: 1; grid-column: 2"><img src="../자산/사진/조직도-총괄.jpg" alt="프로젝트 총괄"><div class="who"><div class="role note">프로젝트 총괄</div><div class="name">김응민</div></div></div><div class="team-card adv" style="grid-row: 1; grid-column: 3"><img src="../자산/사진/조직도-지도교수.jpg" alt="지도교수"><div class="who"><div class="role note">지도교수</div><div class="name">허주회</div></div></div><div class="team-card" style="grid-row: 2; grid-column: 2"><img src="../자산/사진/조직도-기획발표.jpg" alt="기획·발표 총괄"><div class="who"><div class="role note">기획·발표 총괄</div><div class="name">김동현</div></div></div></div><div class="team-bottom"><div class="team-col"><div class="team-card" style=""><img src="../자산/사진/조직도-운영지원.jpg" alt="AI 데이터 책임"><div class="who"><div class="role note">AI 데이터 책임</div><div class="name">천희동</div></div></div><div class="team-card" style=""><img src="../자산/사진/조직도-AI데이터담당.jpg" alt="AI 데이터 담당"><div class="who"><div class="role note">AI 데이터 담당</div><div class="name">신희재</div></div></div></div><div class="team-col"><div class="team-card" style=""><img src="../자산/사진/조직도-HW책임.jpg" alt="H/W 책임"><div class="who"><div class="role note">H/W 책임</div><div class="name">김선원</div></div></div><div class="team-card" style=""><img src="../자산/사진/조직도-HW설계제작.jpg" alt="H/W 설계·제작 담당"><div class="who"><div class="role note">H/W 설계·제작 담당</div><div class="name">이재모</div></div></div></div><div class="team-col"><div class="team-card" style=""><img src="../자산/사진/조직도-김기하.jpg" alt="운영 지원 책임"><div class="who"><div class="role note">운영 지원 책임</div><div class="name">김기하</div></div></div><div class="team-card" style=""><img src="../자산/사진/조직도-운영책임.jpg" alt="운영 지원 담당"><div class="who"><div class="role note">운영 지원 담당</div><div class="name">김태현</div></div></div><div class="team-card" style=""><img src="../자산/사진/조직도-SW책임.jpg" alt="운영 지원 담당"><div class="who"><div class="role note">운영 지원 담당</div><div class="name">박송빈</div></div></div></div></div></div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S05" data-kind="간지">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <svg class="divider-icon deco" viewBox="0 0 240 240" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M48 156 C48 98 80 62 120 62 C160 62 192 98 192 156"/><path d="M104 66 V112 M136 66 V112"/><path d="M104 66 C110 60 130 60 136 66"/><rect x="26" y="156" width="188" height="24" rx="12"/><path d="M70 104 C66 116 64 132 64 156 M170 104 C174 116 176 132 176 156"/></g></svg>
+    <div class="divider-slide">
+      <div class="divider-num">Ⅰ</div>
+      <h2 class="divider-title slide-title">프로젝트 개요</h2>
+      <div class="divider-line"></div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S07" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">Ⅰ</div>
+        <div class="title-group"><h2 class="slide-title">비정형 작업 사고</h2><div class="eng note">OVERVIEW · ACCIDENTS</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="ring-stage">
+          <figure class="ring k-ring3d k-fill07"><img src="../자산/차트/S07-비정형작업-입체-바탕.svg" alt="입체 도넛 — 54%"><img class="k-fill" src="../자산/차트/S07-비정형작업-입체-채움.svg" alt="" aria-hidden="true"><div class="n risk"><span class="pre">약</span>54<span class="u">%</span></div></figure>
+          <div class="k-s07t"><p class="n-claim">국내 제조업 끼임 사망사고 중<br>수리 · 정비 · 청소 같은<br>비정형 작업에서 일어난 비율</p><p class="cite">출처 ③ 한국산업안전보건공단 · 중대재해조사 보고서 272건 분석 · 반도체가 아닌 제조업 전체</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S06" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">Ⅰ</div>
+        <div class="title-group"><h2 class="slide-title">정비 현장과 필요성</h2><div class="eng note">OVERVIEW · FIELD &amp; NEED</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="k-pair">
+          <div><figure class="shot "><img src="../자산/사진/S06-생성형-정비현장.jpg" alt="클린룸에서 장비 정비 패널을 열고 안에 손을 넣은 방진복 작업자"><span class="ai-mark note">생성형 AI로 제작</span></figure><p class="claim k-hero56">반도체 장비 정비<br>유해물질 장비에 사람이 직접 접근</p><p class="note k-fine">안전은 사람 손에 달려 있다</p></div>
+          <div><figure class="shot "><img src="../자산/사진/S08-생성형-필요성.jpg" alt="장비 조작 패널의 버튼을 잘못 눌러 타워램프 적색 경보가 켜지자 당황한 방진복 작업자"><span class="ai-mark note">생성형 AI로 제작</span></figure><p class="claim k-hero56">사람이 놓칠 수 있는 정비 절차</p><p class="note k-fine">조작 순서가 맞는지 확인해 주는 장치는 없다</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S09" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">Ⅰ</div>
+        <div class="title-group"><h2 class="slide-title">목표</h2><div class="eng note">OVERVIEW · GOAL</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="duo">
+          <figure class="shot "><img src="../자산/사진/S09-생성형-목표.jpg" alt="스마트 글라스 카메라가 손을 보고, 버튼을 누르기 직전에 타워램프 황색 경고가 켜진 방진복 작업자"><span class="ai-mark note">생성형 AI로 제작</span></figure>
+          <div><p class="claim k-hero56">버튼을 누르기 직전, 순서 위반 차단</p><ul class="k-prin"><li>안경 카메라 한 대로 판정</li><li>현장 장치 안에서만 처리</li></ul></div>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S41" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">Ⅰ</div>
+        <div class="title-group"><h2 class="slide-title">정량 목표</h2><div class="eng note">OVERVIEW · TARGETS</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="stack" style="height: 100%; justify-content: center; gap: 0">
+        <p class="claim">인식 · 판정 · 알림 성능 목표</p>
+        <div class="k-targets k-split">
+          <div class="k-tile-row three k-main"><div class="k-row-lab">기본 목표</div><div class="k-tile"><h3>사전 경고율</h3><div class="tv">80% 이상</div><p class="cap note">틀린 버튼을 누르기 전에 경고</p></div><div class="k-tile"><h3>처리 속도</h3><div class="tv">15 fps 이상</div><p class="cap note">중앙값 · AI 실행 중</p></div><div class="k-tile"><h3>응답 시간</h3><div class="tv">0.05초 이하</div><p class="cap note">판정부터 인터락 응답까지</p></div></div>
+          <div class="k-tile-row four k-sub k-sub3"><div class="k-row-lab">추가 목표</div><div class="k-tile"><h3 class="note">정상 작업 완주</h3><div class="tv">90% 이상</div><p class="cap note">헛경고 · 헛차단 없이 끝난 판</p></div><div class="k-tile"><h3 class="note">올바른 공구 탐지율</h3><div class="tv">90% 이상</div><p class="cap note">맞는 공구를 쥐었을 때 알아본 비율</p></div><div class="k-tile"><h3 class="note">음성 알림 지연</h3><div class="tv">0.3초 이하</div><p class="cap note">경고 · 차단부터 알림 소리까지 · 중앙값</p></div></div>
+        </div>
+        <div class="gloss note" style="margin-top: 40px"><span class="g-lab">풀이</span><span>fps = 1초에 처리하는 화면 수</span><span>사전 경고율 = 순서를 어긴 누름 가운데 누르기 전에 경고한 비율</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S42" data-kind="간지">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <svg class="divider-icon deco" viewBox="0 0 240 240" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><rect x="62" y="62" width="116" height="116" rx="14"/><rect x="92" y="92" width="56" height="56" rx="6"/><path d="M86 62 V38 M86 178 V202 M62 86 H38 M178 86 H202"/><path d="M110 62 V38 M110 178 V202 M62 110 H38 M178 110 H202"/><path d="M130 62 V38 M130 178 V202 M62 130 H38 M178 130 H202"/><path d="M154 62 V38 M154 178 V202 M62 154 H38 M178 154 H202"/><circle cx="120" cy="120" r="9"/></g></svg>
+    <div class="divider-slide">
+      <div class="divider-num">Ⅱ</div>
+      <h2 class="divider-title slide-title">시스템</h2>
+      <div class="divider-line"></div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S12" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">Ⅱ</div>
+        <div class="title-group"><h2 class="slide-title">H/W 전체 구조</h2><div class="eng note">SYSTEM · HARDWARE</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body mid-y">
+        <div class="hwmap hw-fix k-v48">
+          <div class="sys pic">
+            <div class="node pic "><div class="part"><img src="../자산/사진/부품-글라스.jpg" alt="스마트 글라스"></div><h3>스마트 글라스</h3><p class="note">카메라 · 마이크 · 스피커</p></div>
+            <div class="to-wrap"><span class="to-lab note">WiFi · 공유기 경유<br>영상 · 음성</span><span class="to both"></span></div>
+            <div class="node pic key"><div class="part"><img src="../자산/사진/부품-엣지.jpg" alt="엣지 컴퓨터 실물 — 케이스에 넣은 라즈베리파이 5"></div><h3>엣지 컴퓨터</h3><p class="note">라즈베리파이 5 · 8GB + <span style="white-space: nowrap">Hailo-8</span></p></div>
+            <div class="to-wrap"><span class="to-lab note">USB 시리얼<br>115200 bps</span><span class="to "></span></div>
+            <div class="node pic "><div class="part"><img src="../자산/사진/부품-아두이노.jpg" alt="아두이노 UNO R4 실물"></div><h3>아두이노</h3><p class="note">UNO R4</p></div>
+            <div class="to-wrap hw-out"><span class="to-lab note">디지털 출력</span><span class="to "></span></div>
+            <div class="stack hw-tall" style="gap: 14px"><div class="node pic relay"><div class="part"><img src="../자산/사진/부품-릴레이.jpg" alt="인터락 — 8채널 릴레이 모듈 실물"></div><h3>릴레이</h3><p class="note">8채널 · 인터락</p></div><div class="to-wrap hw-12v"><span class="to up"></span></div><div class="node pic tower"><div class="part"><img src="../자산/사진/부품-타워램프.jpg" alt="타워램프"></div><h3>타워램프</h3><p class="note">부저 내장</p></div></div>
+          </div>
+          <div class="hw-bus"><svg viewBox="0 0 1728 80" aria-hidden="true"><defs><marker id="bo" viewBox="0 0 10 10" refX="0" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--orange)"/></marker></defs><g style="fill: none; stroke: var(--orange); stroke-width: 3"><path d="M711 17 V34" marker-start="url(#bo)"/><path d="M371 34 H1051"/><path d="M371 49 V61" marker-start="url(#bo)" marker-end="url(#bo)"/><path d="M711 34 V76"/><path d="M1051 49 V61" marker-start="url(#bo)" marker-end="url(#bo)"/></g></svg><span class="bus-lab to-lab note" style="left: 384px">화면 출력 · 터치 입력</span><span class="bus-lab to-lab note" style="left: 724px">디지털 입력 GPIO</span><span class="bus-lab to-lab note" style="left: 1064px">LAN</span>
+            <div class="hw-under" style="left: 221px"><div class="node pic "><div class="part"><img src="../자산/사진/부품-터치화면-실물.jpg" alt="터치 화면 실물 — 콘솔에 단 10.5인치 화면"></div><h3>터치 화면</h3><p class="note">10.5인치</p></div></div>
+            <div class="hw-under" style="left: 561px"><div class="node pic "><div class="part"><img src="../자산/사진/부품-버튼.jpg" alt="버튼 5개"></div><h3>버튼 5개</h3><p class="note">B1~B4 + 비상정지</p></div></div>
+            <div class="hw-under" style="left: 901px"><div class="node pic "><div class="part"><img src="../자산/사진/부품-음성파이.jpg" alt="음성 파이 실물 — 라즈베리파이 5"></div><h3>음성 파이</h3><p class="note">라즈베리파이 5 · 음성 답변용</p></div></div>
+          </div>
+        </div>
+        <div class="gloss note" style="margin-top: 22px"><span class="g-lab">풀이</span><span>GPIO = 라즈베리파이가 버튼 눌림을 전기 신호로 읽는 입출력 핀</span><span>LAN = 근거리 통신망 · 엣지 컴퓨터와 음성 파이를 케이블로 연결</span></div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S17" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">Ⅱ</div>
+        <div class="title-group"><h2 class="slide-title">S/W 전체 구조</h2><div class="eng note">SYSTEM · SOFTWARE</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="stack" style="height: 100%; justify-content: center; gap: 30px">
+          <p class="claim">인식과 판정을 나눠 모델을 바꿔도 순서 판정 로직은 그대로</p>
+          <div class="swmap">
+            <div></div><div class="sw-h"><svg viewBox="0 0 64 64" fill="none" stroke="var(--orange)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18V8h10M48 8h10v10M58 46v10H48M16 56H6V46"/><rect x="18" y="20" width="28" height="24" rx="3"/><path d="M23 39l7-8 5 5 3-3 4 6"/></svg><h3>입력</h3></div><div></div><div class="sw-h"><svg viewBox="0 0 64 64" fill="none" stroke="var(--orange)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 29H40L43 24L48 20L55 19.5L63 27.5H52V36.5H63L55 44.5L48 44L43 40L40 35H3Z" transform="rotate(-45 32 32) translate(3.2 3.2) scale(0.9)" fill="var(--orange-light)" stroke-width="3" stroke-linejoin="miter" stroke-miterlimit="12"/></svg><h3>인식</h3></div><div></div><div class="sw-h key"><svg viewBox="0 0 64 64" fill="none" stroke="var(--orange)" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="32" r="5"/><circle cx="25" cy="32" r="5"/><path d="M13 32h7M30 32h6"/><path d="M36 32l9-13M36 32l9 13"/><circle cx="51" cy="16" r="6"/><circle cx="51" cy="48" r="6" fill="var(--orange)" stroke="var(--orange)"/></svg><h3>판정</h3></div><div></div><div class="sw-h"><svg viewBox="0 0 64 64" fill="none" stroke="var(--orange)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="14" width="34" height="26" rx="3"/><path d="M14 50h14M21 40v10"/><path d="M21 20l6 11H15z" fill="var(--orange-light)"/><path d="M46 20c4 3 4 13 0 16M52 15c7 5 7 21 0 26"/></svg><h3>제어 · 출력</h3></div>
+            <div class="sw-r">영상</div><div class="sw-c v1">프레임 받기 · 보정<br>버튼 눌림 읽기</div><div class="to-wrap"><span class="to "></span></div><div class="sw-c v1">버튼 · 손 21점 · 공구 찾기</div><div class="to-wrap"><span class="to "></span></div><div class="sw-c v1 key">검지 끝과 버튼이 겹치는지<br>→ 순서 판정 FSM</div><div class="to-wrap"><span class="to "></span></div><div class="sw-c v1">작업 화면 · 인터락 명령</div>
+            
+          </div>
+                    <div class="gloss note"><span class="g-lab">풀이</span><span><span class="ph">FSM 유한 상태 기계 = 지금 어느 상태인지 기억하고</span> <span class="ph">들어온 신호에 따라 다음 상태로 옮겨 가는 판정 방식</span></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S13" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">Ⅱ</div>
+        <div class="title-group"><h2 class="slide-title">초소형 카메라</h2><div class="eng note">SYSTEM · MICRO CAMERA</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="hero flip">
+          <figure class="shot "><img src="../자산/사진/S13-카메라모듈.jpg" alt="초소형 카메라 실물 — XIAO 보드 위 카메라 · 방열판 · 안테나"></figure>
+          <div><p class="claim">XIAO ESP32-S3 Sense <span class="k-ov">· OV3660</span></p>
+            <div class="spec-rows k-spec4">
+              <div><span class="v">17.0<small>fps</small></span><span class="k">처리 속도 중앙값 · AI 실행 중<span class="k-range">3회 측정 16.9~17.3 · 순간 최저 12.9 fps</span></span></div>
+              
+              <div><span class="v">9.02<small>ms</small></span><span class="k">노출 시간 고정 · 움직여도 덜 흐린 사진<span class="k-range">게인(신호 증폭)이 자동으로 밝기 보충</span></span></div>
+              <div><span class="v">XGA</span><span class="k">1024×768 해상도 · 왜곡 보정 뒤 판정</span></div>
+            </div><p class="note k-fine k-s13n">17.0 fps = 학교 실내 · 1인 · 2026-10-12 측정 · 순간 최저 = 최근 60장 간격 기준</p><div class="gloss note k-s13g"><span class="g-lab">풀이</span><span>노출 시간 = 카메라가 빛을 받아들이는 시간 · 짧을수록 움직여도 덜 흐리다</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S18" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">Ⅱ</div>
+        <div class="title-group"><h2 class="slide-title">AI 모델</h2><div class="eng note">SYSTEM · AI MODELS</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="ai-call k-ai">
+          <p class="claim co-claim" style="left: 0; top: 0">버튼 · 공구 · 손을<br>한 화면에서 동시에 탐지</p>
+          <div class="co" style="left: 0; top: 170px"><span class="mk">1</span><div><b>버튼 인식</b><span class="d">YOLOv8n · 5종</span><span class="k-acc">탐지 비율 97.8%</span></div></div>
+          <div class="co" style="left: 0; top: 480px"><span class="mk">2</span><div><b>공구 인식</b><span class="d">YOLOv8n · 3종</span><span class="k-acc">탐지 비율 67.8%</span></div></div>
+          <p class="note k-fine k-s18n" style="left: 0; top: 748px">B1~B4 = 정비 4단계 버튼 · EMO = 비상정지<br>탐지 비율 = 학습에 사용하지 않은 이미지 194장 기준</p><p class="note k-fine k-s18n" style="left: 1268px; top: 748px">카메라 확인 = 정답 버튼을 누르기 2초 전~누른 뒤 0.5초 사이 버튼 구역에 손이 보인 비율 · 114/115</p><figure class="ai-photo"><img src="../자산/사진/SW-AI모델-휴대폰.jpg" alt="손 · 렌치 · 버튼이 함께 보이는 휴대폰 사진 위에 그린 시연 모델 검출 결과"><svg viewBox="0 0 768 1024" aria-hidden="true"><rect x="30" y="200" width="338" height="736" rx="6" style="fill: none; stroke: #FACC15; stroke-width: 5"/><rect x="30" y="938" width="130" height="34" rx="5" style="fill: #FACC15"/><text x="40" y="964" style="font-size: 26px; font-weight: 800; fill: var(--ink)">렌치 0.94</text><rect x="641" y="115" width="86" height="91" rx="4" style="fill: none; stroke: var(--orange); stroke-width: 4"/><rect x="641" y="79" width="112" height="34" rx="5" style="fill: var(--orange)"/><text x="649" y="105" style="font-size: 26px; font-weight: 800; fill: var(--white)">B3 0.96</text><rect x="600" y="617" width="74" height="72" rx="4" style="fill: none; stroke: var(--orange); stroke-width: 4"/><rect x="600" y="581" width="112" height="34" rx="5" style="fill: var(--orange)"/><text x="608" y="607" style="font-size: 26px; font-weight: 800; fill: var(--white)">B4 0.92</text><rect x="104" y="94" width="98" height="96" rx="4" style="fill: none; stroke: var(--orange); stroke-width: 4"/><rect x="104" y="58" width="112" height="34" rx="5" style="fill: var(--orange)"/><text x="112" y="84" style="font-size: 26px; font-weight: 800; fill: var(--white)">B2 0.94</text><g style="stroke-linecap: round"><line x1="285" y1="820" x2="402" y2="718" style="stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="285" y1="820" x2="402" y2="718" style="stroke: #22D3EE; stroke-width: 3.5"/><line x1="402" y1="718" x2="440" y2="596" style="stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="402" y1="718" x2="440" y2="596" style="stroke: #22D3EE; stroke-width: 3.5"/><line x1="440" y1="596" x2="436" y2="485" style="stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="440" y1="596" x2="436" y2="485" style="stroke: #22D3EE; stroke-width: 3.5"/><line x1="436" y1="485" x2="430" y2="412" style="stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="436" y1="485" x2="430" y2="412" style="stroke: #22D3EE; stroke-width: 3.5"/><line x1="285" y1="820" x2="338" y2="523" style="stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="285" y1="820" x2="338" y2="523" style="stroke: #22D3EE; stroke-width: 3.5"/><line x1="338" y1="523" x2="326" y2="441" style="stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="338" y1="523" x2="326" y2="441" style="stroke: #22D3EE; stroke-width: 3.5"/><line x1="326" y1="441" x2="324" y2="408" style="stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="326" y1="441" x2="324" y2="408" style="stroke: #22D3EE; stroke-width: 3.5"/><line x1="324" y1="408" x2="330" y2="379" style="stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="324" y1="408" x2="330" y2="379" style="stroke: #22D3EE; stroke-width: 3.5"/><line x1="338" y1="523" x2="260" y2="547" style="stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="338" y1="523" x2="260" y2="547" style="stroke: #22D3EE; stroke-width: 3.5"/><line x1="260" y1="547" x2="242" y2="479" style="stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="260" y1="547" x2="242" y2="479" style="stroke: #22D3EE; stroke-width: 3.5"/><line x1="242" y1="479" x2="234" y2="446" style="stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="242" y1="479" x2="234" y2="446" style="stroke: #22D3EE; stroke-width: 3.5"/><line x1="234" y1="446" x2="224" y2="434" style="stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="234" y1="446" x2="224" y2="434" style="stroke: #22D3EE; stroke-width: 3.5"/><line x1="260" y1="547" x2="209" y2="591" style="stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="260" y1="547" x2="209" y2="591" style="stroke: #22D3EE; stroke-width: 3.5"/><line x1="209" y1="591" x2="183" y2="538" style="stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="209" y1="591" x2="183" y2="538" style="stroke: #22D3EE; stroke-width: 3.5"/><line x1="183" y1="538" x2="185" y2="516" style="stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="183" y1="538" x2="185" y2="516" style="stroke: #22D3EE; stroke-width: 3.5"/><line x1="185" y1="516" x2="182" y2="508" style="stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="185" y1="516" x2="182" y2="508" style="stroke: #22D3EE; stroke-width: 3.5"/><line x1="209" y1="591" x2="172" y2="643" style="stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="209" y1="591" x2="172" y2="643" style="stroke: #22D3EE; stroke-width: 3.5"/><line x1="172" y1="643" x2="149" y2="612" style="stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="172" y1="643" x2="149" y2="612" style="stroke: #22D3EE; stroke-width: 3.5"/><line x1="149" y1="612" x2="149" y2="609" style="stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="149" y1="612" x2="149" y2="609" style="stroke: #22D3EE; stroke-width: 3.5"/><line x1="149" y1="609" x2="149" y2="605" style="stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="149" y1="609" x2="149" y2="605" style="stroke: #22D3EE; stroke-width: 3.5"/><line x1="285" y1="820" x2="172" y2="643" style="stroke: rgba(0,0,0,0.55); stroke-width: 7"/><line x1="285" y1="820" x2="172" y2="643" style="stroke: #22D3EE; stroke-width: 3.5"/><circle cx="285" cy="820" r="6.5" style="fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="402" cy="718" r="6.5" style="fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="440" cy="596" r="6.5" style="fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="436" cy="485" r="6.5" style="fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="430" cy="412" r="6.5" style="fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="338" cy="523" r="6.5" style="fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="326" cy="441" r="6.5" style="fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="324" cy="408" r="6.5" style="fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="330" cy="379" r="6.5" style="fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="260" cy="547" r="6.5" style="fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="242" cy="479" r="6.5" style="fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="234" cy="446" r="6.5" style="fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="224" cy="434" r="6.5" style="fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="209" cy="591" r="6.5" style="fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="183" cy="538" r="6.5" style="fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="185" cy="516" r="6.5" style="fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="182" cy="508" r="6.5" style="fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="172" cy="643" r="6.5" style="fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="149" cy="612" r="6.5" style="fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="149" cy="609" r="6.5" style="fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/><circle cx="149" cy="605" r="6.5" style="fill: #22D3EE; stroke: rgba(0,0,0,0.55); stroke-width: 2"/></g></svg></figure>
+          <figure class="hand-fig hand-card" style="left: 1268px; top: 0"><svg class="hand21" viewBox="0 0 200 250" aria-hidden="true"><g style="stroke: var(--cream-deep); stroke-linecap: round; stroke-linejoin: round; fill: var(--cream-deep)"><path d="M78 142 L100 136 L122 141 L142 153 L135 205 L100 236 L66 212 Z" style="stroke-width: 26"/><polyline points="70,208 48,183 33,158 22,132" style="fill: none; stroke-width: 24"/><polyline points="78,142 72,102 68,76 65,52" style="fill: none; stroke-width: 24"/><polyline points="100,136 100,93 100,65 100,40" style="fill: none; stroke-width: 24"/><polyline points="122,141 128,101 132,76 135,55" style="fill: none; stroke-width: 24"/><polyline points="142,153 152,124 158,104 163,86" style="fill: none; stroke-width: 24"/></g><g style="stroke: var(--orange); stroke-width: 2.5; stroke-linecap: round"><line x1="100" y1="228" x2="70" y2="208"/><line x1="70" y1="208" x2="48" y2="183"/><line x1="48" y1="183" x2="33" y2="158"/><line x1="33" y1="158" x2="22" y2="132"/><line x1="100" y1="228" x2="78" y2="142"/><line x1="78" y1="142" x2="72" y2="102"/><line x1="72" y1="102" x2="68" y2="76"/><line x1="68" y1="76" x2="65" y2="52"/><line x1="78" y1="142" x2="100" y2="136"/><line x1="100" y1="136" x2="100" y2="93"/><line x1="100" y1="93" x2="100" y2="65"/><line x1="100" y1="65" x2="100" y2="40"/><line x1="100" y1="136" x2="122" y2="141"/><line x1="122" y1="141" x2="128" y2="101"/><line x1="128" y1="101" x2="132" y2="76"/><line x1="132" y1="76" x2="135" y2="55"/><line x1="122" y1="141" x2="142" y2="153"/><line x1="100" y1="228" x2="142" y2="153"/><line x1="142" y1="153" x2="152" y2="124"/><line x1="152" y1="124" x2="158" y2="104"/><line x1="158" y1="104" x2="163" y2="86"/></g><circle cx="100" cy="228" r="4.5" style="fill: var(--orange); stroke: var(--white); stroke-width: 1.5"/><circle cx="70" cy="208" r="4.5" style="fill: var(--orange); stroke: var(--white); stroke-width: 1.5"/><circle cx="48" cy="183" r="4.5" style="fill: var(--orange); stroke: var(--white); stroke-width: 1.5"/><circle cx="33" cy="158" r="4.5" style="fill: var(--orange); stroke: var(--white); stroke-width: 1.5"/><circle cx="22" cy="132" r="4.5" style="fill: var(--orange); stroke: var(--white); stroke-width: 1.5"/><circle cx="78" cy="142" r="4.5" style="fill: var(--orange); stroke: var(--white); stroke-width: 1.5"/><circle cx="72" cy="102" r="4.5" style="fill: var(--orange); stroke: var(--white); stroke-width: 1.5"/><circle cx="68" cy="76" r="4.5" style="fill: var(--orange); stroke: var(--white); stroke-width: 1.5"/><circle cx="65" cy="52" r="11" style="fill: none; stroke: var(--orange); stroke-width: 3"/><circle cx="65" cy="52" r="6" style="fill: var(--orange); stroke: var(--white); stroke-width: 1.5"/><circle cx="100" cy="136" r="4.5" style="fill: var(--orange); stroke: var(--white); stroke-width: 1.5"/><circle cx="100" cy="93" r="4.5" style="fill: var(--orange); stroke: var(--white); stroke-width: 1.5"/><circle cx="100" cy="65" r="4.5" style="fill: var(--orange); stroke: var(--white); stroke-width: 1.5"/><circle cx="100" cy="40" r="4.5" style="fill: var(--orange); stroke: var(--white); stroke-width: 1.5"/><circle cx="122" cy="141" r="4.5" style="fill: var(--orange); stroke: var(--white); stroke-width: 1.5"/><circle cx="128" cy="101" r="4.5" style="fill: var(--orange); stroke: var(--white); stroke-width: 1.5"/><circle cx="132" cy="76" r="4.5" style="fill: var(--orange); stroke: var(--white); stroke-width: 1.5"/><circle cx="135" cy="55" r="4.5" style="fill: var(--orange); stroke: var(--white); stroke-width: 1.5"/><circle cx="142" cy="153" r="4.5" style="fill: var(--orange); stroke: var(--white); stroke-width: 1.5"/><circle cx="152" cy="124" r="4.5" style="fill: var(--orange); stroke: var(--white); stroke-width: 1.5"/><circle cx="158" cy="104" r="4.5" style="fill: var(--orange); stroke: var(--white); stroke-width: 1.5"/><circle cx="163" cy="86" r="4.5" style="fill: var(--orange); stroke: var(--white); stroke-width: 1.5"/></svg><figcaption class="note k-handcap">손 관절 21점 · 검지 끝(큰 원)으로 버튼 누름을 판정</figcaption></figure>
+          <div class="co" style="left: 1268px; top: 480px"><span class="mk">3</span><div><b>손 인식</b><span class="d">손 21점</span><span class="k-acc"><span class="nw">카메라 확인 99.1%</span></span></div></div>
+          <svg class="co-arrows" viewBox="0 0 1728 816" aria-hidden="true"><defs><marker id="ao18" viewBox="0 0 10 10" refX="0" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--red-dark); stroke: var(--white); stroke-width: 1.2"/></marker></defs><g style="fill: none; stroke: var(--white); stroke-width: 9; stroke-linecap: round"><path d="M464 178 L622 131"/><path d="M464 605 L564.9 637.5"/><path d="M1264 605 L905 516"/></g><g style="fill: none; stroke: var(--red-dark); stroke-width: 4; stroke-linecap: round"><path d="M464 178 L622 131" marker-end="url(#ao18)"/><path d="M464 605 L564.9 637.5" marker-end="url(#ao18)"/><path d="M1264 605 L905 516" marker-end="url(#ao18)"/></g></svg>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S44" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">Ⅱ</div>
+        <div class="title-group"><h2 class="slide-title">판정 기준</h2><div class="eng note">SYSTEM · DECISION RULE</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="trigger">
+          <figure class="zone-fig"><figcaption>경고 · 차단 판정 구역</figcaption><svg viewBox="0 0 680 490" aria-hidden="true"><rect class="k14-ring" x="90" y="20" width="400" height="400" rx="14" style="fill: var(--cream-deep); stroke: var(--orange); stroke-width: 3; stroke-dasharray: 12 9"/><text x="110" y="58" style="font-size: 24px; font-weight: 800; fill: var(--ink)">바깥 링 — 진입 구역 타이머 ON</text><rect class="k14-box" pathLength="1" x="186" y="116" width="208" height="208" rx="10" style="fill: var(--white); stroke: var(--orange); stroke-width: 4"/><text x="290" y="150" text-anchor="middle" style="font-size: 22px; font-weight: 800; fill: var(--orange)">해당 구역에서만 경고</text><circle cx="290" cy="220" r="54" style="fill: var(--gray-light); stroke: var(--gray); stroke-width: 2"/><text x="290" y="229" text-anchor="middle" style="font-size: 26px; font-weight: 800; fill: var(--ink)">버튼</text><g style="stroke: var(--ink); stroke-width: 2.5"><path d="M98 222 H178"/><path d="M98 212 V232 M178 212 V232"/></g><text x="138" y="200" text-anchor="middle" style="font-size: 22px; font-weight: 800; fill: var(--ink)">링 폭</text><text x="138" y="260" text-anchor="middle" style="font-size: 22px; font-weight: 800; fill: var(--ink)">40 px</text><path class="k14-s1" d="M580 470 L442 356" style="fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 10 8"/><path class="k14-s2" d="M442 356 L350 280" style="fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 10 8"/><g style="font-size: 22px; font-weight: 800; fill: var(--white)"><g class="k14-n1"><circle cx="580" cy="470" r="18" style="fill: var(--ink)"/><text x="580" y="478" text-anchor="middle">1</text></g><g class="k14-n2"><circle cx="442" cy="356" r="18" style="fill: var(--ink)"/><text x="442" y="364" text-anchor="middle">2</text></g><g class="k14-n3"><circle cx="350" cy="280" r="18" style="fill: var(--ink)"/><text x="350" y="288" text-anchor="middle">3</text></g></g></svg><ol class="zone-steps note"><li><b>1</b>탐지 구역 밖</li><li><b>2</b>경고 구역 밖 · 타이머 실행</li><li><b>3</b>경고 구역 안 · 손이 느려지거나 머물면 경고</li></ol></figure>
+          <div class="stack k-s44b">
+            <div class="k-vals2"><p class="k-vh">판정 구역 설정값</p><dl><div><dt>경고 구역 안 머문 시간<span class="k-zn">2~3</span></dt><dd>0.3초</dd></div><div><dt>이보다 느린 손끝은 바로 경고<span class="k-zn">3</span></dt><dd>초당 700 px</dd></div><div><dt>손이 잠깐 안 보여도 기다리는 시간<span class="k-zn">2~3</span></dt><dd>0.3초</dd></div><div><dt>버튼이 가려져도 상자 유지<span class="k-zn">1~3</span></dt><dd>5프레임</dd></div></dl></div>
+            <div class="k-rules k-rules2">
+              <div class="k-rule warn"><b>경고</b><span>손끝이 느려지거나 0.3초 넘게 머물면</span></div>
+              <div class="k-rule block"><b>차단</b><span>틀린 버튼 · 비상정지를 누르면 즉시</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S45" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">Ⅱ</div>
+        <div class="title-group"><h2 class="slide-title">판정 성능</h2><div class="eng note">SYSTEM · DECISION PERFORMANCE</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="stack" style="height: 100%; justify-content: center; gap: 0">
+                    <div class="k-trio">
+            <div><h3>사전 경고율</h3><div class="n" data-count>88.5<span class="u">%</span></div><p>위반 61번 중 54번을 미리 경고</p></div>
+            <div><h3>정상 작업 완주</h3><div class="n" data-count>100<span class="u">%</span></div><p>10판 모두 헛경고 · 헛차단 0회</p></div>
+            <div><h3>응답 처리 시간</h3><div class="n" data-count>0.02<span class="u">초</span></div><p>인터락 응답 143건 중 최대</p><p class="note k-path45">판정 → 인터락 명령 → 아두이노 응답까지</p></div>
+          </div><p class="k-s45b"><b>경고 총 64번은 모두 측정을 위한 위반 시도이다</b></p><p class="note k-fine">학교 콘솔 · 1인 · 2026-10-12 3회 측정 · 위반 61회 · 정상 작업 10판 · 응답 시간은 화면 표시 시각 제외</p>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S53" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">Ⅱ</div>
+        <div class="title-group"><h2 class="slide-title">음성비서</h2><div class="eng note">SYSTEM · VOICE ASSISTANT</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="stack k-s53" style="height: 100%; justify-content: center; gap: 0">
+          <div class="k-top53"><div class="k-why53"><p class="claim k-hero56">작업지시서를 손에 들지 않고<br>말로 묻고 듣는 안내</p><p class="k-sub2">위험한 순간에는 먼저 알린다(경고 · 차단 · EMO)</p></div><div class="k-ex53"><div><p class="note k-fine">질문</p><p class="k-q">「가디언, 다음에 뭐 눌러야 돼?」</p></div><div><p class="note k-fine">대답</p><p class="k-q">「순서가 다르니 손을 떼고<br>B2 버튼을 누르세요.」</p></div></div></div>
+          <div class="k-flow53"><ol class="k-steps53"><li><b>1</b><h3>「가디언」 호출</h3><p>질문</p></li><li><b>2</b><h3>지금 할 일 확인</h3><p>프로그램 판단</p></li><li class="key"><b>3</b><h3>한 문장 답</h3><p>코드 또는 소형 LLM</p></li><li><b>4</b><h3>글라스 스피커</h3><p>안내</p></li></ol><div class="gloss note"><span class="g-lab">풀이</span><span>호출어 = 음성비서를 부르는 말 「가디언」</span><span>LLM = 글을 읽고 답을 만드는 AI 언어 모델</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S47" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">Ⅱ</div>
+        <div class="title-group"><h2 class="slide-title">기능 영상</h2><div class="eng note">SYSTEM · FEATURE VIDEO</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="k-video">
+          
+          <figure class="k-vid"><video src="../자산/영상/기능영상-1080p.mp4" poster="../자산/영상/기능영상-첫화면.jpg" preload="auto" playsinline data-video aria-label="기능 영상 — 객체 탐지 · 판정 기준 · 음성비서 순서(89초)"></video><button type="button" class="k-vid-play" aria-label="기능 영상 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button></figure>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S46" data-kind="간지">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <svg class="divider-icon deco" viewBox="0 0 240 240" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><rect x="40" y="30" width="160" height="180" rx="16"/><path d="M64 80 L78 94 L102 68"/><path d="M120 82 H176"/><path d="M64 126 L78 140 L102 114"/><path d="M120 128 H176"/><path d="M64 172 L78 186 L102 160"/><path d="M120 174 H176"/></g></svg>
+    <div class="divider-slide">
+      <div class="divider-num">Ⅲ</div>
+      <h2 class="divider-title slide-title">시나리오</h2>
+      <div class="divider-line"></div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S15" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">Ⅲ</div>
+        <div class="title-group"><h2 class="slide-title">콘솔</h2><div class="eng note">SCENARIO · SAFETY CONSOLE</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="ai-call k-con">
+          <p class="claim co-claim" style="left: 0; top: 0">정비 4단계를 버튼으로<br>옮긴 시연 콘솔</p>
+          <div class="co" style="left: 0; top: 370px"><span class="mk">1</span><div><b>10.5인치 터치 화면</b><span class="d k-lines"><span class="k-line">지금 할 일 · 경고 표시</span><span class="k-line">차단 해제 버튼</span></span></div></div>
+          <div class="co" style="left: 0; top: 590px"><span class="mk">4</span><div><b>공구함</b><span class="d k-lines"><span class="k-line">2단계 서브 작업에 필요한</span><span class="k-line">공구를 꺼내는 곳</span></span></div></div>
+          <figure class="ai-photo k-cphoto" data-allow-overflow><img src="../자산/사진/S15-콘솔정면.jpg" alt="실물 콘솔 전면 — 왼쪽 터치 화면 · 오른쪽 버튼 · 위 타워램프"></figure>
+          <div class="co" style="left: 1268px; top: 0"><span class="mk">2</span><div><b>타워램프</b><span class="d k-lines"><span class="k-line">녹색 정상 · 황색 경고</span><span class="k-line">적색 차단 + 부저</span></span></div></div>
+          <div class="co" style="left: 1268px; top: 300px"><span class="mk">3</span><div><b>버튼</b><span class="d k-lines"><span class="k-line">정비 4단계 버튼</span><span class="k-line">비상정지 EMO</span></span><span class="note k-cap3">놓인 차례와 누르는 차례가 다릅니다(시계 방향 ∩자)</span></div></div>
+          <svg class="co-arrows" viewBox="0 0 1728 816" aria-hidden="true"><defs><marker id="ac" viewBox="0 0 10 10" refX="0" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--orange)"/></marker></defs><g style="fill: none; stroke: var(--orange); stroke-width: 3"><path d="M464 450 L581.0 448.8" marker-end="url(#ac)"/><path d="M1264 120 L1142.8 116.0" marker-end="url(#ac)"/><path d="M1264 440 L1149.1 437.1" marker-end="url(#ac)"/><path d="M464 680 L590 676" marker-end="url(#ac)"/></g></svg>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S54" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">Ⅲ</div>
+        <div class="title-group"><h2 class="slide-title">시나리오 요약</h2><div class="eng note">SCENARIO · SUMMARY</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="stack" style="height: 100%; justify-content: center; gap: 34px">
+          <p class="claim">장비 정비 작업 흐름 순서</p>
+          <div class="k-flow4"><div class="btn-order k-steps4"><figure><img src="../자산/사진/버튼-B1.jpg" alt="B1 노랑 버튼"><figcaption><b>B1</b><span class="note">노란색</span><span class="k-step">공정 정지</span><span class="note k-wait">10초 대기</span></figcaption></figure><span class="to"></span><figure><img src="../자산/사진/버튼-B2.jpg" alt="B2 흰 버튼"><figcaption><b>B2</b><span class="note">흰색</span><span class="k-step">냉각</span><span class="note k-wait">10초 대기 + 공구 쥐기</span></figcaption></figure><span class="to"></span><figure><img src="../자산/사진/버튼-B3.jpg" alt="B3 핑크 버튼"><figcaption><b>B3</b><span class="note">분홍색</span><span class="k-step">가스 퍼지</span><span class="note k-wait">10초 대기</span></figcaption></figure><span class="to"></span><figure><img src="../자산/사진/버튼-B4.jpg" alt="B4 검은색 · 파란 스티커 버튼"><figcaption><b>B4</b><span class="note">파란색</span><span class="k-step">챔버 벤트</span><span class="note k-wait">누르면 작업 완료</span></figcaption></figure></div><figure class="k-emo2"><img src="../자산/사진/버튼-EMO.jpg" alt="비상정지 EMO 버튼"><figcaption><b>EMO</b><span class="k-step">즉시 차단</span></figcaption></figure></div>
+          <div class="k-why3"><div class="k-wrow"><h3>왜 이렇게 구성했나</h3><div class="k-wcards"><div><b class="note">1</b>모든 단계가 안전과 직결</div><div><b class="note">2</b>순서에 맞는 버튼만 정답</div><div><b class="note">3</b>대기가 끝나기 전 누르면 위반</div></div></div><div class="k-wrow lim"><h3>한계</h3><div class="k-wcards"><div><b class="note">1</b>실제 공정이 아닌 시연용 모형</div><div><b class="note">2</b>단계 완료는 정한 시간으로</div><div><b class="note">3</b>전기 차단 대신 입력 무시</div></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S23" data-kind="간지">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <svg class="divider-icon deco" viewBox="0 0 240 240" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><rect x="56" y="86" width="128" height="100" rx="30"/><path d="M120 86 V64"/><circle cx="120" cy="54" r="9"/><circle cx="96" cy="130" r="9" fill="currentColor" stroke="none"/><circle cx="144" cy="130" r="9" fill="currentColor" stroke="none"/><path d="M104 156 Q120 168 136 156"/><rect x="38" y="118" width="18" height="34" rx="9"/><rect x="184" y="118" width="18" height="34" rx="9"/></g></svg>
+    <div class="divider-slide">
+      <div class="divider-num">Ⅳ</div>
+      <h2 class="divider-title slide-title">적용과 확장</h2>
+      <div class="divider-line"></div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S48" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">Ⅳ</div>
+        <div class="title-group"><h2 class="slide-title">확장 방향</h2><div class="eng note">APPLICATION · EXPANSION</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="hero">
+          <div><p class="k-quote">AI의 다음 개척지는 피지컬 AI</p>
+            <p class="k-quote-who note">NVIDIA 블로그 · CES 2025 기조연설 요약</p>
+            <p class="claim k-hero56">사람이 들어가기 어려운<br>현장의 장비 조작<br>로봇으로 넓힙니다</p></div>
+          <figure class="shot "><img src="../자산/사진/S25-생성형-확장방향.jpg" alt="화재와 가스 유출이 난 설비 현장에서 장비 조작 패널의 버튼을 누르는 휴머노이드 로봇"><span class="ai-mark note">생성형 AI로 제작</span></figure>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S55" data-kind="간지">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <svg class="divider-icon deco" viewBox="0 0 240 240" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 206 C64 160 104 140 140 146 C172 151 198 172 222 206"/><path d="M116 142 V40"/><path d="M116 44 L178 64 L116 86"/><path d="M60 206 H200"/></g></svg>
+    <div class="divider-slide">
+      <div class="divider-num">Ⅴ</div>
+      <h2 class="divider-title slide-title">결과와 배운 점</h2>
+      <div class="divider-line"></div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S50" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">Ⅴ</div>
+        <div class="title-group"><h2 class="slide-title">목표 대비 결과</h2><div class="eng note">RESULT · TARGET VS RESULT</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="stack" style="height: 100%; justify-content: center; gap: 22px">
+          <p class="claim">목표 6개 중 5개 달성</p>
+          <table class="tbl big-tbl k-score k-tight" style="margin-top: 0"><thead><tr><th style="width: 23%">지표</th><th style="width: 24%">목표</th><th>결과</th><th style="width: 16%" class="k-pcth">목표 대비</th><th style="width: 9%">달성</th></tr></thead><tbody><tr><td>처리 속도</td><td>15 fps 이상</td><td class="r">17.0 fps(중앙값)</td><td class="k-pct" data-count>113%</td><td class="ok">달성</td></tr><tr><td>응답 시간</td><td>0.05초 이하</td><td class="r">최대 0.02초</td><td class="k-pct" data-count>298%</td><td class="ok">달성</td></tr><tr><td>사전 경고율</td><td>80% 이상</td><td class="r">88.5%</td><td class="k-pct" data-count>111%</td><td class="ok">달성</td></tr><tr><td>정상 작업 완주</td><td>90% 이상</td><td class="r">100%</td><td class="k-pct" data-count>111%</td><td class="ok">달성</td></tr><tr><td>올바른 공구 탐지율</td><td>90% 이상</td><td class="r">100%<span class="note k-r2"> · 틀린 공구 20번 모두 막음</span></td><td class="k-pct" data-count>111%</td><td class="ok">달성</td></tr><tr class="miss"><td>음성 알림 지연</td><td>0.3초 이하</td><td class="r">0.835초(중앙값)</td><td class="k-pct" data-count>36%</td><td class="ok"><span class="k-miss">미달</span></td></tr></tbody></table>
+          <p class="note muted"><span class="ph">판정 · 처리 = 학교 콘솔 · 1인 · 2026-10-12 3회 측정(위반 61회 · 정상 작업 10판) ·</span> <span class="ph">음성 알림 지연 = 2026-10-10 기록 · 지금과 다른 옛 목소리로 잰 값</span><br><span class="ph">목표 대비 = 결과 ÷ 목표 · 낮을수록 좋은 값(응답 시간 · 음성 알림)은 목표 ÷ 결과 · 응답 시간은 실제 최대 16.8 ms 기준</span></p>
+          
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S51" data-kind="본문">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">Ⅴ</div>
+        <div class="title-group"><h2 class="slide-title">배운 점 · 느낀 점</h2><div class="eng note">RESULT · LESSONS</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="k-bubbles">
+          <div class="k-bub l"><span class="k-who">배운 점</span><div class="k-say"><b>비전 AI를 직접 학습시키며 작동 방식을 알게 되었다</b></div></div>
+          <div class="k-bub r"><span class="k-who feel">느낀 점</span><div class="k-say"><b>AI를 어떻게 활용하느냐가 앞으로 중요하다고 느꼈다</b></div></div>
+          <div class="k-bub l"><span class="k-who">배운 점</span><div class="k-say"><b>카메라 하나에도 빛 · 노출 · 속도까지 따져야 한다는 것을 배웠다</b></div></div>
+          <div class="k-bub r"><span class="k-who feel">느낀 점</span><div class="k-say"><b>결과를 숫자로 증명하는 일이 생각보다 어렵다고 느꼈다</b></div></div>
+          <div class="k-bub l"><span class="k-who">배운 점</span><div class="k-say"><b>문제의 원인은 짐작하지 않고 측정하여 찾아야 한다고 배웠다</b></div></div>
+          <p class="k-closing">“직접 보고 생각하고 판단하고”</p>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S58" data-kind="감사">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="ty-slide">
+        <p class="ty-mark" lang="en">Thank you</p>
+        <p class="ty-support">꿈드림 공작소 · 과학기술정보통신부(한이음 드림업)의 지원을 받았습니다</p>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S35" data-kind="감사">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="qa-slide">
+        <div class="qa-content">
+          <img class="qa-mark-img" src="../자산/그림/QA.svg" alt="Q&amp;A">
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S10" data-kind="부록">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">＋</div>
+        <div class="title-group"><h2 class="slide-title">부록 — 차별점</h2><div class="eng note">APPENDIX · DIFFERENTIATION</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body mid-y">
+        <table class="tbl tall-tbl" style="margin-top: 0">
+          <thead><tr><th style="width: 24%"></th><th>탐지 대상</th><th style="width: 16%">알림 대상</th><th style="width: 26%">개입</th></tr></thead>
+          <tbody>
+            <tr><td>산업안전 비전 AI</td><td>안전모 · 침입 · 쓰러짐 · 연기 같은 상태와 사건</td><td>—</td><td>알림</td></tr>
+            <tr><td>스마트 글라스 작업 지원</td><td>없음 · 음성 · 시선 입력만</td><td>작업자</td><td>없음</td></tr>
+            <tr class="me"><td>본 프로젝트</td><td>정비 중 작업자의 조작 순서</td><td>작업자 본인</td><td>조작 직전 경고 + 강행 시 입력 차단</td></tr>
+          </tbody>
+        </table>
+        <ul class="say" style="margin-top: 36px"><li>기존 안전장치를 대체하지 않고 그 위에 한 겹 더</li><li><span class="ph">인식과 판정 분리 ·</span> <span class="ph">엣지 컴퓨터에서 추론 ·</span> <span class="ph">직접 찍고 검토한 데이터셋</span></li></ul>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S36" data-kind="부록">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">＋</div>
+        <div class="title-group"><h2 class="slide-title">부록 — 지표 정의 · 측정 조건</h2><div class="eng note">APPENDIX · METRICS</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <table class="tbl k-dense" style="margin-top: 0"><thead><tr><th style="width: 19%">지표</th><th>무엇을 세나 · 조건</th><th style="width: 22%">목표</th></tr></thead><tbody><tr><td>처리 속도</td><td><span class="ph">시연 프로그램이 1초에 처리한 화면 수의 중앙값 ·</span> <span class="ph">시연 프로그램(음성 알림 끔 · 부저 미연결) ·</span> <span class="ph">XGA</span></td><td>15 fps 이상</td></tr><tr><td>탐지 비율</td><td><span class="ph">버튼 · 공구 모델 재현율 ·</span> <span class="ph">학습에 쓰지 않은 장소2 사진 194장(사람 2명이 검토한 정답) ·</span> <span class="ph">사진 한 장 단위 · 문턱 0.65</span></td><td>—</td></tr><tr><td>누름 카메라 확인</td><td><span class="ph">정답 버튼을 누르기 2초 전부터 누른 뒤 0.5초까지 ·</span> <span class="ph">그 버튼 위 손을 카메라로 본 비율</span></td><td>—</td></tr><tr><td>사전 경고율</td><td>일부러 순서를 어긴 누름 가운데 누르기 전에 경고한 비율</td><td>80% 이상</td></tr><tr><td>위반 판별 정밀도</td><td><span class="ph">경고마다 그 판에서 일부러 낸 위반 시도(누름 · 머묾)와 같은 버튼이면 맞음 ·</span> <span class="ph">맞은 경고 ÷ 전체 경고</span></td><td>—</td></tr><tr><td>경고 선행시간</td><td><span class="ph">경고가 뜬 시각부터 그 버튼을 누른 시각까지 ·</span> <span class="ph">중앙값</span></td><td>0.25초 이상</td></tr><tr><td>정상 작업 완주</td><td><span class="ph">정상 순서 한 판(4단계 + 서브 작업)이</span> <span class="ph">헛경고 · 헛차단 없이 끝난 비율</span></td><td>90% 이상</td></tr><tr><td>올바른 공구 탐지율</td><td>맞는 공구(렌치)를 쥐었을 때 공구 확인이 그 공구로 확정한 비율 · 틀린 공구를 쥐었을 때 통과한 횟수(0건 · 20번)도 함께 셈</td><td>90% 이상</td></tr><tr><td>응답 시간</td><td><span class="ph">판정(경고 · 차단) →</span> <span class="ph">인터락 명령 →</span> <span class="ph">아두이노 응답 ·</span> <span class="ph">타워램프 · 부저도 같은 경로 ·</span> <span class="ph">화면 표시 시각은 제외</span></td><td>0.05초 이하</td></tr><tr><td>공통 조건</td><td><span class="ph">학교 시연 콘솔 ·</span> <span class="ph">1인 ·</span> <span class="ph">2026-10-12 세 번 측정(판정 기준 안 B) ·</span> <span class="ph">시연 프로그램(음성 알림 끔 · 부저 미연결) ·</span> <span class="ph">초소형 카메라 장의 노출 ·</span> <span class="ph">해상도 효과는 설정을 고른 근거라 목표 없음</span></td><td>—</td></tr><tr><td>비정형 작업 사고 약 54%</td><td><span class="ph">반도체 한정이 아닌 국내 제조업 전체 ·</span> <span class="ph">중대재해조사 보고서 272건 분석</span></td><td>—</td></tr><tr><td>활용 결과 숫자</td><td><span class="ph">2026-10-02 기준 저장소 기록 ·</span> <span class="ph">코드 줄 = Claude Code 공동 작성 커밋이 더한 코드 줄 누적 ·</span> <span class="ph">토큰 = 대화 기록이 남은 2026-08-10 ~ 10-02 ·</span> <span class="ph">비용 = API 가격 환산</span></td><td>—</td></tr></tbody></table>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S59" data-kind="부록">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">＋</div>
+        <div class="title-group"><h2 class="slide-title">부록 — 측정 조건 · 보조 지표</h2><div class="eng note">APPENDIX · CONDITIONS · SUB METRICS</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="stack k-app2">
+          <table class="tbl k-dense k-cond2" style="margin-top: 0"><tbody><tr><td class="k-clab">누가 · 어디서</td><td>1인 · 학교 시연 콘솔 · 맨손 · 안경 무선 · XGA</td></tr><tr><td class="k-clab">언제 · 몇 번</td><td>2026-10-12 세 번 측정 · 정상 작업 10판 · 일부러 순서를 어긴 판 27판(위반 누름 61번)</td></tr><tr><td class="k-clab">어떻게</td><td>진행 도우미의 안내 소리를 듣고 누름 — 작업자가 스스로 헷갈려 누르는 상황과는 다르다</td></tr><tr><td class="k-clab">설정</td><td>판정 기준 안 B · 처리 설정 4 · 음성 알림 끔 · 부저 미연결 · 목표값은 측정 전에 정한 잠정값</td></tr></tbody></table>
+          <table class="tbl k-dense" style="margin-top: 0"><thead><tr><th style="width: 24%">보조 지표</th><th style="width: 21%">결과</th><th>뜻</th></tr></thead><tbody><tr><td>위반 판별 정밀도</td><td>100%(64/64)</td><td>경고 64번 모두 그 판에서 일부러 낸 위반 시도(누름 · 머묾)와 같은 버튼</td></tr><tr><td>정상 작업 헛경고</td><td>0회(10판)</td><td>정상 순서에서는 경고 · 차단이 한 번도 없었다</td></tr><tr><td>일부러 머문 손</td><td>10/10 경고</td><td>틀린 버튼 위에 머문 손은 모두 경고했다</td></tr><tr><td>스쳐 지나간 손</td><td>88.6% 통과(93/105)</td><td>12번은 경고 — 느린 손끝을 바로 경고하는 규칙의 대가</td></tr><tr><td>누르기 전 손을 본 비율</td><td>99.4%(175/176)</td><td>눌린 버튼 구역에 누르기 전에 손이 들어온 것을 봤다</td></tr><tr><td>놓친 위반</td><td>7번(61번 중)</td><td>모두 머문 시간 미달 · 손을 못 본 경우 0</td></tr><tr class="k-miss2"><td>경고 선행시간</td><td>0.097초(목표 0.25초)</td><td>손이 구역에 들어와 누르기까지 중앙 0.218초 — 망설임 없이 누르는 손은 경고가 늦고, 그런 손은 누르는 순간 차단이 막는다(두 층)</td></tr></tbody></table>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S38" data-kind="부록">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">＋</div>
+        <div class="title-group"><h2 class="slide-title">부록 — 부품 구성</h2><div class="eng note">APPENDIX · PARTS</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <table class="tbl big-tbl" style="margin-top: 0">
+          <thead><tr><th style="width: 28%">구성 요소</th><th>모델 · 사양</th></tr></thead>
+          <tbody>
+            <tr><td>엣지 컴퓨터</td><td><span class="ph">Raspberry Pi 5 ·</span> <span class="ph">8GB</span></td></tr>
+            <tr><td>AI 가속칩</td><td><span class="ph">Hailo-8 ·</span> <span class="ph">26 TOPS ·</span> <span class="ph">INT8 ·</span> <span class="ph">위더스 ZAIV-M.2</span></td></tr>
+            <tr><td>스마트 글라스</td><td><span class="ph">XIAO ESP32-S3 Sense ·</span> <span class="ph">OV3660 카메라 ·</span> <span class="ph">리튬폴리머 450mAh ·</span> <span class="ph">3D 프린팅 외장</span></td></tr>
+            <tr><td>인터락 제어</td><td>Arduino UNO R4 Minima + 릴레이 8채널</td></tr>
+            <tr><td>경보</td><td><span class="ph">큐라이트 타워램프 ST45L-BZ-3-12 ·</span> <span class="ph">부저 내장</span></td></tr>
+            <tr><td>터치 화면</td><td>제우스 Z10 10.5인치</td></tr>
+            <tr><td>입력 버튼</td><td>아케이드 버튼 4개 B1~B4 + 비상정지 KGE-Y4R1R</td></tr>
+            <tr><td>외장</td><td><span class="ph">알루미늄 프로파일 DF3030 + MDF ·</span> <span class="ph">포맥스</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S56" data-kind="부록">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">＋</div>
+        <div class="title-group"><h2 class="slide-title">부록 — 카메라 설정 · 학습 데이터</h2><div class="eng note">APPENDIX · CAMERA &amp; DATA</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body mid-y">
+        <table class="tbl big-tbl" style="margin-top: 0"><thead><tr><th style="width: 22%">구분</th><th>내용</th></tr></thead><tbody><tr><td>카메라 설정</td><td>프레임 버퍼 2장 fb_count=2 · 노출 레지스터 0x3A0E=2 · JPEG 품질 15 · 게인 자동 AGC · 상한 기본값 유지</td></tr><tr><td>시연 모델</td><td><span class="ph">버튼 · 공구 = 다시 학습한 모델 ·</span> <span class="ph">모델 넷(버튼 · 공구 · 손바닥 · 손 관절) 모두 AI 가속칩 NPU에서 실행</span></td></tr><tr><td>학습 데이터</td><td><span class="ph">버튼 · 공구 = 학교 시연 콘솔에서 직접 찍고 사람이 검토한 사진 ·</span> <span class="ph">손 = 구글 MediaPipe 모델 그대로</span></td></tr><tr><td>이전 공구 모델</td><td><span class="ph">공개 데이터 tool_v3 ·</span> <span class="ph">CC BY 4.0 ·</span> <span class="ph">저작자는 출처 장</span></td></tr></tbody></table>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S52" data-kind="부록">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">＋</div>
+        <div class="title-group"><h2 class="slide-title">부록 — 모델 학습</h2><div class="eng note">APPENDIX · MODEL TRAINING</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="stack" style="height: 100%; justify-content: center; gap: 26px">
+          <p class="claim"><span class="ph">기본 설정을 그대로 쓰지 않고</span> <span class="ph">실험으로 비교해 골랐다</span></p>
+          <div class="k-train">
+            <div class="k-tcol"><h3><span class="mk">①</span>학습 데이터</h3><dl class="k-kv"><dt>학습 사진</dt><dd>1,127장</dd><dt>상자</dt><dd>4,928개</dd><dt>채점 사진</dt><dd>292장</dd></dl><p class="note muted">채점 사진으로 설정을 고르고<br>다른 날 찍은 시험 사진으로 마지막 확인</p></div>
+            <div class="k-tcol key"><h3><span class="mk">②</span>학습 설정</h3><p class="note muted k-pnote">공개 모델 YOLOv8n을 우리 사진으로 다시 학습</p><table class="k-ptbl k-p3"><thead><tr><th></th><th>기본 설정</th><th>우리 설정</th></tr></thead><tbody><tr><td>입력<i class="note">imgsz</i></td><td class="d">640 · 비율 유지</td><td class="r">640 늘이기</td></tr><tr><td>옵티마이저 · 학습률</td><td class="d">auto</td><td class="r">AdamW · 0.001</td></tr><tr><td>에폭 · 일찍 멈춤</td><td class="d">100 · 100</td><td class="r">120 · 끔</td></tr></tbody></table><p class="note muted k-pnote">배치 16 · 증강 · 손실 가중치는 기본 그대로</p></div>
+            <div class="k-tcol"><h3><span class="mk">③</span>고르는 법</h3><dl class="k-kv"><dt>실험</dt><dd>11개</dd><dt>시드</dt><dd>3개</dd></dl><ul class="k-dots"><li>값을 하나씩 바꾸는 실험과 자동 탐색</li><li>시연과 같은 조건에서<br>버튼 · 공구를 덜 놓치는 설정을 선택</li></ul></div>
+          </div>
+          <p class="takeaway" style="margin-top: 0"><span class="ph">기본 설정은 처음부터 학습할 때 쓰는 값이라</span> <span class="ph">다시 학습하는 데 맞게 바꿨다</span></p>
+          <div class="gloss note"><span class="g-lab">풀이</span><span>에폭 = 학습 사진을 다 본 횟수</span><span>학습률 = 한 번에 고치는 폭</span><span>증강 = 사진을 조금씩 바꿔 학습 사진을 늘리는 방법</span><span>시드 = 무작위만 바꿔 같은 학습을 다시 돌린 수</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S57" data-kind="부록">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">＋</div>
+        <div class="title-group"><h2 class="slide-title">부록 — 모델 학습 실험 비교</h2><div class="eng note">APPENDIX · TRAINING EXPERIMENTS</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="k-chartwide photo-card"><div class="photo-img-wrap"><img src="../자산/차트/S52-실험비교.png" alt="설정 실험 비교 — 공구 모델 채점 사진 재현율(시드 3번) · 처음 시작값(일찍 멈춤)에서 120 에폭 끝까지로 바꿨고, 학습률 · 입력 크기 · 자동 탐색 · 가림 · SGD · 흐림은 모두 지금 설정 범위와 겹쳐 기각 · 별 = 시연 모델"></div></div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S37" data-kind="부록">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">＋</div>
+        <div class="title-group"><h2 class="slide-title">부록 — 판정 상세</h2><div class="eng note">APPENDIX · FSM DETAIL</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="stack" style="height: 100%; justify-content: center; gap: 22px">
+          <svg class="fsmd" viewBox="0 0 1728 640" aria-hidden="true"><defs><marker id="fo" viewBox="0 0 10 10" refX="0" refY="5" markerUnits="userSpaceOnUse" markerWidth="17" markerHeight="17" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--orange)"/></marker><marker id="fr" viewBox="0 0 10 10" refX="0" refY="5" markerUnits="userSpaceOnUse" markerWidth="17" markerHeight="17" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--red)"/></marker><marker id="fg" viewBox="0 0 10 10" refX="0" refY="5" markerUnits="userSpaceOnUse" markerWidth="17" markerHeight="17" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--gray)"/></marker><marker id="fgr" viewBox="0 0 10 10" refX="0" refY="5" markerUnits="userSpaceOnUse" markerWidth="17" markerHeight="17" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs><g style="fill: none; stroke-width: 3"><path d="M210 330 L309 330" style="stroke: var(--orange)" marker-end="url(#fo)"/><path d="M520 330 L619 330" style="stroke: var(--orange)" marker-end="url(#fo)"/><path d="M870 316 L969 316" style="stroke: var(--orange)" marker-end="url(#fo)"/><path d="M990 348 Q930 394 887.1 358.8" style="stroke: var(--orange)" marker-end="url(#fo)"/><path d="M1180 312 L1421.2 174.4" style="stroke: var(--orange)" marker-end="url(#fo)"/><path d="M1450 104 C1300 58, 1150 100, 1150 267" style="stroke: var(--gray); stroke-dasharray: 9 7" marker-end="url(#fg)"/><path d="M1180 350 L1418.2 445.7" style="stroke: var(--red)" marker-end="url(#fr)"/><path d="M1535 184 L1535 407" style="stroke: var(--red)" marker-end="url(#fr)"/><path d="M755 374 Q1020 600 1419.7 484.7" style="stroke: var(--red)" marker-end="url(#fr)"/><path d="M1438 492 C1240 640, 430 640, 430 393" style="stroke: var(--gray); stroke-dasharray: 9 7" marker-end="url(#fg)"/><path d="M1010 286 C1010 190, 434 190, 434 267" style="stroke: var(--green)" marker-end="url(#fgr)"/><path d="M1045 286 C1045 96, 118 96, 118 267" style="stroke: var(--green)" marker-end="url(#fgr)"/></g><rect x="20" y="288" width="190" height="84" rx="42" style="fill: var(--white); stroke: var(--orange-light); stroke-width: 3"/><text x="115" y="342" text-anchor="middle" style="font-size: 34px; font-weight: 800; fill: var(--ink)">대기</text><rect x="330" y="288" width="190" height="84" rx="42" style="fill: var(--white); stroke: var(--orange-light); stroke-width: 3"/><text x="425" y="342" text-anchor="middle" style="font-size: 34px; font-weight: 800; fill: var(--ink)">준비</text><rect x="640" y="288" width="230" height="84" rx="42" style="fill: var(--white); stroke: var(--orange-light); stroke-width: 3"/><text x="755" y="342" text-anchor="middle" style="font-size: 34px; font-weight: 800; fill: var(--ink)">작업 진행</text><rect x="990" y="288" width="190" height="84" rx="42" style="fill: var(--white); stroke: var(--orange-light); stroke-width: 3"/><text x="1085" y="342" text-anchor="middle" style="font-size: 34px; font-weight: 800; fill: var(--ink)">감시</text><rect x="1440" y="98" width="190" height="84" rx="42" style="fill: var(--white); stroke: var(--orange); stroke-width: 3"/><text x="1535" y="152" text-anchor="middle" style="font-size: 34px; font-weight: 800; fill: var(--orange)">경고</text><rect x="1440" y="428" width="190" height="84" rx="42" style="fill: var(--red); stroke: var(--red); stroke-width: 3"/><text x="1535" y="482" text-anchor="middle" style="font-size: 34px; font-weight: 800; fill: var(--white)">차단</text><text x="268" y="314" text-anchor="middle" style="font-size: 24px; font-weight: 700; fill: var(--gray)">작업 시작</text><text x="578" y="314" text-anchor="middle" style="font-size: 24px; font-weight: 700; fill: var(--gray)">곧바로</text><text x="928" y="302" text-anchor="middle" style="font-size: 24px; font-weight: 700; fill: var(--gray)">손 진입</text><text x="962" y="404" text-anchor="middle" style="font-size: 24px; font-weight: 700; fill: var(--gray)">스침 · 0.3초 안에 떠남</text><text x="1296.8" y="203.5" text-anchor="middle" transform="rotate(-29.7 1296.8 231.5)" style="font-size: 25px; font-weight: 700; fill: var(--orange)">경고 구역에 0.3초 머묾</text><text x="1296.8" y="231.5" text-anchor="middle" transform="rotate(-29.7 1296.8 231.5)" style="font-size: 25px; font-weight: 700; fill: var(--orange)">또는 손끝이 느려짐</text><text x="1320" y="62" text-anchor="middle" style="font-size: 24px; font-weight: 700; fill: var(--gray)">해제 버튼</text><text x="1305.9" y="387.6" text-anchor="middle" transform="rotate(21.9 1305.9 387.6)" style="font-size: 25px; font-weight: 700; fill: var(--red)">틀린 버튼 누름</text><text x="1547" y="312" style="font-size: 24px; font-weight: 700; fill: var(--red)">틀린 버튼 누름</text><text x="1128" y="500" text-anchor="middle" style="font-size: 24px; font-weight: 700; fill: var(--red)">틀린 버튼 누름</text><text x="905" y="566" text-anchor="middle" style="font-size: 24px; font-weight: 700; fill: var(--gray)">해제 버튼 · 같은 단계부터</text><text x="722" y="200" text-anchor="middle" style="font-size: 24px; font-weight: 700; fill: var(--green)">정답 버튼 → 다음 단계</text><text x="582" y="128" text-anchor="middle" style="font-size: 24px; font-weight: 700; fill: var(--green)">마지막 단계면 공정 완료</text><text x="1720" y="584" text-anchor="end" style="font-size: 24px; font-weight: 700; fill: var(--red)">비상정지 → 어느 상태든 차단</text><text x="1720" y="614" text-anchor="end" style="font-size: 24px; font-weight: 700; fill: var(--red)">해제하면 대기 · 1단계부터</text></svg>
+          <p class="fsm-out note"><span><b class="g">정답 버튼</b> 다음 단계 · 타워램프 녹</span><span><b class="w">경고</b> 화면 팝업 + 타워램프 황 · 입력은 막지 않음</span><span><b class="b">차단</b> 타워램프 적 + 부저 · 인터락</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S60" data-kind="부록">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">＋</div>
+        <div class="title-group"><h2 class="slide-title">부록 — 설정값과 고른 이유</h2><div class="eng note">APPENDIX · SETTINGS</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="stack k-app2">
+          <table class="tbl k-dense" style="margin-top: 0"><thead><tr><th style="width: 24%">설정</th><th style="width: 15%">값</th><th>왜 이 값인가 · 그 조건</th></tr></thead><tbody><tr><td>경고 구역 안 머문 시간</td><td>0.3초</td><td>모조 콘솔에서 틀린 버튼 위에 머문 손의 시간(중앙 0.39~0.40초)보다 짧게 · 실콘솔 기록으로 다시 시험해 유지</td></tr><tr><td>손이 잠깐 안 보여도 기다리는 시간</td><td>0.3초</td><td>누르는 순간 손이 버튼을 가려 잠깐 안 보여도 이어서 본다 · 모조 콘솔에서 감지가 늘어 정함 · 실콘솔 기록으로 다시 시험해 유지</td></tr><tr><td>이보다 느린 손끝은 바로 경고</td><td>XGA 초당 700 px</td><td>실콘솔 기록으로 여러 값을 시험해 고름 · 새로 잰 기록에서 사전 경고율 88.5%로 확인</td></tr><tr><td>링 폭</td><td>XGA 40 px</td><td>모조 콘솔 · VGA 에서 0 · 10 · 15 · 25 · 40 px 를 견줘 25 px 에서 꺾임(더 넓히면 헛경고만 늘어남) · XGA 40 px 는 ×1.6 환산 · 따로 재지 않음</td></tr><tr><td>경고를 내는 자리</td><td>안쪽 상자 안만</td><td>링에서도 경고하면 헛경고가 2배 넘게 늘었다(모조 콘솔 · 견준 결과만 유효)</td></tr><tr><td>버튼이 가려져도 상자 유지</td><td>5프레임 · 새 버튼은 2장 연속</td><td>한 장짜리 오인식(가짜 비상정지)을 막는다</td></tr><tr><td>해상도</td><td>XGA 1024×768</td><td>버튼이 더 크게 찍혀 인식이 나아졌다 · 처리 속도는 조금 줄어듦(사용자 결정)</td></tr><tr><td>노출</td><td>9.02 ms(공장값 36.06 ms)</td><td>손이 움직여도 덜 번지게 · 학교 콘솔에서 검출이 늘었다(옛 모델로 잰 값)</td></tr><tr><td>처리 설정</td><td>설정 4</td><td>영상 변환을 한 번에 + AI 추론 중 다른 일 허용 · 실콘솔 비교에서 가장 빠르고 안정적</td></tr></tbody></table>
+          <p class="note muted">모조 콘솔 = 시연 콘솔을 만들기 전에 쓰던 연습용 콘솔(2026-07) · 실콘솔 = 학교 시연 콘솔(2026-10-12 기록) · 근거마다 조건이 달라 숫자끼리 직접 견주지 않는다</p>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S27" data-kind="부록">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">＋</div>
+        <div class="title-group"><h2 class="slide-title">부록 — 도입 배경</h2><div class="eng note">APPENDIX · WHY</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="stack" style="height: 100%; justify-content: center; gap: 72px">
+        <p class="claim" style="margin: -44px 0 44px">AI가 코드를 쓰는 시대<br>생성형 AI 코딩이 개발의 큰 화두</p>
+        <div class="quotes" style="height: auto">
+          <figure><div class="when">2024.10</div><div class="who"><b>순다르 피차이</b><span class="note muted"><span class="ph">구글 ·</span> <span class="ph">알파벳 CEO</span></span></div><blockquote>「오늘날 구글의 새 코드 가운데 4분의 1 이상을 AI가 만들고, 엔지니어가 검토해 받아들인다」</blockquote><div class="en note">"Today, more than a quarter of all new code at Google is generated by AI, then reviewed and accepted by engineers."</div></figure>
+          <figure><div class="when">2025.02</div><div class="who"><b>안드레이 카파시</b><span class="note muted">전 테슬라 AI 총괄</span></div><blockquote>「코드가 있다는 것조차 잊고 AI에 맡기는 새로운 코딩, 바이브 코딩」</blockquote><div class="en note">"…a new kind of coding I call "vibe coding", where you fully give in to the vibes, embrace exponentials, and forget that the code even exists."</div></figure><figure><div class="when">2025.03</div><div class="who"><b>다리오 아모데이</b><span class="note muted">Claude 개발사 Anthropic 대표</span></div><blockquote>「3~6개월 뒤면 AI가 코드의 90%를 쓰고, 12개월 뒤엔 사실상 모든 코드를 쓸 수도 있다」</blockquote><div class="en note">"…AI is writing 90 percent of the code…"</div></figure>
+          
+          <figure><div class="when">2026.02</div><div class="who"><b>일론 머스크</b><span class="note muted">테슬라 · xAI 대표</span></div><blockquote>「코딩은 할 필요도 없어진다. AI가 바로 실행 파일을 만든다」<span class="note muted" style="white-space: nowrap"> ·<span class="ph">2026년 말 전망</span></span></blockquote><div class="en note">"You don't even bother doing coding. The AI will just create the binary directly."</div></figure>
+        </div>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S28" data-kind="부록">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">＋</div>
+        <div class="title-group"><h2 class="slide-title">부록 — 웹 AI와의 차이</h2><div class="eng note">APPENDIX · VS WEB AI</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="stack" style="height: 100%; justify-content: center; gap: 30px">
+          <p class="claim">대화하는 AI가 아니라 프로젝트 안에서 일하는 AI</p>
+          <table class="tbl big-tbl cmp-tbl" style="margin-top: 0">
+            <thead><tr><th style="width: 16%">구분</th><th style="width: 40%">웹 대화형 AI<span class="th-sub">ChatGPT · Gemini · claude.ai</span></th><th>Claude Code<span class="th-sub">터미널</span></th></tr></thead>
+            <tbody>
+              <tr><td>일하는 곳</td><td>브라우저 대화창</td><td class="cc">내 컴퓨터의 프로젝트 폴더</td></tr>
+              <tr><td>읽는 것</td><td><span class="ph">붙여 넣은 글 ·</span> <span class="ph">올린 파일</span></td><td class="cc"><span class="ph">프로젝트 코드 ·</span> <span class="ph">문서를 직접 읽음</span></td></tr>
+              <tr><td>하는 일</td><td><span class="ph">답을 글로 줌 ·</span> <span class="ph">사람이 옮겨 붙임</span></td><td class="cc"><span class="ph">파일 수정 ·</span> <span class="ph">명령 실행 ·</span> <span class="ph">테스트 ·</span> <span class="ph">커밋</span></td></tr>
+              <tr><td>규칙</td><td>대화마다 다시 설명</td><td class="cc"><span class="ph">CLAUDE.md는 세션마다 ·</span> <span class="ph">스킬은 필요한 작업 때 불러 읽음</span></td></tr>
+            </tbody>
+          </table>
+          <p class="k-flush takeaway" style="margin-top: 0"><span class="k-line">그래서 프로젝트 개발 도구로 도입</span><span class="k-line"><span class="ph">코드 ·</span> <span class="ph">문서 ·</span> <span class="ph">측정 기록을 한 저장소에서 함께 다룸</span></span></p>
+          <p class="cite">Claude Code 공식 문서 — 「코드베이스를 읽고, 파일을 고치고, 명령을 실행하는 에이전트형 코딩 도구」 · code.claude.com/docs</p>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S29" data-kind="부록">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">＋</div>
+        <div class="title-group"><h2 class="slide-title">부록 — 사람과 AI</h2><div class="eng note">APPENDIX · PEOPLE & AI</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="stack" style="height: 100%; justify-content: center; gap: 44px">
+          <div class="chain roles" style="align-items: stretch"><div class="node "><h3>사람</h3><p class="k-lines"><span class="k-line"><span class="ph">기능 구상 ·</span> <span class="ph">목표 정하기</span></span><span class="k-line"><span class="ph">실물에서만 보이는 동작 ·</span> <span class="ph">소리 ·</span> <span class="ph">화면 확인</span></span><span class="k-line">되돌리기 어려운 일 결정</span></p></div><div class="to-wrap"><span class="to both"></span></div><div class="node key"><h3>함께</h3><p class="k-lines"><span class="k-line">검증 결과 확인</span><span class="k-line">실물 최종 확인</span><span class="k-line"><span class="nw">「완료」</span>는 둘이 함께</span></p></div><div class="to-wrap"><span class="to both"></span></div><div class="node "><h3>Claude Code</h3><p class="k-lines"><span class="k-line"><span class="ph">계획 ·</span> <span class="ph">구현 ·</span> <span class="ph">검토 ·</span> <span class="ph">별도 검토 AI 포함</span></span><span class="k-line">확인 절차와 증거 준비</span><span class="k-line">사람의 지시도 먼저 대조</span></p></div></div>
+          <ul class="say"><li>방향은 사람이 정하고, 만드는 일은 Claude Code가 맡고, 완료는 둘이 함께 확인</li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S49" data-kind="부록">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">＋</div>
+        <div class="title-group"><h2 class="slide-title">부록 — 작업 생태계(하네스)</h2><div class="eng note">APPENDIX · HARNESS</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="stack" style="height: 100%; justify-content: center; gap: 40px">
+          <p class="claim">AI가 프로젝트를 이해하고, 멈춰도 이어서 일하도록</p>
+          <div class="outcomes harness">
+            <div><h3>규칙 · 지시 문서</h3><p>CLAUDE.md(매 작업) · 규칙 9개(그 파일을 열 때) · 스킬 7개(그 작업을 시작할 때) · 설정 · 훅(기계가 강제)</p><p class="eff">→ AI가 일하는 방식</p></div>
+            <div class="warn"><h3>프로젝트 지식 문서</h3><p>통합문서(현재 사실) · 측정 저널(측정 기록) · 작업로그(한 일 · 멈춘 곳 · 다음 할 일)</p><p class="eff">→ AI가 프로젝트 전체를 이해</p></div>
+            <div class="block"><h3>이어서 하기</h3><p>작업 시작 때 훅이 원격 동기화 · 멈춘 곳을 알림 · <span style="white-space: nowrap">/이어하기</span> · <span style="white-space: nowrap">/작업마무리</span></p><p class="eff">→ 중단돼도 이어서 진행</p></div>
+          </div>
+          <p class="hint note" style="margin-top: 0">풀이<br>하네스 = AI가 일하도록 감싸는 규칙 · 문서 · 자동 장치의 묶음</p>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S61" data-kind="부록">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">＋</div>
+        <div class="title-group"><h2 class="slide-title">부록 — 개발 절차(Skill)</h2><div class="eng note">APPENDIX · SUPERPOWERS</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="stack" style="height: 100%; justify-content: center; gap: 26px">
+          <p class="claim" style="font-size: var(--fs-h3)">superpowers 플러그인의 스킬 순서대로 개발</p>
+          <div class="steps6">
+            <div class="node"><h3>① 브레인스토밍 · 설계서</h3><code class="note">Skill(superpowers:brainstorming)</code></div>
+            <div class="node"><h3>② 계획서</h3><code class="note">Skill(superpowers:writing-plans)</code></div>
+            <div class="node"><h3>③ 실행</h3><code class="note">Skill(superpowers:executing-plans)</code></div>
+            <div class="node"><h3>④ 검토</h3><code class="note">Skill(superpowers:requesting-code-review)</code></div>
+            <div class="node key"><h3>⑤ 공동 확인</h3><p>사람 + Claude Code</p></div>
+            <div class="node"><h3>⑥ 마무리 기록</h3><code class="note">Skill(work-close)</code><p class="note">이 프로젝트가 만든 스킬</p></div>
+          </div>
+          <div class="band-check"><b>매 단계 전</b><code class="note">Skill(superpowers:verification-before-completion)</code><span>「다 됐다」고 말하기 전에 출력으로 확인</span></div>
+          <ul class="say"><li>superpowers = Claude Code 플러그인 · 개발 절차를 스킬(작업 절차서)로 묶은 것</li><li>간단하지 않은 작업이면 Claude Code가 스스로 브레인스토밍부터 시작 · 설계서와 계획서를 남김</li><li>필요할 때 더 꺼내 씀<br><code class="note">Skill(superpowers:systematic-debugging)</code> · <code class="note">Skill(superpowers:test-driven-development)</code></li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S33" data-kind="부록">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">＋</div>
+        <div class="title-group"><h2 class="slide-title">부록 — 활용 결과</h2><div class="eng note">APPENDIX · RESULTS</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="stack" style="height: 100%; justify-content: center; gap: 40px">
+          <div class="ledger">
+            <div class="ledger-row four"><div><div class="n">1,432<span class="u">개</span></div><div class="lab">커밋 · 저장 기록</div></div><div><div class="n">56<span class="u">개</span></div><div class="lab">설계서</div></div><div><div class="n">49<span class="u">개</span></div><div class="lab">계획서</div></div><div><div class="n">87<span class="u">개</span></div><div class="lab">작업로그에 기록한 작업 세션</div></div></div>
+            <div class="ledger-row two"><div><div class="n"><span class="pre">약</span>4.9<span class="u">만 줄</span></div><div class="lab">Claude Code 공동 작성 커밋이 지금까지 더한 코드 줄 수</div></div><div><div class="n"><span class="pre">약</span>67<span class="u">억 토큰</span></div><div class="lab">API 가격으로 약 4,422달러 · 2026-08-10 ~ 10-02</div></div></div>
+          </div>
+          <p class="n-cond note"><span class="ph">2026-10-02 17:00 기준 ·</span> <span class="ph">라즈베리파이 1대에서 Claude Code로 한 작업 ·</span> <span class="ph">커밋 = 저장소 3개 ·</span> <span class="ph">모두 Claude Code 공동 작성 표시 ·</span> <span class="ph">토큰 = 대화 기록이 남은 기간 ·</span> <span class="ph">그전은 자동 삭제 ·</span> <span class="ph">응답별 중복 제거 ·</span> <span class="ph">그중 캐시 읽기 97.7% ·</span> <span class="ph">달러 = 기록된 실제 토큰 수 × 모델별 API 가격 ·</span> <span class="ph">언어와 관계없이 토큰 1개당 같은 값 ·</span> <span class="ph">구독이라 실제 지불액 아님</span></p>
+          <p class="k-flush hint note"><span class="k-line">풀이</span><span class="k-line"><span class="ph">API = 프로그램이 AI 모델을 직접 불러 쓰는 연결 창구 ·</span> <span class="ph">쓴 토큰 수만큼 값을 매김</span></span></p>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S32" data-kind="부록">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">＋</div>
+        <div class="title-group"><h2 class="slide-title">부록 — 작업 환경</h2><div class="eng note">APPENDIX · ENVIRONMENT</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="stack" style="height: 100%; justify-content: center; gap: 40px">
+          <div class="chain" style="align-items: stretch"><div class="node "><h3>데스크톱</h3><p class="k-lines"><span class="k-line">Windows 10 + Ubuntu WSL2</span><span class="k-line"><span class="ph">Claude Code ·</span> <span class="ph">문서 ·</span> <span class="ph">발표</span></span><span class="k-line"><span class="ph">모델 학습 ·</span> <span class="ph">AI 가속칩용 변환</span></span></p></div><div class="to-wrap"><span class="to both"></span></div><div class="node key"><h3>GitHub 저장소 3개</h3><p class="k-lines"><span class="k-line">sop-project 설계와 문서</span><span class="k-line">Rpi5 파이 코드</span><span class="k-line">project-docs 제출과 발표 문서</span></p></div><div class="to-wrap"><span class="to both"></span></div><div class="node "><h3>라즈베리파이 5</h3><p class="k-lines"><span class="k-line">Raspberry Pi OS</span><span class="k-line"><span class="ph">Claude Code ·</span> <span class="ph">시연 프로그램 실행</span></span><span class="k-line">실물 시험</span></p></div></div>
+          <ul class="say"><li><span class="ph">두 기기가 같은 저장소를 고침 ·</span> <span class="ph">고친 뒤 올리고 push ·</span> <span class="ph">반대편에서 받음 pull</span></li></ul>
+          <div class="tools"><div class="tools-cc note"><h3>Claude Code 안에서 쓴 도구<span class="where">데스크톱 · 파이</span></h3><div class="tool-line"><span class="kind">플러그인</span><div class="chips"><span class="chip"><b>superpowers</b><i>개발 절차</i></span><span class="chip"><b>context7</b><i>라이브러리 공식 문서</i></span><span class="chip"><b>korean-skills</b><i>맞춤법 · 문체</i></span><span class="chip"><b>frontend-design · impeccable · frontend-slides</b><i>발표 디자인</i></span><span class="chip"><b>document-skills</b><i>Word · PPT</i></span></div></div><div class="tool-line"><span class="kind">MCP</span><div class="chips"><span class="chip"><b>Roboflow</b><i>데이터셋</i></span><span class="chip"><b>Google Drive</b><i>자료 찾기</i></span></div></div><div class="tool-line"><span class="kind">CLI</span><div class="chips"><span class="chip"><b>git</b><i>기록 · 동기화</i></span><span class="chip"><b>python3</b><i>측정 · 분석</i></span><span class="chip"><b>ffmpeg</b><i>영상 변환</i></span><span class="chip"><b>arduino-cli · esptool</b><i>보드에 굽기</i></span><span class="chip"><b>colab</b><i>모델 학습</i></span></div></div></div><div class="tool-row etc note"><span class="g-lab">그 밖의 도구</span><span>ssh · tailscale 원격 접속</span><span>X-AnyLabeling 라벨 검토</span><span>VS Code</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+<section class="slide" data-id="S40" data-kind="부록">
+    <div class="bg-circle-tr deco"></div>
+    <div class="bg-circle-bl deco"></div>
+    <div class="slide-content-wrap">
+      <div class="slide-header">
+        <div class="num">＋</div>
+        <div class="title-group"><h2 class="slide-title">부록 — 출처</h2><div class="eng note">APPENDIX · REFERENCES</div></div>
+        <div class="accent-line"></div>
+      </div>
+      <div class="slide-body">
+        <div class="cols" style="grid-template-columns: 1fr 1fr; height: auto">
+          <div class="stack" style="gap: 12px">
+            <h3 class="note hl">배경 자료</h3>
+            <ul class="cite-list" style="margin-top: 0">
+              <li class="cite">① 삼성반도체 용어사전 <span class="nw">「불화수소」</span></li>
+              <li class="cite"><span class="ph">② SEMI S2-0715 §11.7.2 ·</span> <span class="ph">반도체 장비 안전 가이드라인</span></li>
+              <li class="cite">③ 한국산업안전보건공단 「Connect+ 데이터로 보는 안전」 38쪽</li>
+              <li class="cite"><span class="ph">④ Insley &amp; Turkoglu, Aerospace 7(6):81, 2020 ·</span> <span class="ph">항공 정비 사고 분석</span></li><li class="cite">⑤ NVIDIA Glossary 「What is Physical AI?」</li><li class="cite">⑥ NVIDIA Blog, CES 2025 기조연설 소식</li>
+            </ul>
+            <h3 class="note hl" style="margin-top: 16px">사진</h3>
+            <ul class="cite-list" style="margin-top: 0">
+              <li class="cite">팀 실물 촬영 · 13쪽 손 · 렌치 사진은 휴대폰 촬영</li><li class="cite"><span class="ph">생성형 그림 = 나노 바나나로 제작 ·</span> <span class="ph">정비 현장 · 필요성 · 목표 · 확장 방향</span></li></ul>
+            <h3 class="note hl" style="margin-top: 16px">데이터</h3>
+            <ul class="cite-list" style="margin-top: 0"><li class="cite"><span class="ph">이전 공구 모델 데이터 tool_v3 = Roboflow Universe 공개 데이터 2종 ·</span> <span class="ph">저작자 karthi-zqreo · ruri-binnw ·</span> <span class="ph">CC BY 4.0</span></li>
+            </ul>
+          </div>
+          <div class="stack" style="gap: 12px">
+            <h3 class="note hl">인물 발언</h3>
+            <ul class="cite-list" style="margin-top: 0">
+              <li class="cite"><span class="ph">① 피차이 ·</span> <span class="ph">알파벳 2024년 3분기 실적 발표 2024-10-29</span><br>https://blog.google/inside-google/message-ceo/alphabet-earnings-q3-2024/</li>
+              <li class="cite">② 카파시 X 글 2025-02-02<br>https://x.com/karpathy/status/1886192184808149383</li>
+              <li class="cite"><span class="ph">③ 아모데이 ·</span> <span class="ph">미국외교협회 CFR CEO Speaker Series 2025-03-10</span><br>https://www.cfr.org/event/ceo-speaker-series-dario-amodei-anthropic</li>
+              <li class="cite"><span class="ph">④ 머스크 ·</span> <span class="ph">xAI 전사 회의 ·</span> <span class="ph">2026-02-11 X 공개 영상</span><br><span class="ph">보도 https://hackernoon.com/elon-wants-ai-to-skip-code-and-spit-out-binaries-thats-not-progress ·</span> <span class="ph">본인 재게시 https://x.com/elonmusk/status/2021745508277268824</span></li>
+            </ul>
+            <h3 class="note hl" style="margin-top: 16px">모델 · 글꼴</h3>
+            <ul class="cite-list" style="margin-top: 0"><li class="cite"><span class="ph">버튼 · 공구 모델 = Ultralytics YOLOv8n을</span> <span class="ph">팀 사진으로 다시 학습</span></li><li class="cite"><span class="ph">손 모델 = Google MediaPipe 손 모델 ·</span> <span class="ph">Hailo-8용 palm · landmark lite</span></li><li class="cite"><span class="ph">글꼴 = Pretendard · Great Vibes ·</span> <span class="ph">SIL Open Font License 1.1</span></li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="page-num note"></div>
+  </section>
+</div>
+<script src="../틀/동작.js"></script>
+<script src="../틀/인트로.js"></script>
+</body></html>
